@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T00:15:24.396Z",
+  "checkedAt": "2026-11-30T00:31:07.444Z",
   "teams": {
     "Medford": {
       "name": "Medford",
@@ -9288,5 +9288,163 @@
     "Price Locke",
     "Trent Lohmann",
     "Nick Moss"
-  ]
+  ],
+  "brackets": {
+    "C": {
+      "source": "https://www.maxpreps.com/tournament/2pCWJ8NZa0SSF0omgyMgSA/_Z8-N0jZik2Me7LeHtobBw/football-26/2026-oklahoma-high-school-football-playoff-brackets-ossaa-class-c.htm",
+      "rounds": [
+        {
+          "name": "First round · Nov. 13",
+          "games": [
+            "Sharon-Mutual 57 – Temple 0",
+            "Bluejacket 65 – Olive 27",
+            "Medford 54 – Bowlegs 7",
+            "Ryan 28 – Timberlake 20",
+            "Tipton 48 – Tyrone 0",
+            "Covington-Douglas 60 – Maud 6",
+            "Sasakwa 58 – South Coffeyville 12",
+            "Geary 46 – Grandfield 18"
+          ]
+        },
+        {
+          "name": "Quarterfinals · Nov. 20",
+          "games": [
+            "Sharon-Mutual 59 – Bluejacket 12",
+            "Medford 48 – Ryan 0",
+            "Tipton 42 – Covington-Douglas 12",
+            "Sasakwa 48 – Geary 28"
+          ]
+        },
+        {
+          "name": "Semifinals · Nov. 27",
+          "games": [
+            "Medford 44 – Sharon-Mutual 26",
+            "Tipton 66 – Sasakwa 20"
+          ]
+        },
+        {
+          "name": "Championship · Dec. 3",
+          "games": [
+            "Medford vs Tipton · noon CT"
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "source": "https://www.si.com/high-school/oklahoma/updated-oklahoma-high-school-football-playoff-brackets-scores-matchups-for-nov-20-01m7k5zph5q6",
+      "quarterfinalSource": "https://www.alvareviewcourier.com/story/2026/11/25/sports/class-b-ii-semifinal-football-at-nwosu-friday/98749.html",
+      "semifinalSource": "https://playoffsschedules.com/2026-oklahoma-high-school-football-playoff-brackets/",
+      "rounds": [
+        {
+          "name": "First round · Nov. 13",
+          "games": [
+            "Texhoma 60 – Canton 8",
+            "Wetumka 40 – Copan 22",
+            "Pond Creek-Hunter 52 – Keota 0",
+            "Okeene 62 – Turpin 40",
+            "Oklahoma Bible 66 – Boise City 18",
+            "Depew 54 – Webbers Falls 40",
+            "Davenport 52 – Welch 0",
+            "Shattuck 40 – Mountain View-Gotebo 20"
+          ]
+        },
+        {
+          "name": "Quarterfinals · Nov. 20",
+          "games": [
+            "Texhoma 40 – Wetumka 16",
+            "Pond Creek-Hunter 46 – Okeene 0",
+            "Oklahoma Bible 48 – Depew 20",
+            "Davenport 52 – Shattuck 6"
+          ]
+        },
+        {
+          "name": "Semifinals · Nov. 27",
+          "games": [
+            "Pond Creek-Hunter 52 – Texhoma 34",
+            "Davenport 34 – Oklahoma Bible 22"
+          ]
+        },
+        {
+          "name": "Championship · Dec. 3",
+          "games": [
+            "Pond Creek-Hunter vs Davenport · 7 PM CT"
+          ]
+        }
+      ]
+    }
+  },
+  "analysis": {
+    "champ-2026-c": {
+      "summary": "Both teams reached the final with three playoff wins. Medford allowed 33 points in its three posted playoff games; Tipton allowed 32. MaxPreps lists both 11–1, while other reporting lists Medford 12–1; verify Medford’s record.",
+      "common": [
+        [
+          "Ryan",
+          "Medford 48–0 (Nov. 20)",
+          "Tipton 54–6 (Oct. 2)"
+        ],
+        [
+          "Covington-Douglas",
+          "Medford 44–26 (Oct. 29)",
+          "Tipton 42–12 (Nov. 20)"
+        ]
+      ],
+      "source": "https://www.maxpreps.com/ok/football/game/medford-vs-tipton/12-3-2026/?c=d43cd52c-2641-45c3-8297-7b5e052fcecb",
+      "paths": [
+        [
+          "Medford",
+          "Bowlegs 54–7",
+          "Ryan 48–0",
+          "Sharon-Mutual 44–26"
+        ],
+        [
+          "Tipton",
+          "Tyrone 48–0",
+          "Covington-Douglas 42–12",
+          "Sasakwa 66–20"
+        ]
+      ],
+      "statsCaveat": "Medford’s 2026 season player and yardage tables were not posted on the checked MaxPreps page. Tipton’s four-game player coverage is incomplete; its team totals report 10 games and should not be treated as complete season totals."
+    },
+    "champ-2026-b2": {
+      "summary": "Both teams enter 13–0 on MaxPreps. Davenport allowed 28 points over its three playoff games; Pond Creek-Hunter allowed 34, all in its semifinal. Both teams shut out their first-round opponent.",
+      "common": [
+        [
+          "Yale",
+          "Pond Creek-Hunter 64–16",
+          "Davenport 56–0"
+        ],
+        [
+          "Depew",
+          "Pond Creek-Hunter 52–6",
+          "Davenport 52–6"
+        ],
+        [
+          "Welch",
+          "Pond Creek-Hunter 64–28",
+          "Davenport 52–0"
+        ],
+        [
+          "Keota",
+          "Pond Creek-Hunter 52–0",
+          "Davenport 50–14"
+        ]
+      ],
+      "source": "https://www.maxpreps.com/ok/football/game/davenport-vs-pond-creek-hunter/12-3-2026/?c=251d09de-f7f8-49c9-af9e-7a5c7ce73df2",
+      "paths": [
+        [
+          "Pond Creek-Hunter",
+          "Keota 52–0",
+          "Okeene 46–0",
+          "Texhoma 52–34"
+        ],
+        [
+          "Davenport",
+          "Welch 52–0",
+          "Shattuck 52–6",
+          "Oklahoma Bible 34–22"
+        ]
+      ],
+      "statsCaveat": "MaxPreps team and player tables for both teams were updated before the Nov. 27 semifinals and cover up to 12 games. Scoring and record summaries separately reflect posted schedules."
+    }
+  }
 }
