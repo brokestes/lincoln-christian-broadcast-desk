@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-11-15T19:47:09.703Z",
+  "generatedAt": "2026-12-02T02:14:45.293Z",
   "entries": [
     {
       "sport": "football",
@@ -1541,6 +1541,132 @@
                 "url": "https://www.maxpreps.com/ok/enid/chisholm-longhorns/football/stats/",
                 "date": "Checked Nov. 15, 2026",
                 "label": "MaxPreps"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sport": "football",
+      "gameDate": "2026-12-04",
+      "opponent": "Cascia Hall",
+      "checkedAt": "2026-12-02T02:14:45.293Z",
+      "status": "published-with-gaps",
+      "gaps": [
+        "Venue is disputed across public sources; confirm with OSSAA or schools",
+        "Cascia MaxPreps player stats were last updated September 13 and do not represent a verified full season",
+        "Current roster is a published MaxPreps list and should be confirmed on game day",
+        "First-ever varsity meeting remains unverified"
+      ],
+      "matchupNotice": {
+        "text": "CLASS 2A-I SEMIFINAL · Friday, Dec. 4 at 7 p.m. Central per MaxPreps. Venue requires confirmation: MaxPreps lists Lincoln as home, On SI lists Cascia, and another playoff schedule lists Oologah.",
+        "url": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840",
+        "date": "Checked Dec. 1, 2026",
+        "label": "MaxPreps matchup"
+      },
+      "sections": {
+        "lincolnStory": [
+          {
+            "text": "QUARTERFINAL · Lincoln defeated Chisholm 49–3 and Claremore Sequoyah 63–6 in the opening round.",
+            "url": "https://www.maxpreps.com/tournament/2pCWJ8NZa0SSF0omgyMgSA/b0kMqLzmBEa-wUdfDRigtQ/football-26/2026-oklahoma-high-school-football-playoff-brackets-ossaa-class-2a-i.htm",
+            "date": "Checked Dec. 1, 2026",
+            "label": "2A-I playoff bracket"
+          },
+          {
+            "text": "RECORD · MaxPreps lists Lincoln 11–1; one win is an awarded forfeit, not an on-field game.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/schedule/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps schedule"
+          },
+          {
+            "text": "LINCOLN LEADERS · MaxPreps lists Major Brooks with 2,196 passing yards and 27 TD on individual player rows covering 11 games; the table includes a different number of games in team totals. Check coverage before averages.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps season stats"
+          },
+          {
+            "text": "CONTEXT · Lincoln athletics says the Bulldogs advanced to a ninth straight state semifinal after the Chisholm win.",
+            "url": "https://lcssports.com/news/2026/11/24/football-no-1-lincoln-heads-to-9th-straight-state-semifinal-after-dominant-49-3-win-over-chisholm.aspx",
+            "date": "Checked Dec. 1, 2026",
+            "label": "Lincoln athletics"
+          }
+        ],
+        "opponentStory": [
+          {
+            "text": "ROAD TO THE SEMIFINAL · Cascia beat Lindsay 41–0, then Checotah 38–13. MaxPreps lists the Commandos 12–0, including 7–0 in district play.",
+            "url": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/schedule/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps schedule"
+          },
+          {
+            "text": "RECENT FORM · Checotah’s 13 points followed four Cascia shutouts against Bethel, Perry, Dewey and Lindsay.",
+            "url": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/schedule/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps schedule"
+          },
+          {
+            "text": "COACH · MaxPreps lists Joe Medina as head coach; its public roster lists Fisher Lai #4, Dason McBride #16, Logan Hickerson #17 and Alex Nathman #18. Confirm game-day roster and positions.",
+            "url": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/roster/print/?print=1",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps roster"
+          },
+          {
+            "text": "KIEFER GAME · Cascia scored 21 unanswered fourth-quarter points to win 28–14 on Oct. 15; Dason McBride scored four rushing touchdowns.",
+            "url": "https://www.touchdownfridaynight.com/story/4948/cascia-rallies-to-topple-kiefer",
+            "date": "Checked Dec. 1, 2026",
+            "label": "Touchdown Friday Night"
+          },
+          {
+            "text": "POSTSEASON · Cascia’s win over Checotah sent it to its first semifinal since 2016, according to a Nov. 25 report.",
+            "url": "https://sports.yahoo.com/high-school-sports/articles/oklahoma-high-school-football-top-143001142.html",
+            "date": "Checked Dec. 1, 2026",
+            "label": "High School on SI"
+          }
+        ],
+        "keys": [
+          {
+            "text": "COMMON OPPONENTS · Checotah: Lincoln 63–20; Cascia 38–13. Chisholm: Lincoln 49–3; Cascia 44–21. Scores are context rather than predictions.",
+            "url": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/schedule/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "Cascia schedule; compare Lincoln schedule"
+          },
+          {
+            "text": "BRACKET · Winner meets Washington or Kiefer in the 2A-I championship; MaxPreps lists the final for Dec. 12 at noon.",
+            "url": "https://www.maxpreps.com/tournament/2pCWJ8NZa0SSF0omgyMgSA/b0kMqLzmBEa-wUdfDRigtQ/football-26/2026-oklahoma-high-school-football-playoff-brackets-ossaa-class-2a-i.htm",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps bracket"
+          },
+          {
+            "text": "VENUE NOT CONFIRMED · A playoff schedule lists Oologah, MaxPreps says Lincoln is home, and On SI lists Cascia. Confirm with the schools or OSSAA before announcing the site.",
+            "url": "https://playoffsschedules.com/2026-oklahoma-high-school-football-playoff-brackets/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "Playoff schedule"
+          },
+          {
+            "text": "CASCIA STATS CAUTION · The public MaxPreps stat leaders were last updated Sept. 13; their game coverage is not specified and they must not be treated as full-season totals.",
+            "url": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/stats/",
+            "date": "Checked Dec. 1, 2026",
+            "label": "MaxPreps stats"
+          },
+          {
+            "text": "FIRST MEETING · Prior varsity head-to-head history has not been independently verified; do not state this is the first-ever meeting without confirmation.",
+            "url": "https://www.iwasatthegame.com/FBH2H.aspx",
+            "date": "Checked Dec. 1, 2026",
+            "label": "Historical archive"
+          }
+        ]
+      },
+      "rosterFacts": {
+        "Cascia Hall": [
+          {
+            "name": "Dason McBride",
+            "facts": [
+              {
+                "text": "Scored four rushing touchdowns against Kiefer on Oct. 15, including three in the fourth quarter.",
+                "url": "https://www.touchdownfridaynight.com/story/4948/cascia-rallies-to-topple-kiefer",
+                "date": "Checked Dec. 1, 2026",
+                "label": "Touchdown Friday Night"
               }
             ]
           }
