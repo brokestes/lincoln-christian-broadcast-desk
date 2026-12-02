@@ -2,7 +2,7 @@
   "version": 1,
   "timeZone": "America/Chicago",
   "season": "2026-27",
-  "generatedAt": "2026-12-02T02:14:05.589Z",
+  "generatedAt": "2026-12-02T02:20:41.196Z",
   "target": {
     "date": "2026-12-04",
     "opponent": "Cascia Hall",
@@ -18968,45 +18968,859 @@
         ]
       },
       "stats": {
-        "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/stats/",
-        "checkedAt": "2026-12-02T02:14:05.589Z",
-        "updatedAt": "2026-09-13T06:30:00Z",
+        "source": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+        "sourceLabel": "Cascia staff sheets provided by Doug Nelson",
+        "checkedAt": "2026-12-02T02:20:41.195Z",
+        "updatedAt": "2026-11-21T12:00:00Z",
         "status": "ok",
-        "games": null,
+        "games": 12,
         "tables": [
           {
-            "title": "Published leaders · limited coverage",
+            "title": "Rushing",
             "headers": [
-              "#",
               "Athlete Name",
-              "Published category",
-              "Value"
+              "Car",
+              "Yds",
+              "TD"
             ],
             "titles": [
-              "#",
               "Athlete Name",
-              "Published category",
-              "Value"
+              "Car",
+              "Yds",
+              "TD"
             ],
             "rows": [
               [
-                "16",
                 "Dason McBride",
-                "Rushing yards/game",
-                "72.0"
+                "197",
+                "1573",
+                "16"
               ],
               [
-                "17",
                 "Logan Hickerson",
-                "Passing touchdowns",
+                "74",
+                "287",
+                "8"
+              ],
+              [
+                "Hastings Daniels",
+                "21",
+                "236",
+                "4"
+              ],
+              [
+                "Quinn Livingston",
+                "46",
+                "170",
+                "5"
+              ],
+              [
+                "Mason Whitfill",
+                "27",
+                "151",
+                "1"
+              ],
+              [
+                "Jack Wells",
+                "26",
+                "150",
+                "1"
+              ],
+              [
+                "Manhattan Duffie",
+                "13",
+                "121",
+                "1"
+              ],
+              [
+                "Jack Norvell",
+                "2",
+                "37",
+                "0"
+              ],
+              [
+                "Fisher Lai",
+                "9",
+                "36",
                 "2"
               ],
               [
-                "4",
-                "Fisher Lai",
-                "Receiving yards/game",
-                "51.0"
+                "Zane Williams",
+                "9",
+                "29",
+                "0"
+              ],
+              [
+                "Aiden Estep",
+                "2",
+                "7",
+                "1"
+              ],
+              [
+                "Alex Nathman",
+                "1",
+                "6",
+                "0"
+              ],
+              [
+                "Ethan Gill",
+                "1",
+                "3",
+                "0"
+              ],
+              [
+                "Brock VanZandt",
+                "1",
+                "-7",
+                "0"
               ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Passing",
+            "headers": [
+              "Athlete Name",
+              "Att",
+              "C",
+              "Yds",
+              "TD",
+              "Int"
+            ],
+            "titles": [
+              "Athlete Name",
+              "Att",
+              "C",
+              "Yds",
+              "TD",
+              "Int"
+            ],
+            "rows": [
+              [
+                "Logan Hickerson",
+                "145",
+                "99",
+                "1584",
+                "25",
+                "4"
+              ],
+              [
+                "Manhattan Duffie",
+                "6",
+                "4",
+                "111",
+                "1",
+                "0"
+              ],
+              [
+                "Hastings Daniels",
+                "3",
+                "2",
+                "16",
+                "0",
+                "1"
+              ],
+              [
+                "Zane Williams",
+                "1",
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Receiving",
+            "headers": [
+              "Athlete Name",
+              "Rec",
+              "Yds",
+              "TD"
+            ],
+            "titles": [
+              "Athlete Name",
+              "Rec",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Fisher Lai",
+                "41",
+                "527",
+                "9"
+              ],
+              [
+                "Alex Nathman",
+                "22",
+                "391",
+                "8"
+              ],
+              [
+                "Dason McBride",
+                "11",
+                "237",
+                "2"
+              ],
+              [
+                "Vaughn Graham",
+                "8",
+                "131",
+                "2"
+              ],
+              [
+                "Whit Lai",
+                "7",
+                "126",
+                "1"
+              ],
+              [
+                "Manhattan Duffie",
+                "6",
+                "97",
+                "3"
+              ],
+              [
+                "Quinn Livingston",
+                "3",
+                "39",
+                "0"
+              ],
+              [
+                "John Cannon",
+                "2",
+                "31",
+                "0"
+              ],
+              [
+                "Josh Lewis",
+                "1",
+                "19",
+                "1"
+              ],
+              [
+                "Henry Rabb",
+                "1",
+                "13",
+                "0"
+              ],
+              [
+                "Ray Farrell",
+                "1",
+                "13",
+                "0"
+              ],
+              [
+                "Brock VanZandt",
+                "1",
+                "12",
+                "0"
+              ],
+              [
+                "Truman Brown",
+                "1",
+                "3",
+                "0"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Defensive Fumble Recoveries",
+            "headers": [
+              "Athlete Name",
+              "Recoveries",
+              "Yds",
+              "TD"
+            ],
+            "titles": [
+              "Athlete Name",
+              "Rec",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Quinn Livingston",
+                "2",
+                "0",
+                "0"
+              ],
+              [
+                "Henry Rabb",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Logan Hickerson",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Blake England",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Cooper Philpott",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Truman Brown",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Jude Siegfried",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Jacob Toppins",
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Defensive Statistics · Interceptions",
+            "headers": [
+              "Athlete Name",
+              "Int",
+              "Yds",
+              "TD"
+            ],
+            "titles": [
+              "Athlete Name",
+              "Int",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Henry Rabb",
+                "3",
+                "11",
+                "0"
+              ],
+              [
+                "Mason Shadlow",
+                "2",
+                "47",
+                "1"
+              ],
+              [
+                "Manhattan Duffie",
+                "2",
+                "16",
+                "1"
+              ],
+              [
+                "Brock VanZandt",
+                "1",
+                "29",
+                "1"
+              ],
+              [
+                "Fisher Lai",
+                "1",
+                "28",
+                "0"
+              ],
+              [
+                "John Cannon",
+                "1",
+                "22",
+                "0"
+              ],
+              [
+                "Cooper Philpott",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Logan Hickerson",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Ray Farrell",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "Alex Nathman",
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Kickoff Returns",
+            "headers": [
+              "Athlete Name",
+              "No",
+              "Yds",
+              "TD"
+            ],
+            "titles": [
+              "Athlete Name",
+              "No",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Manhattan Duffie",
+                "7",
+                "213",
+                "0"
+              ],
+              [
+                "Dason McBride",
+                "4",
+                "55",
+                "0"
+              ],
+              [
+                "Cooper Philpott",
+                "2",
+                "36",
+                "0"
+              ],
+              [
+                "Mason Shadlow",
+                "1",
+                "29",
+                "0"
+              ],
+              [
+                "Whit Lai",
+                "2",
+                "28",
+                "0"
+              ],
+              [
+                "Ray Farrell",
+                "1",
+                "16",
+                "0"
+              ],
+              [
+                "John Cannon",
+                "1",
+                "14",
+                "0"
+              ],
+              [
+                "Josh Lewis",
+                "1",
+                "5",
+                "0"
+              ],
+              [
+                "Henry Rabb",
+                "1",
+                "4",
+                "0"
+              ],
+              [
+                "Jack Wells",
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Punt Returns",
+            "headers": [
+              "Athlete Name",
+              "No",
+              "Yds",
+              "TD"
+            ],
+            "titles": [
+              "Athlete Name",
+              "No",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Whit Lai",
+                "13",
+                "301",
+                "2"
+              ],
+              [
+                "Manhattan Duffie",
+                "6",
+                "122",
+                "1"
+              ],
+              [
+                "Fisher Lai",
+                "6",
+                "41",
+                "0"
+              ],
+              [
+                "Alex Nathman",
+                "2",
+                "41",
+                "0"
+              ],
+              [
+                "Dason McBride",
+                "2",
+                "18",
+                "0"
+              ],
+              [
+                "Ray Farrell",
+                "1",
+                "45",
+                "0"
+              ],
+              [
+                "Cooper Philpott",
+                "1",
+                "13",
+                "0"
+              ],
+              [
+                "John Cannon",
+                "1",
+                "11",
+                "0"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Points",
+            "headers": [
+              "Athlete Name",
+              "TD",
+              "FG",
+              "PAT",
+              "2PT",
+              "SF",
+              "Total"
+            ],
+            "titles": [
+              "Athlete Name",
+              "TD",
+              "FG",
+              "PAT",
+              "2PT",
+              "SF",
+              "Total"
+            ],
+            "rows": [
+              [
+                "Dason McBride",
+                "18",
+                "",
+                "",
+                "",
+                "",
+                "108"
+              ],
+              [
+                "Mason Shadlow",
+                "1",
+                "4",
+                "51",
+                "",
+                "",
+                "69"
+              ],
+              [
+                "Fisher Lai",
+                "11",
+                "",
+                "",
+                "",
+                "",
+                "66"
+              ],
+              [
+                "Logan Hickerson",
+                "8",
+                "",
+                "",
+                "",
+                "",
+                "48"
+              ],
+              [
+                "Alex Nathman",
+                "8",
+                "",
+                "",
+                "",
+                "",
+                "48"
+              ],
+              [
+                "Manhattan Duffie",
+                "6",
+                "",
+                "",
+                "",
+                "",
+                "36"
+              ],
+              [
+                "Quinn Livingston",
+                "5",
+                "",
+                "",
+                "",
+                "",
+                "30"
+              ],
+              [
+                "Hastings Daniels",
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "24"
+              ],
+              [
+                "Whit Lai",
+                "3",
+                "",
+                "",
+                "",
+                "",
+                "18"
+              ],
+              [
+                "Brock VanZandt",
+                "1",
+                "",
+                "7",
+                "",
+                "",
+                "13"
+              ],
+              [
+                "Vaughn Graham",
+                "2",
+                "",
+                "",
+                "",
+                "",
+                "12"
+              ],
+              [
+                "Truman Brown",
+                "",
+                "",
+                "",
+                "6",
+                "",
+                "6"
+              ],
+              [
+                "Josh Lewis",
+                "1",
+                "",
+                "",
+                "",
+                "",
+                "6"
+              ],
+              [
+                "Aiden Estep",
+                "1",
+                "",
+                "",
+                "",
+                "",
+                "6"
+              ],
+              [
+                "Jack Wells",
+                "1",
+                "",
+                "",
+                "",
+                "",
+                "6"
+              ],
+              [
+                "Mason Whitfill",
+                "1",
+                "",
+                "",
+                "",
+                "",
+                "6"
+              ],
+              [
+                "Team",
+                "",
+                "",
+                "",
+                "",
+                "1",
+                "2"
+              ],
+              [
+                "Davis Ward",
+                "",
+                "",
+                "",
+                "2",
+                "",
+                "2"
+              ],
+              [
+                "Rowan Alexander",
+                "",
+                "",
+                "",
+                "1",
+                "",
+                "1"
+              ]
+            ],
+            "total": []
+          },
+          {
+            "title": "Rushing · Checotah game only",
+            "headers": [
+              "Athlete Name",
+              "Car",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Dason McBride",
+                "21",
+                "193",
+                "1"
+              ],
+              [
+                "Logan Hickerson",
+                "3",
+                "14",
+                "0"
+              ],
+              [
+                "Quinn Livingston",
+                "2",
+                "12",
+                "0"
+              ]
+            ],
+            "titles": [
+              "Athlete Name",
+              "Car",
+              "Yds",
+              "TD"
+            ],
+            "total": []
+          },
+          {
+            "title": "Passing · Checotah game only",
+            "headers": [
+              "Athlete Name",
+              "Att",
+              "C",
+              "Yds",
+              "TD",
+              "Int"
+            ],
+            "rows": [
+              [
+                "Logan Hickerson",
+                "16",
+                "10",
+                "187",
+                "4",
+                "1"
+              ]
+            ],
+            "titles": [
+              "Athlete Name",
+              "Att",
+              "C",
+              "Yds",
+              "TD",
+              "Int"
+            ],
+            "total": []
+          },
+          {
+            "title": "Receiving · Checotah game only",
+            "headers": [
+              "Athlete Name",
+              "Rec",
+              "Yds",
+              "TD"
+            ],
+            "rows": [
+              [
+                "Alex Nathman",
+                "5",
+                "107",
+                "3"
+              ],
+              [
+                "Fisher Lai",
+                "2",
+                "48",
+                "1"
+              ],
+              [
+                "Vaughn Graham",
+                "1",
+                "20",
+                "0"
+              ],
+              [
+                "Whit Lai",
+                "1",
+                "11",
+                "0"
+              ],
+              [
+                "Dason McBride",
+                "1",
+                "1",
+                "0"
+              ]
+            ],
+            "titles": [
+              "Athlete Name",
+              "Rec",
+              "Yds",
+              "TD"
             ],
             "total": []
           }
