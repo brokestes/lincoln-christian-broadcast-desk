@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-01T05:51:44.618Z",
+  "generatedAt": "2026-12-02T02:17:09.617Z",
   "sports": {
     "girls-basketball": {
       "source": "https://lcssports.com/sports/womens-basketball/schedule",
@@ -378,7 +378,7 @@
     "football": {
       "source": "https://lcssports.com/sports/football/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-01T05:51:44.618Z",
+      "checkedAt": "2026-12-02T02:17:09.617Z",
       "status": "ok",
       "events": [
         {
@@ -545,9 +545,14 @@
           "site": "Away",
           "venue": "",
           "district": false,
-          "result": "",
+          "result": "W, 58-0",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "resultProvenance": {
+            "source": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/schedule/",
+            "checkedAt": "2026-12-02T02:17:09.617Z",
+            "note": "MaxPreps final; school calendar has not posted a result."
+          }
         },
         {
           "id": "official-football-5452",
@@ -558,6 +563,44 @@
           "opponent": "Roland Rangers",
           "site": "Home",
           "venue": "Dennis Byrd Stadium/Willie George Field",
+          "district": false,
+          "result": "W, 58-12",
+          "kind": "Game",
+          "status": "completed",
+          "resultProvenance": {
+            "source": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/schedule/",
+            "checkedAt": "2026-12-02T02:17:09.617Z",
+            "note": "MaxPreps final; school calendar has not posted a result."
+          }
+        },
+        {
+          "id": "playoff-2026-11-20",
+          "sourceId": "playoff-2026-11-20",
+          "sport": "football",
+          "date": "2026-11-20",
+          "time": "19:00",
+          "opponent": "Chisholm",
+          "site": "Home",
+          "venue": "Dennis Byrd Stadium/Willie George Field",
+          "district": false,
+          "result": "W 49-3",
+          "kind": "Game",
+          "status": "completed",
+          "resultProvenance": {
+            "source": "https://www.maxpreps.com/tournament/2pCWJ8NZa0SSF0omgyMgSA/b0kMqLzmBEa-wUdfDRigtQ/football-26/2026-oklahoma-high-school-football-playoff-brackets-ossaa-class-2a-i.htm",
+            "checkedAt": "2026-12-02T02:17:09.617Z",
+            "note": "MaxPreps playoff bracket; school schedule pending."
+          }
+        },
+        {
+          "id": "playoff-2026-12-04",
+          "sourceId": "playoff-2026-12-04",
+          "sport": "football",
+          "date": "2026-12-04",
+          "time": "19:00",
+          "opponent": "Cascia Hall",
+          "site": "Neutral (verify)",
+          "venue": "Venue to confirm",
           "district": false,
           "result": "",
           "kind": "Game",
