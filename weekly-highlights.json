@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-02T02:14:45.293Z",
+  "generatedAt": "2026-12-02T02:21:44.262Z",
   "entries": [
     {
       "sport": "football",
@@ -1551,13 +1551,13 @@
       "sport": "football",
       "gameDate": "2026-12-04",
       "opponent": "Cascia Hall",
-      "checkedAt": "2026-12-02T02:14:45.293Z",
+      "checkedAt": "2026-12-02T02:21:44.262Z",
       "status": "published-with-gaps",
       "gaps": [
         "Venue is disputed across public sources; confirm with OSSAA or schools",
-        "Cascia MaxPreps player stats were last updated September 13 and do not represent a verified full season",
         "Current roster is a published MaxPreps list and should be confirmed on game day",
-        "First-ever varsity meeting remains unverified"
+        "First-ever varsity meeting remains unverified",
+        "Cascia staff-sheet season statistics cover through Checotah; roster names and selected historical claims need game-day confirmation"
       ],
       "matchupNotice": {
         "text": "CLASS 2A-I SEMIFINAL · Friday, Dec. 4 at 7 p.m. Central per MaxPreps. Venue requires confirmation: MaxPreps lists Lincoln as home, On SI lists Cascia, and another playoff schedule lists Oologah.",
@@ -1622,6 +1622,36 @@
             "url": "https://sports.yahoo.com/high-school-sports/articles/oklahoma-high-school-football-top-143001142.html",
             "date": "Checked Dec. 1, 2026",
             "label": "High School on SI"
+          },
+          {
+            "text": "SUPPLIED SEASON TOTALS · Through the Checotah quarterfinal: Dason McBride 1,573 rushing yards and 16 rushing TD; Logan Hickerson 1,584 passing yards and 25 passing TD; Fisher Lai 41 catches, 527 yards and 9 receiving TD. Full tables appear under Stats.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
+          },
+          {
+            "text": "CHECOTAH QUARTERFINAL · Hickerson went 10-for-16 for 187 yards, four touchdowns and one interception. McBride rushed 21 times for 193 yards and one TD; Alex Nathman caught five passes for 107 yards and three TD and intercepted a pass.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
+          },
+          {
+            "text": "PROGRAM CONTEXT · The supplied notes list five Cascia OSSAA football titles in 1989, 1999, 2007, 2008 and 2009 and 40 straight playoff seasons through 2026; verify the streak before air.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
+          },
+          {
+            "text": "COACHING · Supplied game notes describe Joe Medina as a 1984 Cascia graduate in his 28th season and list assistants Bob Craig, Kyle Taylor, Ronnie Miller, Baylor Conde and Brad Hensley.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
+          },
+          {
+            "text": "PRESEASON CONTEXT · The supplied preview names the defense the Blue Swarm and credits Aiden Estep with 108 tackles and Fisher Lai with 721 receiving yards in the PRIOR season. These are not 2026 totals.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
           }
         ],
         "keys": [
@@ -1644,16 +1674,22 @@
             "label": "Playoff schedule"
           },
           {
-            "text": "CASCIA STATS CAUTION · The public MaxPreps stat leaders were last updated Sept. 13; their game coverage is not specified and they must not be treated as full-season totals.",
-            "url": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/stats/",
-            "date": "Checked Dec. 1, 2026",
-            "label": "MaxPreps stats"
-          },
-          {
             "text": "FIRST MEETING · Prior varsity head-to-head history has not been independently verified; do not state this is the first-ever meeting without confirmation.",
             "url": "https://www.iwasatthegame.com/FBH2H.aspx",
             "date": "Checked Dec. 1, 2026",
             "label": "Historical archive"
+          },
+          {
+            "text": "SOURCE NOTE · Cascia's supplied season tables run through the Nov. 20 Checotah quarterfinal. Checotah game-only lines are identified separately; missing tackles or other statistics are not zero.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
+          },
+          {
+            "text": "VERIFY BEFORE AIR · The supplied notes use both Shadlow and Shadwell for the kicker and describe the Checotah quarterfinal once as a semifinal. They claim a first-ever varsity meeting; that claim remains unverified.",
+            "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+            "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+            "label": "Supplied Cascia materials"
           }
         ]
       },
@@ -1667,6 +1703,78 @@
                 "url": "https://www.touchdownfridaynight.com/story/4948/cascia-rallies-to-topple-kiefer",
                 "date": "Checked Dec. 1, 2026",
                 "label": "Touchdown Friday Night"
+              },
+              {
+                "text": "Season through Checotah: 197 carries, 1,573 yards and 16 rushing touchdowns; 193 yards and a touchdown against Checotah.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
+              }
+            ]
+          },
+          {
+            "name": "Logan Hickerson",
+            "facts": [
+              {
+                "text": "Season through Checotah: 99 completions on 145 attempts, 1,584 yards, 25 TD and four interceptions.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
+              }
+            ]
+          },
+          {
+            "name": "Alex Nathman",
+            "facts": [
+              {
+                "text": "Through Checotah: 22 receptions for 391 yards and eight TD; five catches for 107 yards and three TD in that game.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
+              }
+            ]
+          },
+          {
+            "name": "Fisher Lai",
+            "facts": [
+              {
+                "text": "Season through Checotah: 41 receptions, 527 yards and nine receiving touchdowns.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
+              }
+            ]
+          },
+          {
+            "name": "Quinn Livingston",
+            "facts": [
+              {
+                "text": "Season through Checotah: 170 rushing yards and five rushing touchdowns; two fumble recoveries.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
+              }
+            ]
+          },
+          {
+            "name": "Henry Rabb",
+            "facts": [
+              {
+                "text": "Through Checotah, supplied sheet lists three interceptions and a fumble recovery.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
+              }
+            ]
+          },
+          {
+            "name": "Whit Lai",
+            "facts": [
+              {
+                "text": "Through Checotah, supplied sheet lists 13 punt returns for 301 yards and two touchdowns.",
+                "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
+                "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
+                "label": "Supplied Cascia materials"
               }
             ]
           }
