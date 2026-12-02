@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>STAGING - Lincoln Broadcast Desk (private)</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><strong>STAGING</strong> Lincoln Christian Broadcast Desk <span id="who"></span><button id="logout" hidden>Sign out</button></header>
+<main>
+<section id="login"><h1>Private desk</h1><p>Authorized accounts only.</p>
+<form id="loginForm"><label>Email <input name="email" type="email" autocomplete="username" required></label>
+<label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+<details><summary>First-time setup</summary><label>Setup token <input name="setupToken" type="password" autocomplete="off"></label>
+<small>Sets a password (14+ characters) once for an authorized email.</small><button type="button" id="setupBtn">Set password</button></details>
+<button>Sign in</button><p id="loginErr" role="alert"></p></form></section>
+<section id="desk" hidden>
+<div class="bar"><label>Sport <select id="sport"><option value="">All</option><option>football</option><option>boys-basketball</option><option>girls-basketball</option></select></label>
+<label>Season <select id="season"><option value="">All</option></select></label><button id="importBtn">Import public feeds</button><span id="msg"></span></div>
+<table><thead><tr><th>Date</th><th>Sport</th><th>Opponent</th><th>Result</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<dialog id="edit"><form method="dialog" id="editForm"><h2 id="editTitle"></h2><div id="fields"></div><p><small>Hand-entered values are kept and never overwritten by feed imports. Clear a field to return to the feed value.</small></p><button value="save">Save</button> <button value="cancel" formnovalidate>Cancel</button></form></dialog>
+<details class="assistant"><summary>Assistant (disabled)</summary><p>The AI assistant is not enabled in staging. No requests are sent anywhere.</p><textarea disabled placeholder="Unavailable"></textarea><button disabled>Send</button></details>
+</section></main><script src="/app.js"></script></body></html>
