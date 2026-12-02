@@ -1,0 +1,3 @@
+TEMPORARY PUBLIC PUBLISHING TEST
+This file verifies the LC Broadcast Desk GitHub Pages publishing connection. It contains no private information and will be removed after verification.
+Test marker: LC-DESK-20261202-7C49A
