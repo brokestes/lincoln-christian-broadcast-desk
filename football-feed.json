@@ -2,8 +2,14 @@
   "version": 1,
   "timeZone": "America/Chicago",
   "season": "2026-27",
-  "generatedAt": "2026-11-29T21:48:47.208Z",
-  "target": null,
+  "generatedAt": "2026-12-02T02:14:05.589Z",
+  "target": {
+    "date": "2026-12-04",
+    "opponent": "Cascia Hall",
+    "time": "19:00",
+    "site": "Neutral (verify)",
+    "source": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840"
+  },
   "officialSchedule": {
     "source": "https://lcssports.com/sports/football/schedule",
     "season": "2026-27",
@@ -1014,14 +1020,15 @@
             "opponent": "Cascia Hall",
             "opponentBase": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/",
             "mascot": "Commandos",
-            "site": "Home",
+            "site": "Neutral (verify)",
             "district": false,
             "result": "",
             "score": null,
             "opponentScore": null,
             "status": "scheduled",
             "url": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840",
-            "kind": "Game"
+            "kind": "Game",
+            "venue": "Venue unconfirmed"
           }
         ],
         "record": "11-1",
@@ -18601,7 +18608,7 @@
             "opponent": "Lincoln Christian",
             "opponentBase": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/",
             "mascot": "Bulldogs",
-            "site": "Away",
+            "site": "Neutral (verify)",
             "district": false,
             "result": "",
             "score": null,
@@ -18621,12 +18628,390 @@
         "mascot": "Commandos"
       },
       "roster": {
-        "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/roster/",
-        "status": "error",
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
-        "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
+        "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/roster/print/?print=1",
+        "checkedAt": "2026-12-02T02:14:05.589Z",
+        "status": "ok",
+        "players": [
+          {
+            "sourceId": "cascia-maxpreps-0",
+            "number": "4",
+            "name": "Fisher Lai",
+            "grade": "Sr.",
+            "position": "WR, CB",
+            "height": "5'11\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-1",
+            "number": "5",
+            "name": "Quinn Livingston",
+            "grade": "Jr.",
+            "position": "RB, MLB",
+            "height": "5'10\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-2",
+            "number": "6",
+            "name": "Carter Nathman",
+            "grade": "",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-3",
+            "number": "8",
+            "name": "Ray Farrell",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-4",
+            "number": "9",
+            "name": "Will Collins",
+            "grade": "Jr.",
+            "position": "TE, MLB",
+            "height": "5'10\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-5",
+            "number": "10",
+            "name": "Hastings Daniels",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-6",
+            "number": "14",
+            "name": "Whit Lai",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-7",
+            "number": "15",
+            "name": "Henry Rabb",
+            "grade": "Jr.",
+            "position": "WR, OLB",
+            "height": "5'10\"",
+            "weight": "150 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-8",
+            "number": "16",
+            "name": "Dason McBride",
+            "grade": "Jr.",
+            "position": "QB, OLB",
+            "height": "5'11\"",
+            "weight": "172 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-9",
+            "number": "17",
+            "name": "Logan Hickerson",
+            "grade": "Jr.",
+            "position": "QB, OLB",
+            "height": "6'0\"",
+            "weight": "180 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-10",
+            "number": "18",
+            "name": "Alex Nathman",
+            "grade": "Sr.",
+            "position": "WR, CB",
+            "height": "6'2\"",
+            "weight": "180 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-11",
+            "number": "19",
+            "name": "Johnny Cannon",
+            "grade": "Sr.",
+            "position": "CB, WR",
+            "height": "5'10\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-12",
+            "number": "21",
+            "name": "Beckett Hood",
+            "grade": "Jr.",
+            "position": "WR, OLB",
+            "height": "5'10\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-13",
+            "number": "22",
+            "name": "Brock Vanzandt",
+            "grade": "Sr.",
+            "position": "WR, CB",
+            "height": "5'10\"",
+            "weight": "150 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-14",
+            "number": "24",
+            "name": "Jacob Toppins",
+            "grade": "Sr.",
+            "position": "WR, OLB",
+            "height": "6'2\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-15",
+            "number": "26",
+            "name": "Bennett Rodgers",
+            "grade": "Jr.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-16",
+            "number": "30",
+            "name": "Jaxon Garrett",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-17",
+            "number": "41",
+            "name": "Brady Garrett",
+            "grade": "Jr.",
+            "position": "OLB, WR",
+            "height": "5'10\"",
+            "weight": "150 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-18",
+            "number": "43",
+            "name": "Nicholas Kutmas",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-19",
+            "number": "46",
+            "name": "Oliver Sack",
+            "grade": "Jr.",
+            "position": "TE, MLB",
+            "height": "5'10\"",
+            "weight": "150 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-20",
+            "number": "48",
+            "name": "Carter Rahhal",
+            "grade": "Jr.",
+            "position": "TE, OLB",
+            "height": "5'10\"",
+            "weight": "150 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-21",
+            "number": "51",
+            "name": "Aiden Estep",
+            "grade": "Sr.",
+            "position": "MLB, T",
+            "height": "6'1\"",
+            "weight": "190 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-22",
+            "number": "52",
+            "name": "Foster Gray",
+            "grade": "Jr.",
+            "position": "T, DE",
+            "height": "5'11\"",
+            "weight": "180 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-23",
+            "number": "54",
+            "name": "Brooks Stanford",
+            "grade": "Sr.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-24",
+            "number": "56",
+            "name": "Henry Gipson",
+            "grade": "Jr.",
+            "position": "G, DE",
+            "height": "5'8\"",
+            "weight": "180 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-25",
+            "number": "61",
+            "name": "Brady Webster",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-26",
+            "number": "62",
+            "name": "Michael Jones",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-27",
+            "number": "64",
+            "name": "Ethan Heckenkemper",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-28",
+            "number": "65",
+            "name": "Rowan Alexander",
+            "grade": "Sr.",
+            "position": "G, DT",
+            "height": "6'0\"",
+            "weight": "240 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-29",
+            "number": "70",
+            "name": "Blake England",
+            "grade": "Sr.",
+            "position": "DE, T",
+            "height": "6'4\"",
+            "weight": "220 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-30",
+            "number": "72",
+            "name": "Tommy Klein",
+            "grade": "So.",
+            "position": "G",
+            "height": "6'1\"",
+            "weight": "250 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-31",
+            "number": "74",
+            "name": "Bennett Heatherman",
+            "grade": "Jr.",
+            "position": "G, DT",
+            "height": "5'11\"",
+            "weight": "200 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-32",
+            "number": "76",
+            "name": "Jude Aquino",
+            "grade": "Sr.",
+            "position": "T, DT",
+            "height": "6'0\"",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-33",
+            "number": "82",
+            "name": "Barrett Roller",
+            "grade": "Jr.",
+            "position": "TE, FS",
+            "height": "6'2\"",
+            "weight": "170 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-34",
+            "number": "86",
+            "name": "Vaughn Graham",
+            "grade": "Sr.",
+            "position": "T, MLB",
+            "height": "6'2\"",
+            "weight": "200 lbs"
+          },
+          {
+            "sourceId": "cascia-maxpreps-35",
+            "number": "87",
+            "name": "Ben Butler",
+            "grade": "So.",
+            "position": "",
+            "height": "",
+            "weight": ""
+          },
+          {
+            "sourceId": "cascia-maxpreps-36",
+            "number": "89",
+            "name": "Truman Brown",
+            "grade": "Jr.",
+            "position": "",
+            "height": "6'1\"",
+            "weight": "165 lbs"
+          }
+        ]
       },
-      "stats": null
+      "stats": {
+        "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/stats/",
+        "checkedAt": "2026-12-02T02:14:05.589Z",
+        "updatedAt": "2026-09-13T06:30:00Z",
+        "status": "ok",
+        "games": null,
+        "tables": [
+          {
+            "title": "Published leaders · limited coverage",
+            "headers": [
+              "#",
+              "Athlete Name",
+              "Published category",
+              "Value"
+            ],
+            "titles": [
+              "#",
+              "Athlete Name",
+              "Published category",
+              "Value"
+            ],
+            "rows": [
+              [
+                "16",
+                "Dason McBride",
+                "Rushing yards/game",
+                "72.0"
+              ],
+              [
+                "17",
+                "Logan Hickerson",
+                "Passing touchdowns",
+                "2"
+              ],
+              [
+                "4",
+                "Fisher Lai",
+                "Receiving yards/game",
+                "51.0"
+              ]
+            ],
+            "total": []
+          }
+        ]
+      }
     }
   },
   "news": {
