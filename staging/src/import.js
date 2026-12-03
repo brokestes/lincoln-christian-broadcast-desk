@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { importRecords } from './records.js';
 
 const SNAPSHOT_FILES = ['football-feed.json', 'schedule-feed.json', 'third-party-feed.json', 'schedule-overrides.json', 'weekly-highlights.json'];
 
@@ -58,6 +59,7 @@ export async function importFeeds(pool, root, actor = 'import') {
         [file, f.sha, f.json.season || null, f.json.generatedAt || f.json.checkedAt || null, f.json]);
       summary.snapshots += r.rowCount; summary.files[file] = f.sha.slice(0, 12);
     }
+    summary.records = await importRecords(client, root);
     await client.query('INSERT INTO import_runs (summary) VALUES ($1)', [summary]);
     await client.query('INSERT INTO audit_log (actor, action, detail) VALUES ($1,$2,$3)', [actor, 'import', summary]);
     await client.query('COMMIT');

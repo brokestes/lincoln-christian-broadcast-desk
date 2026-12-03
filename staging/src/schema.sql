@@ -80,3 +80,50 @@ CREATE TABLE IF NOT EXISTS audit_log (
   action TEXT NOT NULL,
   detail JSONB
 );
+
+-- Read-model of the public feed and embedded desk data. Importer-owned; manual data lives in data_overrides.
+CREATE TABLE IF NOT EXISTS data_records (
+  id BIGSERIAL PRIMARY KEY,
+  dataset TEXT NOT NULL,
+  sport TEXT NOT NULL,
+  season TEXT NOT NULL,
+  team TEXT NOT NULL DEFAULT '',
+  key TEXT NOT NULL,
+  game_date DATE,
+  opponent TEXT,
+  source TEXT,
+  source_file TEXT NOT NULL,
+  source_checked_at TIMESTAMPTZ,
+  status TEXT,                -- ok | error | unconfirmed | published-with-gaps ... as reported by the source file
+  payload JSONB NOT NULL,
+  content_hash TEXT NOT NULL,
+  first_seen_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (dataset, sport, season, team, key)
+);
+CREATE INDEX IF NOT EXISTS data_records_lookup ON data_records (dataset, sport, season);
+CREATE TABLE IF NOT EXISTS data_overrides (
+  id BIGSERIAL PRIMARY KEY,
+  dataset TEXT NOT NULL,
+  sport TEXT NOT NULL,
+  season TEXT NOT NULL,
+  team TEXT NOT NULL DEFAULT '',
+  key TEXT NOT NULL,
+  patch JSONB NOT NULL,
+  deleted BOOLEAN NOT NULL DEFAULT false,
+  version INT NOT NULL DEFAULT 1,
+  created_by TEXT NOT NULL,
+  updated_by TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (dataset, sport, season, team, key)
+);
+CREATE TABLE IF NOT EXISTS data_override_revisions (
+  id BIGSERIAL PRIMARY KEY,
+  override_id BIGINT NOT NULL REFERENCES data_overrides(id),
+  version INT NOT NULL,
+  patch JSONB NOT NULL,
+  deleted BOOLEAN NOT NULL,
+  actor TEXT NOT NULL,
+  at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

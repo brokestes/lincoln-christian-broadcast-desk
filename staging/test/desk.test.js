@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 
 process.env.DATABASE_URL ||= 'postgres://postgres:localtest@localhost:5433/postgres';
 process.env.AUTHORIZED_EMAILS = 'a@example.test,b@example.test';
+process.env.LOGIN_IP_LIMIT = '1000';
 process.env.SETUP_TOKEN = 'test-setup-token-' + Math.random();
 const { migrate, getPool, closePool } = await import('../src/db.js');
 const { createServer, seedUsers } = await import('../src/server.js');
@@ -185,4 +186,123 @@ test('feeds come from Postgres snapshots with hand edits overlaid and stay valid
     const x = await call('/' + f, s); assert.equal(x.status, 200); assert.equal(x.headers.get('x-data-source'), 'postgres-snapshot');
   }
   assert.deepEqual((await call('/third-party-feed.json', s)).json, JSON.parse(readFileSync(ROOT + 'third-party-feed.json', 'utf8')));
+});
+
+test('records import: structured data with source metadata, no regression on stale/failed sources', async () => {
+  const s = await signIn('a@example.test');
+  const p = getPool();
+  const n = async (ds) => (await p.query('SELECT count(*)::int n FROM data_records WHERE dataset=$1', [ds])).rows[0].n;
+  const fb = JSON.parse(readFileSync(ROOT + 'football-feed.json', 'utf8'));
+  const expectPlayers = Object.values(fb.teams).reduce((a, t) => a + ((t.roster && t.roster.players) || []).length, 0);
+  assert.ok(expectPlayers > 100);
+  const rp = await n('roster-player');
+  assert.ok(rp > 0 && rp <= expectPlayers); // duplicates collapse on (team,key) only
+  assert.equal(await n('research-entry'), JSON.parse(readFileSync(ROOT + 'weekly-highlights.json', 'utf8')).entries.length);
+  assert.ok(await n('basketball-roster-player') >= 7 && await n('football-stat-table') > 0 && await n('team-stats') > 0);
+  const rows = (await p.query("SELECT * FROM data_records WHERE dataset='research-entry' AND opponent='Cascia Hall'")).rows;
+  assert.equal(rows.length, 1); assert.equal(rows[0].sport, 'football'); assert.equal(rows[0].season, '2026-27'); assert.equal(String(rows[0].game_date.toISOString().slice(0, 10)), '2026-12-04');
+  const bb = (await p.query("SELECT status, source FROM data_records WHERE dataset='basketball-roster-player'")).rows;
+  assert.ok(bb.every((r) => r.status === 'unconfirmed' && /hudl/.test(r.source)));
+  // idempotent
+  const again = await call('/api/import', { method: 'POST', ...s, body: {} });
+  assert.equal(again.json.records.inserted, 0); assert.equal(again.json.records.updated, 0);
+  // older source data never replaces newer; a changed newer source updates
+  const { mkdtempSync, cpSync, writeFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(tmpdir() + '/rec-'); cpSync(ROOT, dir, { recursive: true, filter: (x) => !/node_modules|\.git/.test(x) });
+  const w = JSON.parse(readFileSync(dir + '/weekly-highlights.json')); const e = w.entries.find((x) => x.opponent === 'Cascia Hall');
+  e.checkedAt = '2020-01-01T00:00:00Z'; e.gaps = ['OLDER SNAPSHOT']; writeFileSync(dir + '/weekly-highlights.json', JSON.stringify(w));
+  const { importFeeds } = await import('../src/import.js');
+  await importFeeds(p, dir, 'test');
+  assert.ok(!JSON.stringify((await p.query("SELECT payload FROM data_records WHERE dataset='research-entry' AND opponent='Cascia Hall'")).rows[0].payload).includes('OLDER SNAPSHOT'));
+  e.checkedAt = '2099-01-01T00:00:00Z'; e.gaps = ['NEWER SNAPSHOT']; writeFileSync(dir + '/weekly-highlights.json', JSON.stringify(w));
+  const up = await importFeeds(p, dir, 'test'); assert.equal(up.records.updated, 1);
+  await importFeeds(p, ROOT, 'test'); // restore real data (older now) must not regress either
+  assert.ok(JSON.stringify((await p.query("SELECT payload FROM data_records WHERE dataset='research-entry' AND opponent='Cascia Hall'")).rows[0].payload).includes('NEWER SNAPSHOT'));
+  await p.query("UPDATE data_records SET payload=$1, content_hash='x', source_checked_at='2026-12-02T02:00:00Z' WHERE dataset='research-entry' AND opponent='Cascia Hall'", [e]);
+  // reset to real data for later tests
+  await p.query("DELETE FROM data_records WHERE dataset='research-entry' AND opponent='Cascia Hall'"); await importFeeds(p, ROOT, 'test');
+});
+
+test('coverage labels are computed from source dates, not invented', async () => {
+  const s = await signIn('a@example.test');
+  const c = (await call('/api/coverage', s)).json.coverage;
+  const roster = c.find((x) => x.dataset === 'roster-player');
+  assert.equal(roster.sport, 'football'); assert.equal(roster.season, '2026-27'); assert.ok(roster.errors === undefined);
+  assert.ok(roster.labels.some((l) => /last refresh failed/.test(l)), 'failed sources flagged');
+  assert.ok(roster.files.includes('football-feed.json') && roster.sources.length > 0);
+  const bb = c.find((x) => x.dataset === 'basketball-roster-player' && x.sport === 'girls-basketball');
+  assert.ok(bb.labels.some((l) => /unconfirmed/.test(l)));
+  // file data is weeks old in this test clock, so staleness must be flagged
+  const { coverage } = await import('../src/overrides.js');
+  const future = await coverage(new Date(Date.now() + 40 * 864e5));
+  assert.ok(future.every((x) => x.labels.some((l) => /^stale/.test(l))));
+  assert.equal((await call('/api/coverage')).status, 401);
+});
+
+test('overrides: validation, concurrency, exact-matchup scoping, overlay into the desk feeds, import never touches them', async () => {
+  const s = await signIn('a@example.test');
+  const put = (b) => call('/api/overrides', { method: 'PUT', ...s, body: b });
+  assert.equal((await call('/api/overrides', { method: 'PUT', body: {} })).status, 401);
+  // validation
+  assert.equal((await put({ dataset: 'bogus', sport: 'football', season: '2026-27', patch: {} })).status, 400);
+  assert.equal((await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', patch: { evil: 'x' } })).status, 400);
+  assert.equal((await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', team: 'Lincoln Christian', key: 'does-not-exist', patch: { grade: 'Sr.' } })).status, 400);
+  assert.equal((await put({ dataset: 'research-note', sport: 'football', season: '2026-27', key: '2026-12-04|Not A Team', patch: { text: 'x' } })).status, 400);
+  assert.equal((await put({ dataset: 'research-note', sport: 'football', season: '2026-27', key: '2026-12-04|Cascia Hall', patch: { text: 'x', url: 'http://insecure' } })).status, 400);
+  // hand-entered new player + edit of an imported player
+  const feedBefore = (await call('/football-feed.json', s)).json;
+  const imp = feedBefore.teams['Lincoln Christian'].roster.players[0];
+  const add = await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', patch: { name: 'Hand Player', number: '99' } });
+  assert.equal(add.status, 201); assert.ok(add.json.key.startsWith('manual-'));
+  const edit = await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', team: 'Lincoln Christian', key: imp.sourceId, patch: { grade: 'HAND-GRADE' } });
+  assert.equal(edit.status, 201);
+  const ff = (await call('/football-feed.json', s)).json;
+  const pl = ff.teams['Lincoln Christian'].roster.players;
+  assert.equal(pl.find((p) => p.sourceId === imp.sourceId).grade, 'HAND-GRADE');
+  assert.equal(pl.find((p) => p.sourceId === imp.sourceId).name, imp.name, 'untouched fields keep source values');
+  assert.ok(pl.some((p) => p.name === 'Hand Player' && p.manualEntry));
+  assert.ok(ff.officialRoster.players.some((p) => p.name === 'Hand Player'));
+  assert.equal(ff.teams['Heritage Hall'].roster.players.length, feedBefore.teams['Heritage Hall'].roster.players.length, 'other teams unchanged');
+  // concurrency
+  assert.equal((await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', team: 'Lincoln Christian', key: imp.sourceId, patch: { grade: 'X' } })).status, 409, 'create-over-existing without version');
+  assert.equal((await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', team: 'Lincoln Christian', key: imp.sourceId, patch: { grade: 'X' }, version: 7 })).status, 409);
+  const ok = await put({ dataset: 'roster-player', sport: 'football', season: '2026-27', team: 'Lincoln Christian', key: imp.sourceId, patch: { position: 'QB' }, version: 1 });
+  assert.equal(ok.status, 200); assert.equal(ok.json.version, 2); assert.equal(ok.json.patch.grade, 'HAND-GRADE');
+  // research note attaches only to the exact matchup
+  const note = await put({ dataset: 'research-note', sport: 'football', season: '2026-27', key: '2026-12-04|Cascia Hall', patch: { text: 'HAND NOTE', section: 'keys', url: 'https://example.test/source' } });
+  assert.equal(note.status, 201);
+  assert.equal((await put({ dataset: 'research-note', sport: 'football', season: '2026-27', key: '2026-12-04|Cascia Hall', patch: { text: 'no source' } })).status, 400, 'unsourced notes rejected');
+  const wk = (await call('/weekly-highlights.json', s)).json;
+  for (const e of wk.entries) {
+    const has = JSON.stringify(e.sections).includes('HAND NOTE');
+    assert.equal(has, e.opponent === 'Cascia Hall' && e.gameDate === '2026-12-04', `${e.gameDate} ${e.opponent}`);
+  }
+  const f = wk.entries.find((e) => e.opponent === 'Cascia Hall').sections.keys.find((x) => x.text === 'HAND NOTE');
+  assert.equal(f.label, 'HAND-ENTERED'); assert.equal(f.handEdited, true);
+  // basketball overlay is sport-specific and does not alter the source data
+  const bbRow = (await getPool().query("SELECT key FROM data_records WHERE dataset='basketball-roster-player' AND sport='girls-basketball' LIMIT 1")).rows[0];
+  const b1 = await put({ dataset: 'basketball-roster-player', sport: 'girls-basketball', season: '2026-27', team: 'Lincoln Christian', key: bbRow.key, patch: { grade: 'Jr.' } });
+  assert.equal(b1.status, 201);
+  assert.equal((await put({ dataset: 'basketball-roster-player', sport: 'boys-basketball', season: '2026-27', patch: { name: 'Boys Hand' } })).status, 400, 'no boys basketball source data: nothing invented');
+  const b2 = await put({ dataset: 'basketball-roster-player', sport: 'girls-basketball', season: '2026-27', patch: { name: 'Girls Hand', number: '5' } });
+  assert.equal(b2.status, 201);
+  const js = await call('/basketball-data.js', s);
+  assert.ok(js.text.startsWith(readFileSync(ROOT + 'basketball-data.js', 'utf8')), 'original script preserved at the start');
+  const vm = await import('node:vm'); const w = {}; vm.runInNewContext(js.text, { window: w });
+  const g = w.LincolnBasketball.data['girls-basketball'];
+  assert.deepEqual(Object.keys(w.LincolnBasketball.data), ['girls-basketball']);
+  assert.equal(g.roster.find((p) => p.id === bbRow.key).grade, 'Jr.');
+  assert.ok(g.roster.some((p) => p.name === 'Girls Hand' && p.manualEntry) && g.players.some((p) => p.name === 'Girls Hand'));
+  // import never touches overrides or removes them
+  const before = (await getPool().query('SELECT id, patch, version FROM data_overrides ORDER BY id')).rows;
+  await call('/api/import', { method: 'POST', ...s, body: {} });
+  assert.deepEqual((await getPool().query('SELECT id, patch, version FROM data_overrides ORDER BY id')).rows, before);
+  // soft delete with version; revisions kept; overlay disappears
+  assert.equal((await call(`/api/overrides/${note.json.id}?version=9`, { method: 'DELETE', ...s })).status, 409);
+  assert.equal((await call(`/api/overrides/${note.json.id}?version=1`, { method: 'DELETE', ...s })).status, 200);
+  assert.ok(!JSON.stringify((await call('/weekly-highlights.json', s)).json).includes('HAND NOTE'));
+  assert.ok((await getPool().query('SELECT count(*)::int n FROM data_override_revisions WHERE override_id=$1', [note.json.id])).rows[0].n >= 2);
+  // source records unchanged by all of this
+  assert.equal(JSON.stringify((await getPool().query("SELECT payload FROM data_records WHERE dataset='roster-player' AND team='Lincoln Christian' AND key=$1", [imp.sourceId])).rows[0].payload), JSON.stringify(imp));
+  assert.equal((await call('/api/overrides')).status, 401);
 });

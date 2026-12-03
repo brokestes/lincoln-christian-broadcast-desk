@@ -3,6 +3,7 @@
 // to same-origin, authenticated paths at serve time.
 import { readFileSync, existsSync } from 'node:fs';
 import { getPool } from './db.js';
+import { overlayFootballFeed, overlayWeekly, basketballOverlayScript } from './overrides.js';
 
 const GH = 'https://raw.githubusercontent.com/brokestes/lincoln-christian-broadcast-desk/main/';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', png: 'image/png', gif: 'image/gif' };
@@ -58,12 +59,15 @@ export async function deskFile(path, root) {
     if (!data) { if (!existsSync(root + name)) return null; data = JSON.parse(readFileSync(root + name, 'utf8')); source = 'repository-file'; }
     else data = structuredClone(data);
     data = await overlay(name, data);
+    if (name === 'football-feed.json') data = await overlayFootballFeed(data);
+    if (name === 'weekly-highlights.json') data = await overlayWeekly(data);
     return { type: TYPES.json, body: JSON.stringify(data), source };
   }
   if (!existsSync(root + name)) return null;
   const buf = readFileSync(root + name);
   if (ext === 'png' || ext === 'gif') return { type: TYPES[ext], body: buf, source: 'repository-file' };
   let text = rewrite(buf.toString('utf8'));
+  if (name === 'basketball-data.js') text += await basketballOverlayScript();
   if (ext === 'html') text = text.includes('</body>') ? text.replace('</body>', INDEX + '</body>') : text + INDEX;
   return { type: TYPES[ext], body: text, source: 'repository-file', isHtml: ext === 'html' };
 }

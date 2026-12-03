@@ -25,3 +25,14 @@ Two emails in `AUTHORIZED_EMAILS`; each sets a password once at the login page w
 
 ## Env / run
 `DATABASE_URL`, `AUTHORIZED_EMAILS`, `SETUP_TOKEN`, `PGSSL=require` only if needed. `npm test` needs a scratch Postgres (it DROPS the `public` schema of `DATABASE_URL`; never point it at deployed data).
+
+## Game data in Postgres (turn 3)
+
+Tables: `data_records` (imported rosters, team stats, team schedules, news, football stat tables, prep research entries, Hudl girls-basketball roster; each with sport, season, team, source, source_checked_at, status, content hash), `data_overrides` (hand-entered patches and notes, versioned) and `data_override_revisions` (history).
+
+- Importer (boot and "Import public feeds") only writes `data_records`. It skips data whose source check date is older than what is stored, so a failed or older refresh never replaces good data. It never touches overrides.
+- `/api/coverage` computes labels from source dates: stale after 7 days, last refresh failed, unconfirmed roster. Shown on the Shared data page.
+- Overrides: add a football player, edit fields of an imported player, add a sourced (https) research note to one exact sport + date + opponent, or add/edit a girls-basketball roster entry. Writes need the current version, else HTTP 409. Removal is a soft delete with history.
+- The desk reads `football-feed.json`, `weekly-highlights.json`, `basketball-data.js` from these tables with overrides overlaid; original files stay unmodified.
+
+Gaps: football stat tables (`broadcast-data.js`) and `school-history.js` are stored but get no overlay and are served as-is; no boys-basketball source data exists, so boys overrides are rejected; personal notes are not synced; staging does not follow main automatically (feeds refresh only from the files in this branch); no logged-in verification on the deployed site has been performed by the agent.

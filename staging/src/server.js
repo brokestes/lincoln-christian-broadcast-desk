@@ -5,6 +5,7 @@ import { getPool, migrate } from './db.js';
 import { hashPassword, verifyPassword, passwordProblem, sha, newToken, safeEqual, allowedEmails } from './auth.js';
 import { importFeeds } from './import.js';
 import { deskFile, DESK_CSP } from './desk.js';
+import { listOverrides, putOverride, removeOverride, coverage, ValidationError } from './overrides.js';
 
 const FEED_ROOT = process.env.FEED_ROOT || fileURLToPath(new URL('../../', import.meta.url));
 const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
@@ -87,7 +88,7 @@ function validSeason(s) { return typeof s === 'string' && /^\d{4}-\d{2}$/.test(s
 const loginAttempts = new Map(); // ip -> [timestamps]
 function ipThrottle(ip) {
   const now = Date.now(); const a = (loginAttempts.get(ip) || []).filter((t) => now - t < 600000);
-  a.push(now); loginAttempts.set(ip, a); return a.length > 20;
+  a.push(now); loginAttempts.set(ip, a); return a.length > Number(process.env.LOGIN_IP_LIMIT || 20);
 }
 
 async function handle(req, res) {
@@ -209,6 +210,24 @@ async function handle(req, res) {
     await audit(sess.email, 'game-edit', { id: +m[1], fields: Object.keys(patch) });
     return send(res, 200, effective(r.rows[0]));
   }
+  if (req.method === 'GET' && path === '/api/coverage') return send(res, 200, { coverage: await coverage(), note: 'Counts and ages come from imported source files; nothing is estimated.' });
+  if (req.method === 'GET' && path === '/api/records') {
+    const q = url.searchParams;
+    const rows = (await pool.query(`SELECT id, dataset, sport, season, team, key, game_date, opponent, source, source_file, source_checked_at, status
+      FROM data_records WHERE ($1::text IS NULL OR dataset=$1) AND ($2::text IS NULL OR sport=$2) ORDER BY dataset, sport, team, game_date, key LIMIT 500`, [q.get('dataset'), q.get('sport')])).rows;
+    return send(res, 200, { records: rows });
+  }
+  if (req.method === 'GET' && path === '/api/overrides') return send(res, 200, { overrides: await listOverrides(url.searchParams.get('dataset')) });
+  if (req.method === 'PUT' && path === '/api/overrides') {
+    const row = await putOverride(sess.email, await readJson(req));
+    await audit(sess.email, 'override-put', { id: row.id, dataset: row.dataset, version: row.version });
+    return send(res, row.version === 1 ? 201 : 200, row);
+  }
+  if ((m = path.match(/^\/api\/overrides\/(\d+)$/)) && req.method === 'DELETE') {
+    const row = await removeOverride(sess.email, m[1], Number(url.searchParams.get('version')));
+    await audit(sess.email, 'override-delete', { id: row.id });
+    return send(res, 200, row);
+  }
   if (req.method === 'POST' && path === '/api/import') {
     const s = await importFeeds(pool, FEED_ROOT, sess.email);
     return send(res, 200, s);
@@ -219,7 +238,7 @@ async function handle(req, res) {
 export function createServer() {
   return http.createServer((req, res) => {
     handle(req, res).catch((err) => {
-      if (err instanceof HttpError) return send(res, err.status, { error: err.message });
+      if (err instanceof HttpError || err instanceof ValidationError) return send(res, err.status, { error: err.message });
       console.error('error', err.message);
       send(res, 500, { error: 'Server error' });
     });
