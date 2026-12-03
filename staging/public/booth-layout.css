@@ -104,3 +104,10 @@
 .call-print-document .packet-note-label { margin:.55rem .5rem .1rem; font-size:8.5pt; color:#7a0019; text-transform:uppercase; }
 @media(max-width:700px){.call-print-document .packet-player-grid{columns:1}}
 @media print { .call-print-document .packet-player-grid { columns:2; } .call-print-document .packet-bulldog { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+/* Research flows into two readable columns with topical subheads. */
+.call-print-document .packet-research-columns { columns:2; column-gap:18px; column-rule:1px solid #dfe1e4; }
+.call-print-document .packet-research-group { break-inside:avoid-column; margin:0 0 11px; }
+.call-print-document .packet-research-label { margin:0; padding:5px 7px; color:#7a0019; background:#f5f2ed; border-bottom:1px solid #dfd7c4; font:800 8.5pt/1.25 Arial,sans-serif; text-transform:uppercase; letter-spacing:.025em; }
+.call-print-document .packet-research-group .packet-fact { padding-left:5px; }
+@media(max-width:700px){.call-print-document .packet-research-columns{columns:1;column-rule:none}}
+@media print{.call-print-document .packet-research-columns{columns:2;column-gap:16px;column-rule:1px solid #dfe1e4}.call-print-document .packet-research-label{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
