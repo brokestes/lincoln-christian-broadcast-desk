@@ -93,5 +93,57 @@
     if(cards.children.length)groupNav.parentNode.insertBefore(leaders,groupNav);
     root.querySelectorAll('.stat-details').forEach(function(d){d.open=false;});
   }
-  ['seasonStats','opponentStats'].forEach(function(id){var root=document.getElementById(id);if(!root)return;new MutationObserver(function(){simplifyStats(root);}).observe(root,{childList:true});simplifyStats(root);});
+  // Presentation-only filters: never change the source rows or saved data.
+  var statFilters={};
+  function addStatFilters(root) {
+    var team=root.querySelector('.stat-team');if(!team)return;
+    var details=Array.from(team.querySelectorAll('.stat-details'));
+    var basketball=team.querySelector('.basketball-player-table');
+    if(!details.length&&!basketball)return;
+    if(team.querySelector('.booth-stat-filter'))return;
+    var ctx=window.LincolnAssistantContext && window.LincolnAssistantContext();
+    var scope=(ctx?ctx.sport:'unknown')+'|'+root.id;
+    var state=statFilters[scope]||(statFilters[scope]={search:'',category:'all'});
+    var bar=document.createElement('div');bar.className='booth-stat-filter';
+    var label=document.createElement('label');label.textContent='Find player or number';
+    var search=document.createElement('input');search.type='search';search.placeholder='Name or jersey number';search.value=state.search;label.appendChild(search);bar.appendChild(label);
+    var select;
+    if(details.length){
+      var categoryLabel=document.createElement('label');categoryLabel.textContent='Stat category';select=document.createElement('select');
+      function addOption(value,text){var opt=document.createElement('option');opt.value=value;opt.textContent=text;select.appendChild(opt);}
+      addOption('all','All categories');
+      details.forEach(function(d,i){var s=d.querySelector('summary');var title=s&&s.firstChild?s.firstChild.textContent.trim():'Category '+(i+1);d.dataset.filterCategory=title;addOption(title,title);});
+      if(!Array.from(select.options).some(function(o){return o.value===state.category;}))state.category='all';
+      select.value=state.category;categoryLabel.appendChild(select);bar.appendChild(categoryLabel);
+    }
+    var reset=document.createElement('button');reset.type='button';reset.textContent='Clear filters';bar.appendChild(reset);
+    var status=document.createElement('p');status.className='booth-filter-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');bar.appendChild(status);
+    var after=team.querySelector('.stat-source');if(after)after.insertAdjacentElement('afterend',bar);else team.insertBefore(bar,team.firstChild);
+    function match(row,query){var cells=row.querySelectorAll('td');if(cells.length<2)return false;return (cells[0].textContent+' '+cells[1].textContent).toLowerCase().replace(/#/g,'').includes(query);}
+    function apply(){
+      var query=state.search.trim().toLowerCase().replace(/#/g,''),category=select?state.category:'all', active=!!query||category!=='all',count=0;
+      if(details.length){
+        details.forEach(function(d){
+          if(active&&d.dataset.filterWasOpen===undefined)d.dataset.filterWasOpen=d.open?'1':'0';
+          var categoryOK=category==='all'||d.dataset.filterCategory===category,rows=Array.from(d.querySelectorAll('tbody tr')), matches=0;
+          rows.forEach(function(row){var show=!query||match(row,query);row.hidden=!show;if(show)matches++;});
+          var foot=d.querySelector('tfoot');if(foot)foot.hidden=!!query;
+          d.hidden=!categoryOK||(!!query&&!matches);
+          if(!d.hidden){count+=matches;if(active)d.open=true;}
+          if(!active&&d.dataset.filterWasOpen!==undefined){d.open=d.dataset.filterWasOpen==='1';delete d.dataset.filterWasOpen;}
+        });
+        team.querySelectorAll('section[id$="Stats"]').forEach(function(section){section.hidden=!Array.from(section.querySelectorAll('.stat-details')).some(function(d){return !d.hidden;});});
+        var leaders=team.querySelector('.booth-leaders-block');if(leaders)leaders.hidden=active;
+        status.textContent=active?(count?count+' matching player rows. The same player may appear in more than one category.':'No matching player rows in the published tables.'):'Choose a category or search across all tables.';
+      } else {
+        var countRows=0;Array.from(basketball.querySelectorAll('tbody tr')).forEach(function(row){var show=!query||match(row,query);row.hidden=!show;if(show)countRows++;});
+        status.textContent=query?(countRows?countRows+' matching players.':'No matching players in the published table.'):'Search the player table by name or number.';
+      }
+    }
+    search.addEventListener('input',function(){state.search=search.value;apply();});
+    if(select)select.addEventListener('change',function(){state.category=select.value;apply();});
+    reset.addEventListener('click',function(){state.search='';state.category='all';search.value='';if(select)select.value='all';apply();});
+    apply();
+  }
+  ['seasonStats','opponentStats'].forEach(function(id){var root=document.getElementById(id);if(!root)return;function update(){simplifyStats(root);addStatFilters(root);}new MutationObserver(update).observe(root,{childList:true});update();});
 })();
