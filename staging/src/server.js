@@ -16,7 +16,7 @@ const SESSION_HOURS = 12;
 const MANUAL_FIELDS = ['date', 'time', 'opponent', 'site', 'venue', 'result', 'status', 'kind', 'district', 'notes'];
 const SPORTS = ['football', 'boys-basketball', 'girls-basketball'];
 const PUBLIC_ASSETS = { '/_staging/login.js': ['login.js', 'text/javascript'], '/_staging/staging.css': ['staging.css', 'text/css'] };
-const PROTECTED_ASSETS = { '/_staging/assistant.js': ['assistant.js', 'text/javascript'], '/_staging/data.html': ['data.html', 'text/html; charset=utf-8'], '/_staging/data.js': ['data.js', 'text/javascript'], '/_staging/notes.html': ['notes.html', 'text/html; charset=utf-8'], '/_staging/notes.js': ['notes.js', 'text/javascript'], '/_staging/banner.js': ['banner.js', 'text/javascript'] };
+const PROTECTED_ASSETS = { '/_staging/booth-layout.js': ['booth-layout.js', 'text/javascript'], '/_staging/booth-layout.css': ['booth-layout.css', 'text/css'], '/_staging/assistant.js': ['assistant.js', 'text/javascript'], '/_staging/data.html': ['data.html', 'text/html; charset=utf-8'], '/_staging/data.js': ['data.js', 'text/javascript'], '/_staging/notes.html': ['notes.html', 'text/html; charset=utf-8'], '/_staging/notes.js': ['notes.js', 'text/javascript'], '/_staging/banner.js': ['banner.js', 'text/javascript'] };
 const assetCache = {};
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }

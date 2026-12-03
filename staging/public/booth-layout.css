@@ -1,0 +1,31 @@
+/* Staging-only display refinements; no data or print rules are changed. */
+.booth-more { position:relative; flex:none; }
+.booth-more>summary { cursor:pointer; list-style:none; padding:.8rem .9rem; min-height:48px; box-sizing:border-box; font-weight:800; font-size:.85rem; color:#4c5867; }
+.booth-more>summary::-webkit-details-marker { display:none; }
+.booth-more>summary::after { content:' ▾'; }
+.booth-more[open] { background:#fff; z-index:12; }
+.booth-more[open] [data-desk-tab] { display:block; width:100%; text-align:left; }
+.booth-more[open] { min-width:160px; }
+.booth-collapsible { border:1px solid #d9dee4; border-radius:4px; background:white; }
+.booth-collapsible>summary,.booth-research>summary { cursor:pointer; padding:.8rem 1rem; font-weight:700; color:#7a0019; }
+.home-grid .home-side { grid-column:1; grid-row:1; }
+.home-grid>.booth-collapsible { grid-column:2; grid-row:1; }
+.home-side .booth-collapsible { align-self:start; }
+.home-hero-copy { padding:.65rem 1.3rem !important; }
+.home-hero h2 { font-size:1.45rem !important; margin:.25rem 0 !important; }
+.home-hero-copy>p { display:none; }
+.home-hero::after { opacity:.25 !important; }
+.weekly-home-status { margin-top:1rem; }
+.booth-essentials { padding:1rem; background:#f5f7fa; border-left:3px solid #7a0019; }
+.booth-essentials h3 { margin:0 0 .55rem; }
+.booth-essentials-content { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.booth-essentials-content li { margin:.35rem 0; list-style:none; }
+.booth-essentials-content a { margin-left:.25rem; }
+.booth-research { margin-top:.65rem; border:1px solid #d9dee4; background:#fff; }
+.booth-research>summary { padding:.55rem .7rem; font-size:.82rem; }
+.booth-leaders { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.5rem; margin:.7rem 0 1rem; }
+.booth-leaders>div { background:#f5f7fa; border-left:3px solid #7a0019; padding:.7rem; }
+.booth-leaders span,.booth-leaders small { display:block; color:#4c5867; }
+.booth-leaders strong { display:block; margin:.2rem 0; }
+@media(max-width:800px) { .home-grid .home-side,.home-grid>.booth-collapsible { grid-column:auto; grid-row:auto; } .booth-essentials-content { grid-template-columns:1fr; } }
+@media print { .booth-more,.booth-essentials { display:none!important; } }
