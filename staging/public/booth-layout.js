@@ -7,6 +7,8 @@
   ['opponent-schedule','standings','history','sources','print'].forEach(function(name){var tab=nav.querySelector('[data-desk-tab="'+name+'"]'); if(tab)more.appendChild(tab);});
   ['color','live','rosters','prep','stats'].forEach(function(name){var tab=nav.querySelector('[data-desk-tab="'+name+'"]');if(tab)nav.insertBefore(tab,nav.firstChild);});
   nav.appendChild(more);
+  var prepTab=nav.querySelector('[data-desk-tab="prep"]'); if(prepTab)prepTab.textContent='Game notes';
+  var prepTitle=document.querySelector('#desk-panel-prep .panel-heading h2');if(prepTitle)prepTitle.textContent='Game notes';
   document.addEventListener('keydown',function(e){
     if(!e.target.matches('[data-desk-tab]') || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
     var tabs=Array.from(nav.querySelectorAll('[data-desk-tab]')), current=tabs.indexOf(e.target);
@@ -34,6 +36,41 @@
   }
   sources.forEach(function(id){var root=document.getElementById(id);if(!root)return;var input=root.parentNode.querySelector('textarea');if(input)root.parentNode.insertBefore(input,root);var d=document.createElement('details');d.className='booth-research';var s=document.createElement('summary');s.textContent='Show full research and sources';root.parentNode.insertBefore(d,root);d.appendChild(s);d.appendChild(root);new MutationObserver(refreshEssentials).observe(root,{childList:true,subtree:true});});
   refreshEssentials();
+  // Keep every original note field and its existing storage key, but group the
+  // less-used fields into one expandable section instead of deleting content.
+  var additional=document.createElement('details');additional.className='booth-collapsible field-wide';
+  var additionalLabel=document.createElement('summary');additionalLabel.textContent='More notes and full research';additional.appendChild(additionalLabel);
+  var notesGrid=document.createElement('div');notesGrid.className='field-grid booth-extra-notes';additional.appendChild(notesGrid);
+  Array.from(fieldGrid.children).filter(function(n){return n!==essentials && !n.querySelector('[data-note="opening"]');}).forEach(function(n){notesGrid.appendChild(n);});
+  fieldGrid.appendChild(additional);
+
+  // Show team-matched published football player stats beside roster entries.
+  // Require an exact number and normalized name, and avoid future-season data.
+  function addRosterStats() {
+    var root=document.getElementById('deskRoster'), context=window.LincolnAssistantContext && window.LincolnAssistantContext();
+    if(!root||!context||context.sport!=='football'||!window.LincolnWeekly)return;
+    var selected=document.querySelector('#deskTeamSwitch [data-roster-team].selected');
+    var team=selected && selected.dataset.rosterTeam==='opponent'?context.opponent:'Lincoln Christian';
+    var stats=window.LincolnWeekly.teamStatData(team,{date:context.date,opponent:context.opponent});
+    if(!stats||!stats.updatedAt||stats.updatedAt.slice(0,4)!==context.date.slice(0,4)||stats.updatedAt.slice(0,10)>context.date)return;
+    var normalize=function(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');};
+    root.querySelectorAll('.person-row').forEach(function(row){
+      var name=row.querySelector('strong'),number=row.querySelector('.num');if(!name||!number)return;
+      var info=[];
+      [['Passing',['Yds','TD','Int']],['Rushing',['Yds','TD']],['Receiving',['Rec','Yds','TD']],['Tackles',['Tot Tckls','TFL']]].forEach(function(spec){
+        var table=(stats.tables||[]).find(function(t){return t.title===spec[0];});if(!table)return;
+        var ni=table.headers.indexOf('Athlete Name'),ji=table.headers.indexOf('#');if(ni<0||ji<0)return;
+        var matches=table.rows.filter(function(r){return normalize(r[ni])===normalize(name.textContent)&&String(r[ji]).trim()===number.textContent.trim().replace(/^#/,'');});
+        if(matches.length!==1)return;var values=spec[1].map(function(k){var i=table.headers.indexOf(k),v=matches[0][i];return i>=0&&v!==''&&v!=null?v+' '+k:'';}).filter(Boolean);
+        if(values.length)info.push(spec[0]+': '+values.join(' · '));
+      });
+      if(!info.length)return;var old=row.querySelector('.booth-player-stats');if(old)old.remove();
+      var node=document.createElement('div');node.className='booth-player-stats';node.textContent=info.join(' | ')+' · Published season snapshot, updated '+stats.updatedAt.slice(0,10)+'. ';
+      if(/^https:\/\//.test(stats.source||'')){var link=document.createElement('a');link.href=stats.source;link.target='_blank';link.rel='noreferrer';link.textContent='Stats source ↗';node.appendChild(link);}
+      name.parentNode.appendChild(node);
+    });
+  }
+  var rosterRoot=document.getElementById('deskRoster');if(rosterRoot){new MutationObserver(addRosterStats).observe(rosterRoot,{childList:true});addRosterStats();}
 
   function simplifyStats(root) {
     var groupNav=root.querySelector('.stat-group-nav');

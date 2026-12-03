@@ -29,3 +29,7 @@
 .booth-leaders strong { display:block; margin:.2rem 0; }
 @media(max-width:800px) { .home-grid .home-side,.home-grid>.booth-collapsible { grid-column:auto; grid-row:auto; } .booth-essentials-content { grid-template-columns:1fr; } }
 @media print { .booth-more,.booth-essentials { display:none!important; } }
+/* Keep prep data intact but remove the progress meter from the schedule view. */
+#scheduleView table th:nth-child(6), #scheduleView table td:nth-child(6) { display:none; }
+.booth-extra-notes { padding:0 1rem 1rem; }
+.booth-player-stats { margin-top:.4rem; padding:.4rem .55rem; border-left:3px solid #7a0019; background:#f3f5f7; color:#344250; font-size:.78rem; line-height:1.45; }
