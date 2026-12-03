@@ -1,12 +1,27 @@
 # STAGING private desk (no AI)
 
-Separate from the public GitHub Pages site and from browser-local notes (nothing here reads or migrates localStorage).
-Node + Railway PostgreSQL. Nothing is public except `/healthz` and a data-free login shell.
+The REAL Lincoln Christian Broadcast Desk (root `index.html`, `third-party.html`, `cascia-research.html` and their scripts, styles, images and feeds) served only to signed-in sessions. Node + Railway PostgreSQL.
 
-- Auth: two emails in `AUTHORIZED_EMAILS` (comma separated, max 2). Passwords are scrypt-hashed, set once via `/setup` with a one-time `SETUP_TOKEN` env value (no emails are sent, no default passwords). 12h sessions, HttpOnly SameSite=Strict cookie, CSRF token, lockout after 5 failures.
-- Data: `games.feed_data` is owned by the importer; `games.manual_data` is hand-entered and never touched by import. Source URL, source id, season, checked-at kept per row; full feed snapshots appended to `feed_snapshots`. Edits use version checks and are recorded in `game_revisions`.
-- Import: `npm run import` or POST `/api/import` (authenticated). Read-only on the repo feed files; idempotent; never deletes; older feed data never replaces newer.
-- Assistant: disabled placeholder; `/api/assistant` returns 503. No OpenAI keys, calls or billing.
-- Env: `DATABASE_URL`, `AUTHORIZED_EMAILS`, `SETUP_TOKEN`, `PGSSL=require` only if the DB needs TLS.
-- Tests: `DATABASE_URL=... npm test` (drops the `public` schema of that database; use a scratch DB).
-- Railway: build `cd staging && npm ci`, start `cd staging && node src/server.js` (repo root, so the feed files are available).
+## What is private and what is not
+- Private: the staging site's pages, scripts, images, feed JSON and API require a login session (server-side check on every request). Unauthenticated requests get the login page or 401. Only `/healthz`, the login page, and its stylesheet/script are public.
+- NOT private: the GitHub repository, its history, the public GitHub Pages production site and the public feed JSON on GitHub remain public. Staging hides nothing there.
+- The desk makes one third-party call as in production: live stats to turbostatslive.com (only a game id). Allowed by CSP; nothing else off-site is allowed for scripts/XHR.
+
+## How the original desk is preserved
+- Original files are served byte-for-byte from the repo root (tests assert this) with two serve-time changes: (1) the public GitHub raw-feed URL is rewritten to the same-origin authenticated path so the browser never requests GitHub; (2) a small STAGING banner script is appended to each HTML page.
+- Feeds (`football-feed.json`, `schedule-feed.json`, `third-party-feed.json`, `weekly-highlights.json`, `schedule-overrides.json`) are read from PostgreSQL snapshots (header `x-data-source: postgres-snapshot`), falling back to the repository file. Hand-entered edits made on `/_staging/data.html` are overlaid onto schedule events; the stored feed rows and snapshots are never modified.
+- Boot runs a non-destructive import (insert/refresh feed columns only, never touches hand-entered data, never deletes).
+
+## Notes (localStorage)
+- Not migrated and not synced. Staging has its own empty browser storage. `/_staging/notes.html` provides an explicit file backup/restore for the two known note keys (`lincoln-broadcast-desk-v1`, `third-party-broadcast-games-v1`), including a read-only console snippet to export from the live site and an automatic pre-restore backup. The desk's own Export/Import backup buttons also work unchanged.
+
+## Not implemented
+- Server-side/shared storage of the desk's notes, players, or game notes (they stay per-browser). Only schedule data and hand-entered schedule fields are shared.
+- Research, assistant (disabled placeholder, 503), email, password-reset email.
+- Staging serves the files in the deployed branch; it does not follow `main` automatically.
+
+## Auth
+Two emails in `AUTHORIZED_EMAILS`; each sets a password once at the login page with the one-time `SETUP_TOKEN` (scrypt hashes, 12h sessions, CSRF token, lockout after 5 failures).
+
+## Env / run
+`DATABASE_URL`, `AUTHORIZED_EMAILS`, `SETUP_TOKEN`, `PGSSL=require` only if needed. `npm test` needs a scratch Postgres (it DROPS the `public` schema of `DATABASE_URL`; never point it at deployed data).

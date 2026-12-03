@@ -125,3 +125,64 @@ test('csrf, origin, unknown fields, lockout, allowlist removal, assistant disabl
   const out = await call('/api/logout', { method: 'POST', ...s, body: {} }); assert.equal(out.status, 200);
   assert.equal((await call('/api/games', s)).status, 401);
 });
+
+test('real desk, assets and feeds are gated; served only after login', async () => {
+  const { readdirSync } = await import('node:fs');
+  const orig = (f) => readFileSync(ROOT + f, 'utf8');
+  const rootFiles = readdirSync(ROOT).filter((f) => /^[A-Za-z0-9_-]+\.(html|js|css|png|gif|json)$/.test(f));
+  assert.ok(rootFiles.length > 15);
+  // unauthenticated: nothing from the desk, including static feeds and traversal attempts
+  const probes = ['/', ...rootFiles.map((f) => '/' + f), '/_staging/data.html', '/_staging/data.js', '/_staging/notes.html', '/_staging/notes.js', '/_staging/banner.js',
+    '/staging/package.json', '/.git/config', '/..%2f.git%2fconfig', '/%2e%2e/README.md', '/README.md', '/.github/workflows/refresh-schedule.yml', '/scripts/update-schedule.mjs', '/staging/src/server.js'];
+  for (const p of probes) {
+    const r = await call(p);
+    assert.ok(r.status === 401 || (p === '/' && r.status === 200) || r.status === 404, `${p} -> ${r.status}`);
+    assert.ok(!/Cascia|section-nav|maxpreps|officialSchedule|Spiro|app-state|lincoln-broadcast-desk-v1/i.test(r.text), `${p} leaks content`);
+  }
+  assert.equal((await call('/football-feed.json')).status, 401);
+  assert.equal((await call('/schedule-feed.json', { cookie: 'desk_session=forged' })).status, 401);
+  assert.equal((await call('/', { method: 'POST', body: {} })).status, 405);
+
+  const s = await signIn('a@example.test');
+  const home = await call('/', s);
+  assert.equal(home.status, 200);
+  assert.equal(home.text.replace('<script src="/_staging/banner.js"></script></body>', '</body>'), orig('index.html'), 'original index.html preserved apart from banner');
+  assert.match(home.headers.get('content-security-policy'), /connect-src 'self' https:\/\/turbostatslive\.com/);
+  assert.ok(!/github/i.test(home.headers.get('content-security-policy')));
+  // every original file is served; code files byte-identical except the GitHub feed URL rewrite
+  const GH = 'https://raw.githubusercontent.com/brokestes/lincoln-christian-broadcast-desk/main/';
+  for (const f of rootFiles.filter((x) => /\.(js|css|html)$/.test(x))) {
+    const r = await call('/' + f, s); assert.equal(r.status, 200, f);
+    let want = orig(f).split(GH).join('/'); if (f.endsWith('.html')) want = want.includes('</body>') ? want.replace('</body>', '<script src="/_staging/banner.js"></script></body>') : want + '<script src="/_staging/banner.js"></script>';
+    assert.equal(r.text, want, f + ' unchanged apart from rewrite');
+    assert.ok(!/raw\.githubusercontent\.com|github\.io/.test(r.text), f + ' still references public GitHub feed');
+  }
+  for (const f of ['lincoln-mark.png', 'bulldog.gif']) assert.equal((await call('/' + f, s)).status, 200);
+  assert.equal((await call('/app.js', s)).text.includes('lincoln-broadcast-desk-v1'), true);
+  // every script/stylesheet/link in the desk's own pages resolves for a signed-in user
+  for (const page of ['index.html', 'third-party.html', 'cascia-research.html']) {
+    for (const m of orig(page).matchAll(/(?:src|href)="([A-Za-z0-9_-]+\.(?:js|css|html|png|gif))(?:\?[^"]*)?"/g)) assert.equal((await call('/' + m[1], s)).status, 200, `${page} -> ${m[1]}`);
+  }
+  assert.equal((await call('/staging/package.json', s)).status, 404);
+  assert.equal((await call('/..%2fREADME.md', s)).status, 404);
+  assert.equal((await call('/_staging/notes.html', s)).status, 200);
+  assert.equal((await call('/_staging/data.html', s)).status, 200);
+});
+
+test('feeds come from Postgres snapshots with hand edits overlaid and stay valid', async () => {
+  const s = await signIn('a@example.test');
+  const r = await call('/schedule-feed.json', s);
+  assert.equal(r.headers.get('x-data-source'), 'postgres-snapshot');
+  const feed = r.json;
+  assert.equal(feed.version, 1); assert.equal(feed.sports.football.source, 'https://lcssports.com/sports/football/schedule');
+  const hand = Object.values(feed.sports).flatMap((b) => b.events).filter((e) => e.handEdited);
+  assert.ok(hand.some((e) => e.manualEntry && e.opponent === 'Hand Entered HS'), 'manual game visible to the desk');
+  for (const b of Object.values(feed.sports)) { const ids = b.events.map((e) => e.id); assert.equal(new Set(ids).size, ids.length); }
+  // original source data still intact in the database snapshot
+  const snap = (await getPool().query("SELECT data FROM feed_snapshots WHERE file='schedule-feed.json' ORDER BY imported_at LIMIT 1")).rows[0].data;
+  assert.deepEqual(snap, JSON.parse(readFileSync(ROOT + 'schedule-feed.json', 'utf8')));
+  for (const f of ['football-feed.json', 'third-party-feed.json', 'weekly-highlights.json']) {
+    const x = await call('/' + f, s); assert.equal(x.status, 200); assert.equal(x.headers.get('x-data-source'), 'postgres-snapshot');
+  }
+  assert.deepEqual((await call('/third-party-feed.json', s)).json, JSON.parse(readFileSync(ROOT + 'third-party-feed.json', 'utf8')));
+});

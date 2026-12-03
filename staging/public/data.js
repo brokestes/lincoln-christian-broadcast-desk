@@ -7,11 +7,8 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || r.status); e.status = r.status; throw e; } return j; }); });
   }
   function el(t, txt, cls) { var e = document.createElement(t); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
-  function show(me) { csrf = me.csrf; $('#login').hidden = true; $('#desk').hidden = false; $('#logout').hidden = false; $('#who').textContent = me.email; load(); }
-  function creds() { var f = $('#loginForm'); return { email: f.email.value, password: f.password.value, setupToken: f.setupToken.value }; }
-  $('#loginForm').addEventListener('submit', function (e) { e.preventDefault(); api('/api/login', 'POST', creds()).then(show, function (x) { $('#loginErr').textContent = x.message; }); });
-  $('#setupBtn').addEventListener('click', function () { api('/api/setup', 'POST', creds()).then(show, function (x) { $('#loginErr').textContent = x.message; }); });
-  $('#logout').addEventListener('click', function () { api('/api/logout', 'POST').then(function () { location.reload(); }); });
+  function show(me) { csrf = me.csrf; $('#who').textContent = me.email; load(); }
+  $('#logout').addEventListener('click', function () { api('/api/logout', 'POST').then(function () { location.href = '/'; }); });
   $('#importBtn').addEventListener('click', function () { api('/api/import', 'POST').then(function (s) { $('#msg').textContent = 'Imported: ' + s.games.inserted + ' new, ' + s.games.updated + ' updated'; load(); }, function (x) { $('#msg').textContent = x.message; }); });
   $('#sport').addEventListener('change', load); $('#season').addEventListener('change', load);
   function load() {
@@ -40,5 +37,5 @@
       api('/api/games/' + g.id, 'PATCH', { version: g.version, fields: fields }).then(load, function (x) { $('#msg').textContent = x.message; load(); });
     };
   }
-  api('/api/me').then(show, function () {});
+  api('/api/me').then(show, function () { location.href = '/'; });
 })();

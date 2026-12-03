@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Notes backup and restore (staging)</title><link rel="stylesheet" href="/_staging/staging.css"></head>
+<body><header><strong>STAGING</strong> Notes backup and restore <a href="/" style="color:#fff;margin-left:auto">Back to the desk</a></header><main>
+<p><strong>Your notes are not synced and not migrated.</strong> Desk notes live only in this browser's storage on this site address. Staging has its own empty storage. Nothing here sends notes to the server or to Postgres. Moving notes happens only by a file you export and import yourself.</p>
+<h2>1. Export from the live public site (read-only)</h2>
+<p>Open your real site, open the browser console, paste this, and press Enter. It only reads two notes entries and downloads a file. It changes nothing.</p>
+<textarea id="snippet" rows="6" readonly></textarea>
+<h2>2. Export notes stored in this staging browser</h2>
+<button id="exportBtn">Download staging notes backup</button> <span id="exportMsg"></span>
+<h2>3. Restore a backup file into this staging browser</h2>
+<p>Restore writes only the two known notes entries, on this staging address only. A backup of what is currently here downloads first. It never touches the live site.</p>
+<input type="file" id="file" accept="application/json"> <pre id="preview"></pre>
+<label><input type="checkbox" id="confirm" style="width:auto"> Replace the notes in this staging browser with this file</label>
+<button id="restoreBtn" disabled>Restore</button> <span id="restoreMsg"></span>
+<script src="/_staging/notes.js"></script><script src="/_staging/banner.js"></script></main></body></html>

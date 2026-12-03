@@ -4,13 +4,15 @@ import { fileURLToPath } from 'node:url';
 import { getPool, migrate } from './db.js';
 import { hashPassword, verifyPassword, passwordProblem, sha, newToken, safeEqual, allowedEmails } from './auth.js';
 import { importFeeds } from './import.js';
+import { deskFile, DESK_CSP } from './desk.js';
 
 const FEED_ROOT = process.env.FEED_ROOT || fileURLToPath(new URL('../../', import.meta.url));
 const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
 const SESSION_HOURS = 12;
 const MANUAL_FIELDS = ['date', 'time', 'opponent', 'site', 'venue', 'result', 'status', 'kind', 'district', 'notes'];
 const SPORTS = ['football', 'boys-basketball', 'girls-basketball'];
-const ASSETS = { '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+const PUBLIC_ASSETS = { '/_staging/login.js': ['login.js', 'text/javascript'], '/_staging/staging.css': ['staging.css', 'text/css'] };
+const PROTECTED_ASSETS = { '/_staging/data.html': ['data.html', 'text/html; charset=utf-8'], '/_staging/data.js': ['data.js', 'text/javascript'], '/_staging/notes.html': ['notes.html', 'text/html; charset=utf-8'], '/_staging/notes.js': ['notes.js', 'text/javascript'], '/_staging/banner.js': ['banner.js', 'text/javascript'] };
 const assetCache = {};
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
@@ -92,12 +94,25 @@ async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   const path = url.pathname;
   if (req.method === 'GET' && path === '/healthz') { await getPool().query('SELECT 1'); return send(res, 200, { ok: true }); }
-  if (req.method === 'GET' && ASSETS[path]) { // app shell only: contains no data
-    const [f, type] = ASSETS[path];
-    assetCache[f] ||= readFileSync(PUBLIC + f);
-    return send(res, 200, assetCache[f], { 'content-type': type });
+  const asset = (f) => (assetCache[f] ||= readFileSync(PUBLIC + f));
+  if (req.method === 'GET' && PUBLIC_ASSETS[path]) { // login shell assets: contain no data
+    const [f, type] = PUBLIC_ASSETS[path];
+    return send(res, 200, asset(f), { 'content-type': type });
   }
-  if (!path.startsWith('/api/')) throw new HttpError(404, 'Not found');
+  if (!path.startsWith('/api/')) {
+    // Every page, script, stylesheet, image and feed file of the desk is served only to a signed-in session.
+    if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Method not allowed');
+    const sess = await getSession(req);
+    if (!sess) {
+      const isPage = path === '/' || path.endsWith('.html');
+      if (!isPage) throw new HttpError(401, 'Authentication required');
+      return send(res, path === '/' ? 200 : 401, asset('login.html'), { 'content-type': 'text/html; charset=utf-8' });
+    }
+    if (PROTECTED_ASSETS[path]) { const [f, type] = PROTECTED_ASSETS[path]; return send(res, 200, asset(f), { 'content-type': type, 'content-security-policy': DESK_CSP }); }
+    const d = await deskFile(path, FEED_ROOT);
+    if (!d) throw new HttpError(404, 'Not found');
+    return send(res, 200, d.body, { 'content-type': d.type, 'x-data-source': d.source, 'content-security-policy': DESK_CSP });
+  }
   const mutating = req.method !== 'GET' && req.method !== 'HEAD';
   if (mutating && !sameOrigin(req)) throw new HttpError(403, 'Bad origin');
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',').pop().trim();
@@ -218,6 +233,7 @@ export async function seedUsers() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await migrate();
   await seedUsers();
+  try { console.log('boot import', JSON.stringify((await importFeeds(getPool(), FEED_ROOT, 'boot')).games)); } catch (e) { console.error('boot import failed', e.message); }
   if (!allowedEmails().length) console.warn('AUTHORIZED_EMAILS is empty: nobody can sign in.');
   const port = Number(process.env.PORT || 8080);
   createServer().listen(port, '0.0.0.0', () => console.log(`staging desk listening on ${port}`));
