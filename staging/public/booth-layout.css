@@ -49,3 +49,50 @@
 .booth-filter-status { flex-basis:100%; margin:0; color:#4c5867; font-size:.8rem; }
 @media print { .booth-stat-filter { display:none!important; } }
 #seasonStats .stat-details[hidden],#opponentStats .stat-details[hidden],#seasonStats section[hidden],#opponentStats section[hidden],#seasonStats tr[hidden],#opponentStats tr[hidden],#seasonStats tfoot[hidden],#opponentStats tfoot[hidden] { display:none!important; }
+/* OSU-inspired game packet: strong hierarchy and a quiet source register. */
+.call-builder { border-top:5px solid #7a0019; box-shadow:0 20px 70px #0005; }
+.call-head { padding-bottom:.8rem; border-bottom:1px solid #dedfe2; }
+.call-head h2 { color:#7a0019; letter-spacing:-.025em; }
+.call-builder button:not(#call-close) { border:1px solid #aab3bd; border-radius:4px; padding:.55rem .8rem; background:white; color:#253241; font-weight:700; cursor:pointer; }
+.call-builder #call-preview-btn { background:#7a0019; border-color:#7a0019; color:white; }
+.call-builder #call-print { border-color:#7a0019; color:#7a0019; }
+#call-game { color:#7a0019; font-weight:800; }
+#call-preview { margin-top:1.5rem; padding-top:1rem; border-top:1px solid #d5dce2; }
+#call-preview-content { background:#e9edf1; padding:1rem; overflow:auto; }
+.call-print-document { max-width:850px; margin:auto; padding:1.15rem; background:white; color:#111; box-shadow:0 2px 12px #13202b20; font:9.5pt/1.38 Arial,sans-serif; }
+.call-print-document .packet-header { background:#7a0019; color:white; padding:14px 16px 12px; border-bottom:5px solid #e4ad28; }
+.call-print-document .packet-kicker { color:#f5d887; font-size:8pt; font-weight:800; letter-spacing:.11em; }
+.call-print-document .packet-title { color:white; font:900 25pt/1 Arial,sans-serif; letter-spacing:-.04em; margin:4px 0; }
+.call-print-document .packet-matchup { color:white; font-size:13pt; font-weight:800; margin:3px 0; }
+.call-print-document .packet-game-meta { color:#f4e9eb; font-size:9pt; font-weight:700; letter-spacing:.03em; margin:4px 0 0; }
+.call-print-document .packet-strip { display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 14px; padding:7px 10px; background:#1b232d; color:#fff; font-size:8.5pt; font-weight:700; }
+.call-print-document .call-print-warning { background:#fff5da; color:#664704; border-left:3px solid #d39c19; padding:5px 8px; margin:8px 0; font-weight:700; font-size:8pt; }
+.call-print-document .packet-section { margin:10px 0; min-width:0; }
+.call-print-document h2.packet-heading { color:#fff; background:#292d32; border:0; border-left:5px solid #dca92c; padding:5px 8px; margin:0 0 6px; font:800 9.5pt/1.25 Arial,sans-serif; letter-spacing:.04em; overflow-wrap:anywhere; }
+.call-print-document .packet-fact { padding:4px 2px 5px 8px; margin:0; border-bottom:1px solid #e2e4e7; break-inside:avoid; }
+.call-print-document .packet-citation,.call-print-document .packet-ref { color:#5a626c; font-size:8pt; }
+.call-print-document .packet-ref { color:#7a0019; font-weight:700; }
+.call-print-document .packet-teams,.call-print-document .packet-notes { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+.call-print-document .packet-team { border:1px solid #d7dade; }
+.call-print-document .packet-team h2 { margin-bottom:0; }
+.call-print-document .call-print-player { display:block; padding:6px 8px; border-bottom:1px solid #e3e5e8; break-inside:avoid; }
+.call-print-document .call-print-player:last-child { border-bottom:0; }
+.call-print-document .packet-player-name { color:#7a0019; font-size:10pt; }
+.call-print-document .packet-player-bio { display:block; color:#4c5662; font-size:8pt; }
+.call-print-document .packet-player-note,.call-print-document .call-print-stats { margin:3px 0 0; white-space:pre-wrap; }
+.call-print-document .call-print-stats { color:#222; font-size:8.5pt; }
+.call-print-document .packet-empty,.call-print-document .packet-user-text { margin:0; padding:7px 8px; white-space:pre-wrap; }
+.call-print-document .packet-schedule { columns:2; column-gap:14px; }
+.call-print-document .packet-schedule p { break-inside:avoid; padding:2px 0; border-bottom:1px solid #eee; }
+.call-print-document .packet-source-entry { font-size:8pt; color:#49525c; margin:3px 0; overflow-wrap:anywhere; }
+.call-print-document .packet-source-entry a { color:#49525c; overflow-wrap:anywhere; }
+@media(max-width:700px){ #call-preview-content{padding:.4rem}.call-print-document{padding:.6rem}.call-print-document .packet-teams,.call-print-document .packet-notes{grid-template-columns:1fr} }
+@media print {
+  .call-print-document { max-width:none; margin:0; padding:0; box-shadow:none; font-size:9pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .call-print-document .packet-header,.call-print-document .packet-strip,.call-print-document h2.packet-heading,.call-print-document .call-print-warning { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .call-print-document .packet-header { padding:10px 12px 8px; }
+  .call-print-document .packet-title { font-size:22pt; }
+  .call-print-document .packet-teams,.call-print-document .packet-notes { grid-template-columns:1fr 1fr; }
+  .call-print-document .packet-section { break-inside:auto; }
+  .call-print-document .packet-heading { break-after:avoid; }
+}
