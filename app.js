@@ -941,8 +941,18 @@
   // Read-only snapshots for the staging call-sheet builder; original roster and notes stay untouched.
   window.LincolnCallSheetRosters = function () {
     var game = currentGame();
-    function copy(players) { return (players || []).map(function (p) { return { id: String(p.id || ''), name: p.name || '', number: p.number || '', position: p.position || '', grade: p.grade || '', height: p.height || '', weight: p.weight || '', note: p.note || '', sourceAbsent: !!p.sourceAbsent }; }); }
+    function copy(players) { return (players || []).map(function (p) { return { id: String(p.id || ''), name: p.name || '', number: p.number || '', position: p.position || '', grade: p.grade || '', height: p.height || '', weight: p.weight || '', note: p.note || '', spotlight: !!p.spotlight, sourceAbsent: !!p.sourceAbsent }; }); }
     return game ? { lincoln: copy(currentSportData().roster), opponent: copy(game.opponentRoster) } : null;
+  };
+  window.LincolnCallSheetSnapshot = function () {
+    var game = currentGame(); if (!game) return null;
+    var weekly = window.LincolnWeekly;
+    var record = function(name) { return state.activeSport === 'football' && weekly ? weekly.pregameRecord(name, game) : ''; };
+    var facts = window.LincolnPrep ? window.LincolnPrep.facts(state.activeSport, game) : {};
+    function seasonStats(name) { var stats=state.activeSport==='football' && weekly && weekly.teamStatData(name,game); return stats && stats.updatedAt && String(stats.updatedAt).slice(0,4)===String(game.date).slice(0,4) && String(stats.updatedAt).slice(0,10)<=game.date ? JSON.parse(JSON.stringify(stats)) : null; }
+    var opponent=state.activeSport==='football' && weekly && weekly.team(game.opponent,game);
+    var schedule=opponent && opponent.schedule ? {source:opponent.schedule.source || '',checkedAt:opponent.schedule.checkedAt || '',events:(opponent.schedule.events||[]).filter(function(e){return e.date && e.date < game.date;}).map(function(e){return {date:e.date,opponent:e.opponent,result:e.result || '',status:e.status || '',publishedAward:!!e.publishedAward};})} : null;
+    return { sport:state.activeSport, opponent:game.opponent, date:game.date, time:game.time ? displayGameTime(game.time) : 'Time not confirmed', site:game.site || 'Site not confirmed', venue:game.venue || 'Venue not confirmed', status:game.status || '', lincolnRecord:record('Lincoln Christian'), opponentRecord:record(game.opponent), facts:JSON.parse(JSON.stringify(facts)), opponentSchedule:schedule, stats:{lincoln:seasonStats('Lincoln Christian'),opponent:seasonStats(game.opponent)} };
   };
 
   function registerWebMCP() {
