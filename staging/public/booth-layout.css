@@ -96,3 +96,11 @@
   .call-print-document .packet-section { break-inside:auto; }
   .call-print-document .packet-heading { break-after:avoid; }
 }
+.call-print-document .packet-brand { display:flex; align-items:center; gap:8px; }
+.call-print-document .packet-bulldog { width:38px; height:38px; object-fit:contain; background:white; border-radius:50%; }
+.call-print-document .packet-teams { display:block; }
+.call-print-document .packet-player-grid { columns:2; column-gap:14px; padding:0 8px; }
+.call-print-document .packet-player-grid .call-print-player { break-inside:avoid; padding:5px 0; }
+.call-print-document .packet-note-label { margin:.55rem .5rem .1rem; font-size:8.5pt; color:#7a0019; text-transform:uppercase; }
+@media(max-width:700px){.call-print-document .packet-player-grid{columns:1}}
+@media print { .call-print-document .packet-player-grid { columns:2; } .call-print-document .packet-bulldog { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }

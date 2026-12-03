@@ -64,6 +64,14 @@
   window.LincolnHistory = {
     render:function (sport,game) { document.getElementById('matchupHistory').innerHTML = markup(sport,game,false); },
     printMarkup:function (sport,game) { return '<section class="history-print-section">' + markup(sport,game,true) + '</section>'; },
+    packetData:function (sport,game) {
+      if (!game) return null;
+      var name=opponent(game), series=sport==='football' && data.series[name];
+      function appearances(team){var school=data.schools[team], entry=school && row(school.qualifiers,sport);return entry ? {text:entry[1],url:school.qualifiersSource} : null;}
+      return { checked:data.checked || '2026-10-08', lincoln:facts('Lincoln Christian',sport), opponent:facts(name,sport), opponentName:name,
+        lincolnAppearances:appearances('Lincoln Christian'),opponentAppearances:appearances(name),
+        series:series && series.status==='published' ? {source:series.source, games:(series.games||[]).map(function(g){return {year:g[0], result:g[1], summary:g[2]};})} : null };
+    },
     sources:function (game) {
       return [{name:'I Was At The Game — schools',note:'Historical records and broadcast context',url:data.directory}].concat(['Lincoln Christian',opponent(game)].map(function (name) {
         var s = data.schools[name];
