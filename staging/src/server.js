@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { simulateAssistant } from './assistant-simulation.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { getPool, migrate } from './db.js';
@@ -15,7 +16,7 @@ const SESSION_HOURS = 12;
 const MANUAL_FIELDS = ['date', 'time', 'opponent', 'site', 'venue', 'result', 'status', 'kind', 'district', 'notes'];
 const SPORTS = ['football', 'boys-basketball', 'girls-basketball'];
 const PUBLIC_ASSETS = { '/_staging/login.js': ['login.js', 'text/javascript'], '/_staging/staging.css': ['staging.css', 'text/css'] };
-const PROTECTED_ASSETS = { '/_staging/data.html': ['data.html', 'text/html; charset=utf-8'], '/_staging/data.js': ['data.js', 'text/javascript'], '/_staging/notes.html': ['notes.html', 'text/html; charset=utf-8'], '/_staging/notes.js': ['notes.js', 'text/javascript'], '/_staging/banner.js': ['banner.js', 'text/javascript'] };
+const PROTECTED_ASSETS = { '/_staging/assistant.js': ['assistant.js', 'text/javascript'], '/_staging/data.html': ['data.html', 'text/html; charset=utf-8'], '/_staging/data.js': ['data.js', 'text/javascript'], '/_staging/notes.html': ['notes.html', 'text/html; charset=utf-8'], '/_staging/notes.js': ['notes.js', 'text/javascript'], '/_staging/banner.js': ['banner.js', 'text/javascript'] };
 const assetCache = {};
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
@@ -170,8 +171,11 @@ async function handle(req, res) {
     await pool.query('DELETE FROM sessions WHERE token_hash=$1', [sha(cookies(req).desk_session)]);
     return send(res, 200, { ok: true }, { 'set-cookie': 'desk_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' });
   }
-  if (path === '/api/assistant') // disabled placeholder: no AI, no storage, no outbound calls
-    return send(res, 503, { enabled: false, message: 'The assistant is not enabled in this staging environment.' });
+  if (path === '/api/assistant' && req.method === 'POST') {
+    try { return send(res, 200, simulateAssistant(await readJson(req))); }
+    catch (e) { throw new HttpError(400, e.message); }
+  }
+  if (path === '/api/assistant') return send(res, 405, { error: 'Use POST.' });
 
   if (req.method === 'GET' && path === '/api/games') {
     const sport = url.searchParams.get('sport'), season = url.searchParams.get('season');

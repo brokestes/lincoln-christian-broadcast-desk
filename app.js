@@ -933,6 +933,12 @@
     if (this.reportValidity()) addPlayer(this);
   });
 
+  // Staging assistant context intentionally excludes all device-local notes.
+  window.LincolnAssistantContext = function () {
+    var game = currentGame();
+    return game ? { sport: state.activeSport, opponent: game.opponent, date: game.date, tab: activeDeskSection } : null;
+  };
+
   function registerWebMCP() {
     var context = document.modelContext;
     if (!context || !context.registerTool) return;

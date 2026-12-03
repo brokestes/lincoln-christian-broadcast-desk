@@ -9,7 +9,7 @@ const GH = 'https://raw.githubusercontent.com/brokestes/lincoln-christian-broadc
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', png: 'image/png', gif: 'image/gif' };
 const FEEDS = new Set(['football-feed.json', 'schedule-feed.json', 'third-party-feed.json', 'schedule-overrides.json', 'weekly-highlights.json']);
 const NAME = /^[A-Za-z0-9_-]+\.(html|js|css|png|gif|json)$/;
-const INDEX = '<script src="/_staging/banner.js"></script>';
+const INDEX = '<script src="/_staging/banner.js"></script><script src="/_staging/assistant.js"></script>';
 
 export const DESK_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
   "connect-src 'self' https://turbostatslive.com https://www.turbostatslive.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";

@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {simulateAssistant} from '../src/assistant-simulation.js';
+const context={sport:'football',opponent:'Cascia Hall',date:'2026-12-04',tab:'stats'};
+test('ordinary questions never propose an update',()=>{const r=simulateAssistant({context,request:'Who is the leading rusher?'});assert.equal(r.action,'answer-only');assert.equal(r.simulation,true);});
+test('explicit updates and bulk prep are marked as update requests, not executed',()=>{for(const request of ['Add rushing leaders','full game prep packet']) {const r=simulateAssistant({context,request});assert.equal(r.action,'update-request');assert.match(r.message,/nothing was saved/);}});
+test('ambiguous request asks rather than changes',()=>assert.equal(simulateAssistant({context,request:'Find the roster'}).action,'clarify'));
+test('questions about editing do not request a desk update',()=>assert.equal(simulateAssistant({context,request:'How do I update the roster?'}).action,'answer-only'));
+test('in-depth prep is recognized as an update request',()=>assert.equal(simulateAssistant({context,request:'Do a full in-depth analysis'}).action,'update-request'));
+test('missing or invalid game rejects',()=>{assert.throws(()=>simulateAssistant({context:null,request:'Update'}));assert.throws(()=>simulateAssistant({context:{...context,sport:'baseball'},request:'Update'}));});
+test('never passes device-local notes into the returned context',()=>{const r=simulateAssistant({context:{...context,notes:'private'},request:'Question?'});assert.equal(r.context.notes,undefined);});
