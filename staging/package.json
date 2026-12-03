@@ -1,0 +1,17 @@
+{
+  "name": "lincoln-desk-staging",
+  "version": "0.1.0",
+  "private": true,
+  "description": "STAGING private desk for Lincoln Christian Broadcast Desk (no AI)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "import": "node scripts/import-feeds.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
