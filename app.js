@@ -938,6 +938,12 @@
     var game = currentGame();
     return game ? { sport: state.activeSport, opponent: game.opponent, date: game.date, tab: activeDeskSection } : null;
   };
+  // Read-only snapshots for the staging call-sheet builder; original roster and notes stay untouched.
+  window.LincolnCallSheetRosters = function () {
+    var game = currentGame();
+    function copy(players) { return (players || []).map(function (p) { return { id: String(p.id || ''), name: p.name || '', number: p.number || '', position: p.position || '', grade: p.grade || '', height: p.height || '', weight: p.weight || '', note: p.note || '', sourceAbsent: !!p.sourceAbsent }; }); }
+    return game ? { lincoln: copy(currentSportData().roster), opponent: copy(game.opponentRoster) } : null;
+  };
 
   function registerWebMCP() {
     var context = document.modelContext;
