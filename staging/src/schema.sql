@@ -127,3 +127,16 @@ CREATE TABLE IF NOT EXISTS data_override_revisions (
   actor TEXT NOT NULL,
   at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS refresh_runs (
+  id BIGSERIAL PRIMARY KEY,
+  started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  finished_at TIMESTAMPTZ,
+  trigger TEXT NOT NULL,
+  status TEXT NOT NULL,
+  source_commit TEXT,
+  source_commit_at TIMESTAMPTZ,
+  files JSONB NOT NULL DEFAULT '{}'::jsonb,
+  drift JSONB,
+  import_summary JSONB,
+  error TEXT
+);

@@ -36,3 +36,9 @@ Tables: `data_records` (imported rosters, team stats, team schedules, news, foot
 - The desk reads `football-feed.json`, `weekly-highlights.json`, `basketball-data.js` from these tables with overrides overlaid; original files stay unmodified.
 
 Gaps: football stat tables (`broadcast-data.js`) and `school-history.js` are stored but get no overlay and are served as-is; no boys-basketball source data exists, so boys overrides are rejected; personal notes are not synced; staging does not follow main automatically (feeds refresh only from the files in this branch); no logged-in verification on the deployed site has been performed by the agent.
+
+## Staged refresh from main (turn 4)
+
+`POST /api/refresh` (also automatic every `REFRESH_INTERVAL_MIN` minutes, default 180, 0 disables, minimum 15) fetches the five public feed files from the public repository's main branch on the server, never the browser. Per file: JSON and shape checks, timestamp comparison (`generatedAt`/`checkedAt`), then outcome `accepted`, `unchanged`, `older` (kept stored), `conflict` (same timestamp, different content, kept stored), `rejected` (malformed, future-dated, emptied sport, dropped sport, fewer research entries) or `fetch-failed`. Accepted files go through the normal importer; hand-entered data is never touched. One run at a time (database advisory lock). Every run is stored in `refresh_runs`, and a drift check compares main's code files with the deployed copy and reports differences (code is never fetched or executed). Boys basketball has verified schedule data only; roster and stats are shown as missing.
+
+Gaps: code, `basketball-data.js`, `broadcast-data.js` and `school-history.js` change only by redeploying the branch; games removed upstream stay in the database.

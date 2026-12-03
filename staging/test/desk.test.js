@@ -235,7 +235,12 @@ test('coverage labels are computed from source dates, not invented', async () =>
   // file data is weeks old in this test clock, so staleness must be flagged
   const { coverage } = await import('../src/overrides.js');
   const future = await coverage(new Date(Date.now() + 40 * 864e5));
-  assert.ok(future.every((x) => x.labels.some((l) => /^stale/.test(l))));
+  assert.ok(future.filter((x) => !x.missing).every((x) => x.labels.some((l) => /^stale/.test(l))));
+  const sch = c.filter((x) => x.dataset === 'schedule');
+  assert.deepEqual(sch.map((x) => x.sport).sort(), ['boys-basketball', 'football', 'girls-basketball']);
+  assert.ok(sch.find((x) => x.sport === 'boys-basketball').records > 20);
+  const miss = c.filter((x) => x.missing).map((x) => x.sport + ':' + x.dataset).sort();
+  assert.deepEqual(miss, ['boys-basketball:roster', 'boys-basketball:stats', 'girls-basketball:stats'], 'absent data is labelled missing, not invented');
   assert.equal((await call('/api/coverage')).status, 401);
 });
 
@@ -305,4 +310,148 @@ test('overrides: validation, concurrency, exact-matchup scoping, overlay into th
   // source records unchanged by all of this
   assert.equal(JSON.stringify((await getPool().query("SELECT payload FROM data_records WHERE dataset='roster-player' AND team='Lincoln Christian' AND key=$1", [imp.sourceId])).rows[0].payload), JSON.stringify(imp));
   assert.equal((await call('/api/overrides')).status, 401);
+});
+
+
+// ---------------- staged refresh from the public repository (mock upstream, scratch DB) ----------------
+import http from 'node:http';
+const mod = async () => import('../src/refresh.js');
+let up, upBase, files, hits, delay = 0, fail = {}, treeOverride = null;
+async function startUpstream() {
+  files = new Map(); hits = [];
+  for (const f of ['schedule-feed.json', 'football-feed.json', 'weekly-highlights.json', 'third-party-feed.json', 'schedule-overrides.json']) files.set(f, readFileSync(ROOT + f));
+  up = http.createServer(async (req, res) => {
+    hits.push({ url: req.url, headers: req.headers });
+    if (delay) await new Promise((r) => setTimeout(r, delay));
+    const f = req.url.replace('/raw/', '');
+    if (fail[f] || fail.all) { res.writeHead(fail[f] || fail.all); return res.end('x'); }
+    if (req.url === '/api/commits/main') return res.end(JSON.stringify({ sha: 'a'.repeat(40), commit: { committer: { date: '2026-12-03T03:00:00Z' } } }));
+    if (req.url.startsWith('/api/git/trees/main')) return res.end(JSON.stringify(treeOverride || { tree: [] }));
+    if (req.url.startsWith('/raw/') && files.has(f)) return res.end(files.get(f));
+    res.writeHead(404); res.end('no');
+  });
+  await new Promise((r) => up.listen(0, r));
+  upBase = `http://localhost:${up.address().port}`;
+  process.env.REFRESH_RAW_BASE = upBase + '/raw/'; process.env.REFRESH_API_BASE = upBase + '/api/';
+}
+const sched = () => JSON.parse(files.get('schedule-feed.json'));
+const setSched = (j) => files.set('schedule-feed.json', Buffer.from(JSON.stringify(j)));
+const refresh = async (s) => call('/api/refresh', { method: 'POST', ...s, body: {} });
+const hours = (h, from) => new Date(Date.parse(from) + h * 36e5).toISOString();
+const fresh = (secsAgo) => new Date(Date.now() - secsAgo * 1000).toISOString();
+
+test('refresh: auth, CSRF and no credentials sent upstream', async () => {
+  await startUpstream();
+  assert.equal((await call('/api/refresh', { method: 'POST', body: {} })).status, 401);
+  assert.equal((await call('/api/refresh/status')).status, 401);
+  const s = await signIn('a@example.test');
+  assert.equal((await call('/api/refresh', { method: 'POST', cookie: s.cookie, body: {} })).status, 403, 'CSRF required');
+  const r = await refresh(s);
+  assert.equal(r.status, 200); assert.equal(r.json.status, 'unchanged');
+  for (const f of Object.values(r.json.files)) assert.equal(f.outcome, 'unchanged');
+  assert.ok(hits.length >= 6);
+  for (const h of hits) { assert.ok(!h.headers.authorization && !h.headers.cookie, 'no credentials or session cookie leave the server'); assert.ok(h.url.startsWith('/raw/') || h.url.startsWith('/api/')); }
+  const st = await call('/api/refresh/status', s);
+  assert.equal(st.json.runs[0].status, 'unchanged'); assert.equal(st.json.runs[0].source_commit, 'a'.repeat(40));
+  assert.ok(!st.text.includes(process.env.SETUP_TOKEN));
+});
+
+test('refresh: newer upstream data is imported; manual data and other sports untouched; identity kept', async () => {
+  const s = await signIn('a@example.test'); const p = getPool();
+  const manualBefore = JSON.stringify((await p.query("SELECT id, manual_data, version FROM games WHERE manual_data <> '{}'::jsonb OR origin='manual' ORDER BY id")).rows);
+  const ovBefore = JSON.stringify((await p.query('SELECT id, patch, version FROM data_overrides ORDER BY id')).rows);
+  const note = await call('/api/overrides', { method: 'PUT', ...s, body: { dataset: 'research-note', sport: 'football', season: '2026-27', key: '2026-12-04|Cascia Hall', patch: { text: 'KEEP ME', url: 'https://example.test/k' } } });
+  assert.equal(note.status, 201);
+  const j = sched();
+  const boys = j.sports['boys-basketball'], girls = j.sports['girls-basketball'];
+  const target = boys.events.find((e) => e.opponent.startsWith('Metro Christian'));
+  const twinGirls = girls.events.find((e) => e.date === target.date && e.opponent === target.opponent);
+  j.generatedAt = fresh(120); boys.checkedAt = j.generatedAt;
+  const newTime = '19:45'; target.time = newTime;
+  boys.events.push({ ...target, id: 'official-boys-basketball-9999', sourceId: '9999', date: '2027-02-20', opponent: 'Brand New Opponent', time: '' });
+  setSched(j);
+  const before = JSON.stringify((await p.query("SELECT feed_data FROM games WHERE sport='girls-basketball' ORDER BY id")).rows);
+  const r = await refresh(s);
+  assert.equal(r.json.files['schedule-feed.json'].outcome, 'accepted');
+  assert.equal(r.json.status, 'updated');
+  const g = (await p.query("SELECT feed_data, source_checked_at FROM games WHERE sport='boys-basketball' AND source_id=$1", [target.sourceId])).rows[0];
+  assert.equal(g.feed_data.time, newTime);
+  assert.equal((await p.query("SELECT count(*)::int n FROM games WHERE sport='boys-basketball' AND source_id='9999'")).rows[0].n, 1);
+  assert.equal(JSON.stringify((await p.query("SELECT feed_data FROM games WHERE sport='girls-basketball' ORDER BY id")).rows), before, 'girls games untouched by a boys change');
+  if (twinGirls) assert.notEqual((await p.query("SELECT feed_data->>'time' t FROM games WHERE sport='girls-basketball' AND source_id=$1", [twinGirls.sourceId])).rows[0].t, newTime);
+  assert.equal(JSON.stringify((await p.query("SELECT id, manual_data, version FROM games WHERE manual_data <> '{}'::jsonb OR origin='manual' ORDER BY id")).rows), manualBefore, 'hand-entered games preserved');
+  assert.equal(JSON.stringify((await p.query('SELECT id, patch, version FROM data_overrides WHERE id < $1 ORDER BY id', [note.json.id])).rows), ovBefore);
+  const served = (await call('/schedule-feed.json', s)).json;
+  assert.equal(served.generatedAt, j.generatedAt); assert.ok(served.sports['boys-basketball'].events.some((e) => e.opponent === 'Brand New Opponent'));
+  assert.ok(JSON.stringify((await call('/weekly-highlights.json', s)).json).includes('KEEP ME'), 'hand-entered note still overlaid');
+  const again = await refresh(s); assert.equal(again.json.status, 'unchanged');
+  const cov = (await call('/api/coverage', s)).json;
+  assert.ok(cov.feeds.find((f) => f.file === 'schedule-feed.json').sourceTimestamp.startsWith(j.generatedAt.slice(0, 16)));
+});
+
+test('refresh: older, same-timestamp, malformed, empty and future data are rejected; stored data stays', async () => {
+  const s = await signIn('a@example.test'); const p = getPool();
+  const cur = (await p.query("SELECT sha256 FROM feed_snapshots WHERE file='schedule-feed.json' ORDER BY generated_at DESC LIMIT 1")).rows[0].sha256;
+  const latest = JSON.parse(files.get('schedule-feed.json'));
+  const attempt = async (mut, expect, why) => {
+    const j = structuredClone(latest); mut(j); setSched(j);
+    const r = await refresh(s); const o = r.json.files['schedule-feed.json'];
+    assert.equal(o.outcome, expect, why + ': ' + JSON.stringify(o));
+    assert.equal((await p.query("SELECT sha256 FROM feed_snapshots WHERE file='schedule-feed.json' ORDER BY generated_at DESC LIMIT 1")).rows[0].sha256, cur, why + ': stored latest unchanged');
+    return o;
+  };
+  await attempt((j) => { j.generatedAt = hours(-5, j.generatedAt); j.sports.football.events[0].opponent = 'OLD DATA'; }, 'older', 'older timestamp');
+  await attempt((j) => { j.sports.football.events[0].opponent = 'SAME TS DIFFERENT'; }, 'conflict', 'same timestamp, different content');
+  const e1 = await attempt((j) => { j.generatedAt = fresh(5); j.sports['boys-basketball'].events = []; }, 'rejected', 'boys schedule emptied');
+  assert.match(e1.reason, /boys-basketball/);
+  await attempt((j) => { j.generatedAt = fresh(5); delete j.sports['girls-basketball']; }, 'rejected', 'sport dropped');
+  await attempt((j) => { j.generatedAt = fresh(5); j.sports.football.events.push({ ...j.sports.football.events[0] }); }, 'rejected', 'duplicate ids');
+  await attempt((j) => { j.generatedAt = fresh(5); j.sports.football.events[0].date = 'soon'; }, 'rejected', 'bad date');
+  await attempt((j) => { j.generatedAt = new Date(Date.now() + 5 * 864e5).toISOString(); j.sports.football.events[0].opponent = 'FUTURE'; }, 'rejected', 'future timestamp');
+  await attempt((j) => { delete j.generatedAt; j.sports.football.events[0].opponent = 'NOTS'; }, 'rejected', 'no timestamp');
+  files.set('schedule-feed.json', Buffer.from('<html>not json')); let r = await refresh(s);
+  assert.equal(r.json.files['schedule-feed.json'].outcome, 'rejected'); assert.equal(r.json.status, 'partial');
+  const wh = JSON.parse(files.get('weekly-highlights.json')); wh.generatedAt = fresh(5); wh.entries.pop(); files.set('weekly-highlights.json', Buffer.from(JSON.stringify(wh)));
+  r = await refresh(s); assert.match(r.json.files['weekly-highlights.json'].reason, /fewer research entries/);
+  assert.ok(!JSON.stringify((await call('/schedule-feed.json', s)).json).match(/OLD DATA|SAME TS|FUTURE|NOTS/));
+  setSched(latest); files.set('weekly-highlights.json', readFileSync(ROOT + 'weekly-highlights.json'));
+});
+
+test('refresh: upstream outage falls back to stored data and is recorded; concurrent refresh is refused', async () => {
+  const s = await signIn('a@example.test'); const p = getPool();
+  const before = (await call('/schedule-feed.json', s)).text;
+  fail = { all: 503 };
+  let r = await refresh(s); assert.equal(r.json.status, 'failed');
+  fail = { 'football-feed.json': 404 };
+  r = await refresh(s); assert.equal(r.json.status, 'partial'); assert.equal(r.json.files['football-feed.json'].outcome, 'fetch-failed');
+  fail = {};
+  assert.equal((await call('/schedule-feed.json', s)).text, before, 'desk keeps serving stored data');
+  assert.equal((await call('/football-feed.json', s)).status, 200);
+  const runs = (await p.query("SELECT status FROM refresh_runs ORDER BY id DESC LIMIT 2")).rows.map((x) => x.status);
+  assert.deepEqual(runs, ['partial', 'failed']);
+  delay = 250;
+  const [a, b] = await Promise.all([refresh(s), refresh(s)]);
+  delay = 0;
+  assert.deepEqual([a.status, b.status].sort(), [200, 409]);
+  assert.equal((await p.query("SELECT count(*)::int n FROM refresh_runs WHERE status='running'")).rows[0].n, 0, 'no run left hanging');
+  assert.equal((await refresh(s)).status, 200, 'lock released');
+});
+
+test('refresh: reports code drift against main without importing code; feed freshness and missing labels', async () => {
+  const s = await signIn('a@example.test');
+  const { createHash } = await import('node:crypto');
+  const blob = (b) => createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');
+  const app = readFileSync(ROOT + 'app.js');
+  treeOverride = { tree: [{ type: 'blob', path: 'app.js', sha: blob(app) }, { type: 'blob', path: 'styles.css', sha: 'f'.repeat(40) }, { type: 'blob', path: 'brand-new.js', sha: '1'.repeat(40) }, { type: 'blob', path: 'staging/src/x.js', sha: '2'.repeat(40) }] };
+  const r = await refresh(s);
+  assert.deepEqual(r.json.drift.differs, ['styles.css']); assert.deepEqual(r.json.drift.missing, ['brand-new.js']);
+  treeOverride = null;
+  const { feedStatus } = await mod();
+  const old = await feedStatus(new Date(Date.now() + 30 * 864e5));
+  assert.ok(old.find((f) => f.file === 'schedule-feed.json').labels.some((l) => /^stale/.test(l)));
+  assert.ok((await feedStatus()).every((f) => f.sourceTimestamp || f.file === 'schedule-overrides.json'));
+  const { validateFeed, feedTimestamp } = await mod();
+  assert.equal(feedTimestamp({ generatedAt: 'garbage' }), null);
+  assert.ok(validateFeed('schedule-feed.json', [], null));
+  up.close();
 });

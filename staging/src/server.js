@@ -5,6 +5,8 @@ import { getPool, migrate } from './db.js';
 import { hashPassword, verifyPassword, passwordProblem, sha, newToken, safeEqual, allowedEmails } from './auth.js';
 import { importFeeds } from './import.js';
 import { deskFile, DESK_CSP } from './desk.js';
+import { refreshFromPublic, recentRuns, startScheduler } from './refresh.js';
+import { feedStatus } from './refresh.js';
 import { listOverrides, putOverride, removeOverride, coverage, ValidationError } from './overrides.js';
 
 const FEED_ROOT = process.env.FEED_ROOT || fileURLToPath(new URL('../../', import.meta.url));
@@ -210,7 +212,7 @@ async function handle(req, res) {
     await audit(sess.email, 'game-edit', { id: +m[1], fields: Object.keys(patch) });
     return send(res, 200, effective(r.rows[0]));
   }
-  if (req.method === 'GET' && path === '/api/coverage') return send(res, 200, { coverage: await coverage(), note: 'Counts and ages come from imported source files; nothing is estimated.' });
+  if (req.method === 'GET' && path === '/api/coverage') return send(res, 200, { coverage: await coverage(), feeds: await feedStatus(), note: 'Counts and ages come from imported source files; nothing is estimated.' });
   if (req.method === 'GET' && path === '/api/records') {
     const q = url.searchParams;
     const rows = (await pool.query(`SELECT id, dataset, sport, season, team, key, game_date, opponent, source, source_file, source_checked_at, status
@@ -232,6 +234,11 @@ async function handle(req, res) {
     const s = await importFeeds(pool, FEED_ROOT, sess.email);
     return send(res, 200, s);
   }
+  if (req.method === 'POST' && path === '/api/refresh') {
+    const r = await refreshFromPublic({ root: FEED_ROOT, trigger: 'manual', actor: sess.email });
+    return send(res, r.status === 'busy' ? 409 : 200, r);
+  }
+  if (req.method === 'GET' && path === '/api/refresh/status') return send(res, 200, { runs: await recentRuns(10), intervalMinutes: Number(process.env.REFRESH_INTERVAL_MIN ?? 180) });
   throw new HttpError(404, 'Not found');
 }
 
@@ -256,4 +263,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!allowedEmails().length) console.warn('AUTHORIZED_EMAILS is empty: nobody can sign in.');
   const port = Number(process.env.PORT || 8080);
   createServer().listen(port, '0.0.0.0', () => console.log(`staging desk listening on ${port}`));
+  startScheduler(FEED_ROOT);
 }

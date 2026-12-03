@@ -93,6 +93,12 @@ export async function removeOverride(actor, id, version) {
 }
 
 export async function coverage(now = new Date()) {
+  const rows = [...(await recordCoverage(now)), ...(await scheduleCoverage(now))];
+  await setMissing(rows);
+  return rows.concat(missingCoverage);
+}
+let missingCoverage = [];
+async function recordCoverage(now) {
   const rows = (await getPool().query(`SELECT dataset, sport, season, count(*)::int n, min(source_checked_at) oldest, max(source_checked_at) newest,
       count(*) FILTER (WHERE status='error')::int errors, count(*) FILTER (WHERE status='unconfirmed')::int unconfirmed,
       array_agg(DISTINCT source_file) files, array_agg(DISTINCT source) FILTER (WHERE source IS NOT NULL) sources
@@ -107,6 +113,32 @@ export async function coverage(now = new Date()) {
     const hand = ov.filter((o) => o.sport === r.sport && (o.dataset === r.dataset || (r.dataset === 'research-entry' && o.dataset === 'research-note'))).reduce((a, o) => a + o.n, 0);
     return { dataset: r.dataset, sport: r.sport, season: r.season, records: r.n, newestCheckedAt: r.newest, oldestCheckedAt: r.oldest, ageDays, staleAfterDays: STALE_DAYS, handEntered: hand, files: r.files, sources: r.sources, labels };
   });
+}
+
+const SCHEDULE_STALE_HOURS = Number(process.env.SCHEDULE_STALE_HOURS || 24);
+async function scheduleCoverage(now) {
+  const rows = (await getPool().query(`SELECT sport, season, count(*)::int n, max(source_checked_at) newest, min(source_checked_at) oldest,
+    count(*) FILTER (WHERE manual_data <> '{}'::jsonb OR origin='manual')::int hand, array_agg(DISTINCT source) FILTER (WHERE source IS NOT NULL) sources,
+    array_agg(DISTINCT source_file) FILTER (WHERE source_file IS NOT NULL) files FROM games GROUP BY sport, season ORDER BY sport`)).rows;
+  const snap = (await getPool().query("SELECT data FROM feed_snapshots WHERE file='schedule-feed.json' ORDER BY generated_at DESC NULLS LAST, imported_at DESC LIMIT 1")).rows[0]?.data;
+  const out = rows.map((r) => {
+    const hrs = r.newest ? Math.floor((now - r.newest) / 36e5) : null;
+    const labels = [];
+    if (hrs == null) labels.push('no source date'); else if (hrs > SCHEDULE_STALE_HOURS) labels.push(`stale: newest source check ${hrs} hours old`);
+    const blk = snap?.sports?.[r.sport];
+    if (blk?.status === 'error') labels.push(`last refresh failed${blk.attemptedAt ? ' at ' + blk.attemptedAt : ''}; showing last successful data`);
+    return { dataset: 'schedule', sport: r.sport, season: r.season, records: r.n, newestCheckedAt: r.newest, oldestCheckedAt: r.oldest, ageDays: hrs == null ? null : Math.floor(hrs / 24), staleAfterHours: SCHEDULE_STALE_HOURS, handEntered: r.hand, files: r.files, sources: r.sources, labels };
+  });
+  return out;
+}
+export async function setMissing(rows) {
+  const has = (sport, kinds) => rows.some((r) => r.sport === sport && kinds.includes(r.dataset) && r.records > 0);
+  missingCoverage = [];
+  for (const sport of SPORTS) {
+    for (const [name, kinds] of [['schedule', ['schedule']], ['roster', ['roster-player', 'basketball-roster-player']], ['stats', ['team-stats', 'football-stat-table']]]) {
+      if (!has(sport, kinds)) missingCoverage.push({ dataset: name, sport, season: null, records: 0, newestCheckedAt: null, ageDays: null, handEntered: 0, files: [], sources: [], missing: true, labels: ['missing: no verified source data exists in the public repository'] });
+    }
+  }
 }
 
 // ---- overlays applied when serving the desk's data files ----

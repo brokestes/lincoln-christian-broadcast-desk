@@ -59,6 +59,17 @@
     api('/api/overrides', 'PUT', { dataset: 'roster-player', sport: 'football', season: '2026-27', patch: p }).then(function () { f.reset(); $('#msg').textContent = 'Player added'; covLoad(); }, function (x) { $('#msg').textContent = x.message; }); });
   $('#addNote').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target, o = f.entry.options[f.entry.selectedIndex];
     api('/api/overrides', 'PUT', { dataset: 'research-note', sport: o.dataset.sport, season: o.dataset.season, key: f.entry.value, patch: { text: f.text.value, url: f.url.value, section: f.section.value } }).then(function () { f.text.value = ''; f.url.value = ''; $('#msg').textContent = 'Note added'; covLoad(); }, function (x) { $('#msg').textContent = x.message; }); });
+
+  function refreshLoad() {
+    api('/api/coverage').then(function (r) { var tb = $('#feedRows'); tb.textContent = ''; (r.feeds || []).forEach(function (f) { var tr = el('tr'); [f.file, f.sourceTimestamp || 'none', f.ageHours == null ? '' : f.ageHours + 'h', f.labels.join('; ') || 'ok'].forEach(function (v) { tr.appendChild(el('td', v)); }); tb.appendChild(tr); }); }, function () {});
+    api('/api/refresh/status').then(function (r) {
+      var tb = $('#runRows'); tb.textContent = '';
+      r.runs.forEach(function (x) { var tr = el('tr'); var d = Object.keys(x.files || {}).map(function (k) { var f = x.files[k]; return k.replace('.json', '') + ': ' + f.outcome + (f.reason ? ' (' + f.reason + ')' : ''); }).join(' | ') || x.error || ''; [x.id, x.started_at, x.trigger, x.status, d].forEach(function (v) { tr.appendChild(el('td', v)); }); tb.appendChild(tr); });
+      var dr = r.runs[0] && r.runs[0].drift; $('#driftNote small').textContent = dr && dr.differs ? (dr.differs.length || dr.missing.length ? 'Code on main differs from this staging copy: ' + dr.differs.concat(dr.missing).join(', ') + ' (redeploy the branch to pick up code changes).' : 'Code files match main.') : '';
+    }, function () {});
+  }
+  $('#refreshBtn').addEventListener('click', function () { $('#refreshMsg').textContent = 'Checking...'; api('/api/refresh', 'POST', {}).then(function (r) { $('#refreshMsg').textContent = 'Result: ' + r.status; refreshLoad(); covLoad(); }, function (x) { $('#refreshMsg').textContent = x.message; }); });
+  refreshLoad();
   covLoad();
   api('/api/me').then(show, function () { location.href = '/'; });
 })();

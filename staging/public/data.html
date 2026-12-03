@@ -6,6 +6,10 @@
 <div class="bar"><label>Sport <select id="sport"><option value="">All</option><option>football</option><option>boys-basketball</option><option>girls-basketball</option></select></label>
 <label>Season <select id="season"><option value="">All</option></select></label><button id="importBtn">Import public feeds</button><span id="msg"></span></div>
 <table><thead><tr><th>Date</th><th>Sport</th><th>Opponent</th><th>Result</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<section id="refresh"><h2>Refresh from public repository</h2><p><small>The server reads the public main branch (read-only, no credentials). A file is imported only if its own source timestamp is newer than what is stored and it passes checks; otherwise stored data is kept and the reason is shown. Hand-entered data and local notes are never touched. Also runs automatically every few hours.</small></p>
+<button id="refreshBtn">Check main for updates</button> <span id="refreshMsg"></span>
+<table><thead><tr><th>Feed file</th><th>Source timestamp</th><th>Age</th><th>Labels</th></tr></thead><tbody id="feedRows"></tbody></table>
+<table><thead><tr><th>Run</th><th>When</th><th>Trigger</th><th>Result</th><th>Details</th></tr></thead><tbody id="runRows"></tbody></table><p id="driftNote"><small></small></p></section>
 <section id="coverage"><h2>Data coverage</h2><p><small>Computed from imported source files. Labels show age, failed refreshes and unconfirmed data. Nothing is estimated.</small></p>
 <table><thead><tr><th>Sport</th><th>Dataset</th><th>Records</th><th>Newest source check</th><th>Hand-entered</th><th>Labels</th></tr></thead><tbody id="covRows"></tbody></table></section>
 <section id="overrides"><h2>Hand-entered additions</h2><p><small>Stored separately; automatic imports never change or remove them. Edits need the current version (a conflict is reported, not overwritten). Local browser notes are not touched.</small></p>
