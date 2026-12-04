@@ -1,12 +1,12 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-03T02:32:42.902Z",
+  "generatedAt": "2026-12-04T04:29:01.647Z",
   "sports": {
     "girls-basketball": {
       "source": "https://lcssports.com/sports/womens-basketball/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-03T02:32:42.902Z",
+      "checkedAt": "2026-12-04T04:29:01.647Z",
       "status": "ok",
       "events": [
         {
@@ -378,7 +378,7 @@
     "football": {
       "source": "https://lcssports.com/sports/football/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-03T02:32:42.902Z",
+      "checkedAt": "2026-12-04T04:29:01.647Z",
       "status": "ok",
       "events": [
         {
@@ -592,7 +592,7 @@
     "boys-basketball": {
       "source": "https://lcssports.com/sports/boys-basketball/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-03T02:32:42.902Z",
+      "checkedAt": "2026-12-04T04:29:01.647Z",
       "status": "ok",
       "events": [
         {
