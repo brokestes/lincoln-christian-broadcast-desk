@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-02T02:21:44.262Z",
+  "generatedAt": "2026-12-06T03:59:35.353Z",
   "entries": [
     {
       "sport": "football",
@@ -1775,6 +1775,214 @@
                 "url": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
                 "date": "Cascia staff notes and stats through Nov. 20 · supplied Dec. 1, 2026",
                 "label": "Supplied Cascia materials"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sport": "football",
+      "gameDate": "2026-12-12",
+      "opponent": "Washington",
+      "checkedAt": "2026-12-06T03:59:35.353Z",
+      "status": "published-with-gaps",
+      "gaps": [
+        "Washington roster was updated Oct. 17; confirm availability and uniform numbers on game day.",
+        "Washington leaderboard snapshot was last updated Nov. 28; player game coverage is unknown and does not establish complete season totals.",
+        "Lincoln figures from its Dec. 2 preview predate the Cascia Hall semifinal; complete player and team stats from that game were not verified.",
+        "Washington’s 56–20 semifinal score is corroborated by MaxPreps and the bracket, which has since updated; individual game statistics were not independently verified.",
+        "Spiro was a forfeit, not a played game. Published forfeit score representations vary; do not include it in on-field averages.",
+        "The schools' complete head-to-head history and any championship-game promotions remain unverified."
+      ],
+      "matchupNotice": {
+        "text": "2A-I STATE CHAMPIONSHIP · Saturday, Dec. 12 at noon CT · Chad Richison Stadium, University of Central Oklahoma, Edmond.",
+        "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-washington/12-12-2026/?c=98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
+        "date": "Checked Dec. 5, 2026",
+        "label": "MaxPreps matchup"
+      },
+      "sections": {
+        "lincolnStory": [
+          {
+            "text": "CHAMPIONSHIP CONTEXT · Lincoln is seeking a fourth consecutive state championship after three straight Class 3A titles, now competing in Class 2A-I.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics · Dec. 2"
+          },
+          {
+            "text": "ROAD TO EDMOND · Lincoln defeated Sequoyah (Claremore) 63–6, Chisholm 49–3 and Cascia Hall 28–3. The 12–1 published record includes the Spiro forfeit award; that game was not played.",
+            "url": "https://oklahomaprepfootball.com/news/2026-oklahoma-high-school-football-playoff-brackets-matchups/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Playoff bracket"
+          },
+          {
+            "text": "OFFENSIVE SNAPSHOT · The school’s Dec. 2 semifinal preview listed 437 yards per game: 227 rushing and 210 passing. These are pre-Cascia figures, not updated title-game totals.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics · Dec. 2"
+          },
+          {
+            "text": "QUARTERBACK · Sophomore Major Brooks: 2,196 passing yards, 27 touchdowns, four interceptions and 71% completions in the school's Dec. 2 preview, before the semifinal.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics · Dec. 2"
+          },
+          {
+            "text": "RUN GAME · Sophomore Max Madrid: 1,205 rushing yards, 26 rushing TD and 9.3 yards per carry; nine receptions, 198 yards and two receiving TD. Junior Braxton McGinnis: 400 rushing yards and five TD. All from the Dec. 2 preview, before Cascia.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics · Dec. 2"
+          },
+          {
+            "text": "RECEIVING · Junior Caleb Peterson: 52 catches, 865 yards and 14 TD; sophomore Kade Wilson: 32 catches, 505 yards, five TD; senior Colt Monsey: 15 catches, 308 yards, three TD. Figures are from Dec. 2, before Cascia.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics · Dec. 2"
+          },
+          {
+            "text": "COACH · Jerry Ricke's Dec. 2 preview listed a 119–14 overall record and 29–5 playoff record at that time; those figures predate the Cascia semifinal.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics · Dec. 2"
+          }
+        ],
+        "opponentStory": [
+          {
+            "text": "WASHINGTON · The Warriors enter 12–1 under head coach Brad Beller and won 2A-I District 2 at 7–0. Their lone loss was 28–27 in overtime at Sulphur on Sept. 4.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/schedule/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps schedule"
+          },
+          {
+            "text": "PLAYOFF ROAD · Washington beat Dewey 62–8, Sequoyah (Tahlequah) 55–29 and Kiefer 56–20. MaxPreps and the current playoff bracket both list the Kiefer final as 56–20.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps"
+          },
+          {
+            "text": "GAME PRODUCTION · Against Kiefer only, Washington posted 228 passing yards and 187 rushing yards according to MaxPreps. These are single-game numbers, not season totals.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps game report"
+          },
+          {
+            "text": "PASSING · MaxPreps’ Nov. 28 leaderboard snapshot lists junior quarterback Creed Barrett with 32 passing touchdowns and 72.2% completions; game coverage is not established and this snapshot predates Kiefer.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps · Nov. 28 snapshot"
+          },
+          {
+            "text": "RUNNING · The Nov. 28 leaderboard lists junior Josiah Dickerson at 81.8 rushing yards per game and 17 rushing TD; junior Jaxon Mckinney at 33.3 yards per game and 10 rushing TD. Coverage is unknown; both figures predate Kiefer.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps · Nov. 28 snapshot"
+          },
+          {
+            "text": "TWO-WAY THREAT · Senior Case Alexander was listed at 55.9 receiving yards per game, 11 receiving touchdowns and 6.9 tackles per game in the Nov. 28 snapshot. Sample and completeness are not verified.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps · Nov. 28 snapshot"
+          },
+          {
+            "text": "DEFENSIVE LEADERS · The Nov. 28 leaderboard lists Gavin Foster with six sacks; Kade Babcock, Foster and Jaxon Mckinney with three interceptions each. These figures predate Kiefer and may be incomplete.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps · Nov. 28 snapshot"
+          },
+          {
+            "text": "PROGRAM HISTORY · Touchdown Friday Night lists Washington championships in 1996, 2022, 2023 and 2024, and a 2025 runner-up finish.",
+            "url": "https://www.touchdownfridaynight.com/teams/293/washington-warriors",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Touchdown Friday Night"
+          }
+        ],
+        "keys": [
+          {
+            "text": "MATCHUP TO WATCH · Lincoln’s pre-semifinal balance of 227 rushing and 210 passing yards per game meets a Washington offense that produced 228 passing and 187 rushing yards against Kiefer. These are different samples and are not a like-for-like season comparison.",
+            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+            "date": "Checked Dec. 5, 2026",
+            "label": "Lincoln athletics; Washington game report"
+          },
+          {
+            "text": "PASS-CATCHING MATCHUP · Brooks-to-Peterson is Lincoln’s featured connection in the Dec. 2 preview; Barrett-to-Alexander leads Washington’s Nov. 28 receiving leaderboard. Individual coverage and head-to-head assignments are unverified.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps · Nov. 28 snapshot"
+          },
+          {
+            "text": "ON-AIR CONTEXT · Lincoln and Washington each arrive 12–1; Lincoln’s record includes a forfeit award. Avoid treating the forfeit as a played game or including its score in per-game production.",
+            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-washington/12-12-2026/?c=98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps matchup"
+          },
+          {
+            "text": "PRIOR OPPONENT LINK · Lincoln beat Tahlequah Sequoyah 35–21 on Sept. 25; Washington beat Sequoyah (Tahlequah) 55–29 in the Nov. 20 quarterfinal. Results occurred at different points in the season and do not predict this matchup.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/schedule/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps schedule"
+          },
+          {
+            "text": "CHECK BEFORE AIR · Posted rosters and season-leader snapshots are not confirmed starters, availability or complete statistics; player data and Cascia semifinal box scores need updating when sourced.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/roster/",
+            "date": "Checked Dec. 5, 2026",
+            "label": "MaxPreps roster"
+          }
+        ]
+      },
+      "rosterFacts": {
+        "Washington": [
+          {
+            "name": "Creed Barrett",
+            "facts": [
+              {
+                "text": "Junior quarterback. Nov. 28 MaxPreps leaderboard: 32 passing TD and 72.2% completions; coverage unknown and pre-Kiefer.",
+                "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+                "date": "Checked Dec. 5, 2026",
+                "label": "MaxPreps"
+              }
+            ]
+          },
+          {
+            "name": "Josiah Dickerson",
+            "facts": [
+              {
+                "text": "Junior RB/OLB. Nov. 28 leaderboard: 81.8 rushing yards per game and 17 rushing TD; coverage unknown and pre-Kiefer.",
+                "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+                "date": "Checked Dec. 5, 2026",
+                "label": "MaxPreps"
+              }
+            ]
+          },
+          {
+            "name": "Case Alexander",
+            "facts": [
+              {
+                "text": "Senior OLB/TE. Nov. 28 leaderboard: 55.9 receiving yards per game, 11 receiving TD and 6.9 tackles per game; coverage unknown.",
+                "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+                "date": "Checked Dec. 5, 2026",
+                "label": "MaxPreps"
+              }
+            ]
+          },
+          {
+            "name": "Gavin Foster",
+            "facts": [
+              {
+                "text": "Junior RB/OLB. Nov. 28 leaderboard: six sacks and three interceptions; pre-Kiefer.",
+                "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+                "date": "Checked Dec. 5, 2026",
+                "label": "MaxPreps"
+              }
+            ]
+          },
+          {
+            "name": "Jaxon Mckinney",
+            "facts": [
+              {
+                "text": "Junior ATH/RB/SS. Nov. 28 leaderboard: 10 rushing TD and three interceptions; pre-Kiefer.",
+                "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+                "date": "Checked Dec. 5, 2026",
+                "label": "MaxPreps"
               }
             ]
           }

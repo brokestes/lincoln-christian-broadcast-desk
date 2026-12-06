@@ -14,6 +14,7 @@
   function distinctFixtures(schedule){var seen=new Set(),events=schedule.events||[];schedule.events=events.filter(function(e){var key=JSON.stringify([e.date,e.time,norm(e.opponent),e.site,e.district,e.result,e.score,e.opponentScore,e.status,e.kind]);if(seen.has(key))return false;seen.add(key);return true;});schedule.duplicateCount=(schedule.duplicateCount||0)+events.length-schedule.events.length;}
   function validate(value){
     if(!value||value.version!==1||value.mode!=='public-data-only'||value.timeZone!=='America/Chicago'||value.season!=='2026-27'||!value.teams||!value.generatedAt||isNaN(new Date(value.generatedAt)))throw Error('Invalid football feed');
+    if(window.LCChampionship)value=window.LCChampionship.augment(value);
     Object.keys(value.teams).forEach(function(name){var t=value.teams[name];if(!t||!t.schedule||!t.roster)throw Error('Invalid team');
       (t.schedule.events||[]).forEach(function(e){if(typeof e.opponent!=='string'||!/^20\d{2}-\d{2}-\d{2}$/.test(e.date)||e.score!=null&&!Number.isFinite(e.score)||e.opponentScore!=null&&!Number.isFinite(e.opponentScore))throw Error('Invalid schedule');validateAward(e.publishedAward);});
       distinctFixtures(t.schedule);

@@ -255,7 +255,7 @@
     document.getElementById("deskRosterStatus").innerHTML = markup;
     document.getElementById("rosterStatus").innerHTML = markup;
   }
-  function statGroup(title) { return /Tackles|Sacks|Defensive/.test(title) ? 'defense' : /Kick|Punt|PAT|Points|Touchdowns/.test(title) ? 'special' : 'offense'; }
+  function statGroup(title) { return /Tackles|Sacks|Defensive|Interceptions/.test(title) ? 'defense' : /Kick|Punt|PAT|Points|Touchdowns/.test(title) ? 'special' : 'offense'; }
   function sourceTable(t, compact) {
     var indices = t.headers.map(function (_, i) { return i; });
     if (compact && t.headers.length > 10) indices = indices.filter(function (i) { return !['C/G','Y/G','TD/G','Int/G','Avg','QB Rate','C%','Lng','Blk Pnts','Blk FGs','FR Yds','Int Yds'].includes(t.headers[i]); });
@@ -1040,7 +1040,7 @@
     data.games.sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''));});
     if(!older)data.scheduleCheck={checkedAt:schedule.checkedAt,status:schedule.status,source:schedule.source};
   }
-  function applyPublicSchedules(feed){Object.keys(sportLabels).forEach(function(sport){applySportSchedule(sport,feed.sports[sport]);});saveState();}
+  function applyPublicSchedules(feed){if(window.LCChampionship)window.LCChampionship.schedule(feed.sports.football);Object.keys(sportLabels).forEach(function(sport){applySportSchedule(sport,feed.sports[sport]);});saveState();}
   var initialHash = window.location ? window.location.hash : '';
   renderAll();
   setView(currentView);
