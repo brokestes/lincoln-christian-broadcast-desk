@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-06T03:59:35.353Z",
+  "generatedAt": "2026-12-06T04:05:55.106Z",
   "entries": [
     {
       "sport": "football",
@@ -1785,15 +1785,14 @@
       "sport": "football",
       "gameDate": "2026-12-12",
       "opponent": "Washington",
-      "checkedAt": "2026-12-06T03:59:35.353Z",
+      "checkedAt": "2026-12-06T04:05:55.106Z",
       "status": "published-with-gaps",
       "gaps": [
-        "Washington roster was updated Oct. 17; confirm availability and uniform numbers on game day.",
-        "Washington leaderboard snapshot was last updated Nov. 28; player game coverage is unknown and does not establish complete season totals.",
-        "Lincoln figures from its Dec. 2 preview predate the Cascia Hall semifinal; complete player and team stats from that game were not verified.",
-        "Washington’s 56–20 semifinal score is corroborated by MaxPreps and the bracket, which has since updated; individual game statistics were not independently verified.",
-        "Spiro was a forfeit, not a played game. Published forfeit score representations vary; do not include it in on-field averages.",
-        "The schools' complete head-to-head history and any championship-game promotions remain unverified."
+        "Lincoln has 13 results but 12 played games because Spiro was forfeited. MaxPreps team rows say 13 GP while individual rows have at most 12; team per-game footer figures are withheld until clarified.",
+        "MaxPreps player tables were updated Dec. 5, after the semifinal; individual game-by-game coverage is not independently confirmed.",
+        "Washington’s roster was last updated Oct. 17; confirm numbers, personnel and availability before air.",
+        "The complete Lincoln–Cascia individual game box score and championship promotions were not independently verified.",
+        "Complete head-to-head history remains unverified."
       ],
       "matchupNotice": {
         "text": "2A-I STATE CHAMPIONSHIP · Saturday, Dec. 12 at noon CT · Chad Richison Stadium, University of Central Oklahoma, Edmond.",
@@ -1816,34 +1815,34 @@
             "label": "Playoff bracket"
           },
           {
-            "text": "OFFENSIVE SNAPSHOT · The school’s Dec. 2 semifinal preview listed 437 yards per game: 227 rushing and 210 passing. These are pre-Cascia figures, not updated title-game totals.",
-            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
-            "date": "Checked Dec. 5, 2026",
-            "label": "Lincoln athletics · Dec. 2"
-          },
-          {
-            "text": "QUARTERBACK · Sophomore Major Brooks: 2,196 passing yards, 27 touchdowns, four interceptions and 71% completions in the school's Dec. 2 preview, before the semifinal.",
-            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
-            "date": "Checked Dec. 5, 2026",
-            "label": "Lincoln athletics · Dec. 2"
-          },
-          {
-            "text": "RUN GAME · Sophomore Max Madrid: 1,205 rushing yards, 26 rushing TD and 9.3 yards per carry; nine receptions, 198 yards and two receiving TD. Junior Braxton McGinnis: 400 rushing yards and five TD. All from the Dec. 2 preview, before Cascia.",
-            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
-            "date": "Checked Dec. 5, 2026",
-            "label": "Lincoln athletics · Dec. 2"
-          },
-          {
-            "text": "RECEIVING · Junior Caleb Peterson: 52 catches, 865 yards and 14 TD; sophomore Kade Wilson: 32 catches, 505 yards, five TD; senior Colt Monsey: 15 catches, 308 yards, three TD. Figures are from Dec. 2, before Cascia.",
-            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
-            "date": "Checked Dec. 5, 2026",
-            "label": "Lincoln athletics · Dec. 2"
-          },
-          {
             "text": "COACH · Jerry Ricke's Dec. 2 preview listed a 119–14 overall record and 29–5 playoff record at that time; those figures predate the Cascia semifinal.",
             "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
             "date": "Checked Dec. 5, 2026",
             "label": "Lincoln athletics · Dec. 2"
+          },
+          {
+            "text": "PLAYER STATS · MaxPreps’ Dec. 5 table lists QB Major Brooks (12 GP): 144-of-203, 2,290 yards, 27 passing TD and seven interceptions. The source timestamp is after Cascia; individual game coverage has not been independently confirmed.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "RUNNING · Max Madrid (12 GP): 156 carries, 1,302 yards and 27 rushing TD, plus 12 catches for 222 yards and two TD. Braxton McGinnis: 400 rushing yards and five TD. MaxPreps updated Dec. 5.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "RECEIVING · Caleb Peterson (12 GP): 59 receptions, 921 yards, 14 TD. Kade Wilson: 33 catches, 519 yards, five TD. Colt Monsey: 15 catches, 308 yards, three TD. MaxPreps updated Dec. 5.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "DEFENSE · MaxPreps lists Isaac Beisel (12 GP) with 72 tackles; Colt Monsey has 45 tackles, 17 TFL and seven sacks; Braxton McGinnis has 57 tackles, 11 TFL and 4.5 sacks. Published totals may be incomplete.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
           }
         ],
         "opponentStory": [
@@ -1866,49 +1865,37 @@
             "label": "MaxPreps game report"
           },
           {
-            "text": "PASSING · MaxPreps’ Nov. 28 leaderboard snapshot lists junior quarterback Creed Barrett with 32 passing touchdowns and 72.2% completions; game coverage is not established and this snapshot predates Kiefer.",
-            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-            "date": "Checked Dec. 5, 2026",
-            "label": "MaxPreps · Nov. 28 snapshot"
-          },
-          {
-            "text": "RUNNING · The Nov. 28 leaderboard lists junior Josiah Dickerson at 81.8 rushing yards per game and 17 rushing TD; junior Jaxon Mckinney at 33.3 yards per game and 10 rushing TD. Coverage is unknown; both figures predate Kiefer.",
-            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-            "date": "Checked Dec. 5, 2026",
-            "label": "MaxPreps · Nov. 28 snapshot"
-          },
-          {
-            "text": "TWO-WAY THREAT · Senior Case Alexander was listed at 55.9 receiving yards per game, 11 receiving touchdowns and 6.9 tackles per game in the Nov. 28 snapshot. Sample and completeness are not verified.",
-            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-            "date": "Checked Dec. 5, 2026",
-            "label": "MaxPreps · Nov. 28 snapshot"
-          },
-          {
-            "text": "DEFENSIVE LEADERS · The Nov. 28 leaderboard lists Gavin Foster with six sacks; Kade Babcock, Foster and Jaxon Mckinney with three interceptions each. These figures predate Kiefer and may be incomplete.",
-            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-            "date": "Checked Dec. 5, 2026",
-            "label": "MaxPreps · Nov. 28 snapshot"
-          },
-          {
             "text": "PROGRAM HISTORY · Touchdown Friday Night lists Washington championships in 1996, 2022, 2023 and 2024, and a 2025 runner-up finish.",
             "url": "https://www.touchdownfridaynight.com/teams/293/washington-warriors",
             "date": "Checked Dec. 5, 2026",
             "label": "Touchdown Friday Night"
+          },
+          {
+            "text": "PASSING · Creed Barrett (13 GP): 153-of-211, 2,742 yards, 34 touchdowns and four interceptions in the Dec. 5 MaxPreps table.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "RUNNING · Josiah Dickerson (13 GP): 152 carries, 1,069 yards and 18 rushing touchdowns. Jaxon Mckinney (13 GP): 47 carries, 488 yards and 13 rushing TD. Values follow the Dec. 5 player table.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "TWO-WAY THREAT · Case Alexander (13 GP): 30 catches, 671 yards and 11 TD; 107 tackles and 12 tackles for loss in the Dec. 5 MaxPreps tables.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "DEFENSE · Gavin Foster (13 GP): six sacks, 16 tackles for loss and four interceptions. Kade Babcock (12 GP) has four interceptions in the Dec. 5 tables.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
           }
         ],
         "keys": [
-          {
-            "text": "MATCHUP TO WATCH · Lincoln’s pre-semifinal balance of 227 rushing and 210 passing yards per game meets a Washington offense that produced 228 passing and 187 rushing yards against Kiefer. These are different samples and are not a like-for-like season comparison.",
-            "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
-            "date": "Checked Dec. 5, 2026",
-            "label": "Lincoln athletics; Washington game report"
-          },
-          {
-            "text": "PASS-CATCHING MATCHUP · Brooks-to-Peterson is Lincoln’s featured connection in the Dec. 2 preview; Barrett-to-Alexander leads Washington’s Nov. 28 receiving leaderboard. Individual coverage and head-to-head assignments are unverified.",
-            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-            "date": "Checked Dec. 5, 2026",
-            "label": "MaxPreps · Nov. 28 snapshot"
-          },
           {
             "text": "ON-AIR CONTEXT · Lincoln and Washington each arrive 12–1; Lincoln’s record includes a forfeit award. Avoid treating the forfeit as a played game or including its score in per-game production.",
             "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-washington/12-12-2026/?c=98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
@@ -1922,10 +1909,22 @@
             "label": "MaxPreps schedule"
           },
           {
-            "text": "CHECK BEFORE AIR · Posted rosters and season-leader snapshots are not confirmed starters, availability or complete statistics; player data and Cascia semifinal box scores need updating when sourced.",
-            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/roster/",
-            "date": "Checked Dec. 5, 2026",
-            "label": "MaxPreps roster"
+            "text": "MATCHUP · Lincoln's Max Madrid has 1,302 rushing yards and 27 TD in 12 reported GP; Washington's Josiah Dickerson has 1,069 yards and 18 TD in 13 reported GP. These are provider-reported player rows, and coverage is not independently confirmed.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "PASSING · Lincoln's Major Brooks has 2,290 passing yards and 27 TD in 12 reported GP; Washington's Creed Barrett has 2,742 yards and 34 TD in 13 reported GP. MaxPreps updated both tables Dec. 5.",
+            "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
+          },
+          {
+            "text": "COVERAGE · Lincoln's 12–1 record includes the unplayed Spiro forfeit: 12 games were played. MaxPreps lists 13 team GP but at most 12 player GP; its team per-game totals need clarification and are withheld in the desk.",
+            "url": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
+            "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+            "label": "MaxPreps player tables"
           }
         ]
       },
@@ -1935,10 +1934,10 @@
             "name": "Creed Barrett",
             "facts": [
               {
-                "text": "Junior quarterback. Nov. 28 MaxPreps leaderboard: 32 passing TD and 72.2% completions; coverage unknown and pre-Kiefer.",
+                "text": "13 reported GP: 2,742 passing yards, 34 TD, four interceptions, 153-of-211 passing.",
                 "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-                "date": "Checked Dec. 5, 2026",
-                "label": "MaxPreps"
+                "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+                "label": "MaxPreps player tables"
               }
             ]
           },
@@ -1946,10 +1945,10 @@
             "name": "Josiah Dickerson",
             "facts": [
               {
-                "text": "Junior RB/OLB. Nov. 28 leaderboard: 81.8 rushing yards per game and 17 rushing TD; coverage unknown and pre-Kiefer.",
+                "text": "13 reported GP: 1,069 rushing yards and 18 rushing TD on 152 carries.",
                 "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-                "date": "Checked Dec. 5, 2026",
-                "label": "MaxPreps"
+                "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+                "label": "MaxPreps player tables"
               }
             ]
           },
@@ -1957,10 +1956,10 @@
             "name": "Case Alexander",
             "facts": [
               {
-                "text": "Senior OLB/TE. Nov. 28 leaderboard: 55.9 receiving yards per game, 11 receiving TD and 6.9 tackles per game; coverage unknown.",
+                "text": "13 reported GP: 671 receiving yards and 11 TD; 107 tackles and 12 tackles for loss.",
                 "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-                "date": "Checked Dec. 5, 2026",
-                "label": "MaxPreps"
+                "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+                "label": "MaxPreps player tables"
               }
             ]
           },
@@ -1968,10 +1967,10 @@
             "name": "Gavin Foster",
             "facts": [
               {
-                "text": "Junior RB/OLB. Nov. 28 leaderboard: six sacks and three interceptions; pre-Kiefer.",
+                "text": "13 reported GP: six sacks, 16 tackles for loss and four interceptions.",
                 "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-                "date": "Checked Dec. 5, 2026",
-                "label": "MaxPreps"
+                "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+                "label": "MaxPreps player tables"
               }
             ]
           },
@@ -1979,10 +1978,10 @@
             "name": "Jaxon Mckinney",
             "facts": [
               {
-                "text": "Junior ATH/RB/SS. Nov. 28 leaderboard: 10 rushing TD and three interceptions; pre-Kiefer.",
+                "text": "13 reported GP: 488 rushing yards, 13 rushing TD and three interceptions.",
                 "url": "https://www.maxpreps.com/ok/washington/washington-warriors/football/stats/",
-                "date": "Checked Dec. 5, 2026",
-                "label": "MaxPreps"
+                "date": "MaxPreps updated Dec. 5, 2026 · checked Dec. 5",
+                "label": "MaxPreps player tables"
               }
             ]
           }
