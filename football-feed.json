@@ -2,18 +2,12 @@
   "version": 1,
   "timeZone": "America/Chicago",
   "season": "2026-27",
-  "generatedAt": "2026-12-02T02:20:41.196Z",
-  "target": {
-    "date": "2026-12-04",
-    "opponent": "Cascia Hall",
-    "time": "19:00",
-    "site": "Neutral (verify)",
-    "source": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840"
-  },
+  "generatedAt": "2026-12-06T21:56:11.920Z",
+  "target": null,
   "officialSchedule": {
     "source": "https://lcssports.com/sports/football/schedule",
     "season": "2026-27",
-    "checkedAt": "2026-11-29T21:48:45.306Z",
+    "checkedAt": "2026-12-06T21:56:10.180Z",
     "status": "ok",
     "events": [
       {
@@ -180,9 +174,21 @@
         "site": "Away",
         "venue": "",
         "district": false,
-        "result": "",
+        "result": "W, 58-0",
         "kind": "Game",
-        "status": "scheduled"
+        "status": "completed",
+        "providerStatus": "scheduled",
+        "confirmedUpdate": {
+          "status": "completed",
+          "confirmedAt": "2026-12-02T02:16:46.764Z",
+          "provenance": "MaxPreps final score",
+          "note": "School calendar has not posted a final; verified against MaxPreps."
+        },
+        "resultProvenance": {
+          "source": "https://www.maxpreps.com/ok/football/game/hugo-vs-lincoln-christian-tulsa/10-30-2026/?c=8c94aa18-b1db-4b80-85a5-e121d45383de",
+          "checkedAt": "2026-12-02T02:16:46.764Z",
+          "note": "MaxPreps final; official school calendar does not list a result."
+        }
       },
       {
         "id": "official-football-5452",
@@ -194,15 +200,27 @@
         "site": "Home",
         "venue": "Dennis Byrd Stadium/Willie George Field",
         "district": false,
-        "result": "",
+        "result": "W, 58-12",
         "kind": "Game",
-        "status": "scheduled"
+        "status": "completed",
+        "providerStatus": "scheduled",
+        "confirmedUpdate": {
+          "status": "completed",
+          "confirmedAt": "2026-12-02T02:16:46.764Z",
+          "provenance": "MaxPreps final score",
+          "note": "School calendar has not posted a final; verified against MaxPreps."
+        },
+        "resultProvenance": {
+          "source": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-roland/11-6-2026/?c=7da18e17-4b8b-4e4f-ab50-afc219e1f90c",
+          "checkedAt": "2026-12-02T02:16:46.764Z",
+          "note": "MaxPreps final; official school calendar does not list a result."
+        }
       }
     ]
   },
   "officialRoster": {
     "source": "https://lcssports.com/sports/football/roster",
-    "checkedAt": "2026-11-29T21:48:47.208Z",
+    "checkedAt": "2026-12-06T21:56:11.920Z",
     "status": "ok",
     "players": [
       {
@@ -790,7 +808,7 @@
         "school": "Lincoln Christian",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -958,12 +976,24 @@
             "mascot": "Buffaloes",
             "site": "Away",
             "district": true,
-            "result": "W 58-0",
+            "result": "W, 58-0",
             "score": 58,
             "opponentScore": 0,
             "status": "completed",
             "url": "https://www.maxpreps.com/ok/football/game/hugo-vs-lincoln-christian-tulsa/10-30-2026/?c=8c94aa18-b1db-4b80-85a5-e121d45383de",
-            "kind": "Game"
+            "kind": "Game",
+            "providerStatus": "completed",
+            "confirmedUpdate": {
+              "status": "completed",
+              "confirmedAt": "2026-12-02T02:16:46.764Z",
+              "provenance": "MaxPreps final score",
+              "note": "School calendar has not posted a final; verified against MaxPreps."
+            },
+            "resultProvenance": {
+              "source": "https://www.maxpreps.com/ok/football/game/hugo-vs-lincoln-christian-tulsa/10-30-2026/?c=8c94aa18-b1db-4b80-85a5-e121d45383de",
+              "checkedAt": "2026-12-02T02:16:46.764Z",
+              "note": "MaxPreps final; official school calendar does not list a result."
+            }
           },
           {
             "id": "7da18e17-4b8b-4e4f-ab50-afc219e1f90c",
@@ -974,12 +1004,24 @@
             "mascot": "Rangers",
             "site": "Home",
             "district": true,
-            "result": "W 58-12",
+            "result": "W, 58-12",
             "score": 58,
             "opponentScore": 12,
             "status": "completed",
             "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-roland/11-6-2026/?c=7da18e17-4b8b-4e4f-ab50-afc219e1f90c",
-            "kind": "Game"
+            "kind": "Game",
+            "providerStatus": "completed",
+            "confirmedUpdate": {
+              "status": "completed",
+              "confirmedAt": "2026-12-02T02:16:46.764Z",
+              "provenance": "MaxPreps final score",
+              "note": "School calendar has not posted a final; verified against MaxPreps."
+            },
+            "resultProvenance": {
+              "source": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-roland/11-6-2026/?c=7da18e17-4b8b-4e4f-ab50-afc219e1f90c",
+              "checkedAt": "2026-12-02T02:16:46.764Z",
+              "note": "MaxPreps final; official school calendar does not list a result."
+            }
           },
           {
             "id": "b0a5e0df-2cb1-4f2f-8c8a-ee84e6ffc621",
@@ -1020,24 +1062,39 @@
             "opponent": "Cascia Hall",
             "opponentBase": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/",
             "mascot": "Commandos",
-            "site": "Neutral (verify)",
+            "site": "Home",
+            "district": false,
+            "result": "W 28-3",
+            "score": 28,
+            "opponentScore": 3,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840",
+            "kind": "Game"
+          },
+          {
+            "id": "98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
+            "date": "2026-12-12",
+            "time": "12:00",
+            "opponent": "Washington",
+            "opponentBase": "https://www.maxpreps.com/ok/washington/washington-warriors/football/",
+            "mascot": "Warriors",
+            "site": "Away",
             "district": false,
             "result": "",
             "score": null,
             "opponentScore": null,
             "status": "scheduled",
-            "url": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840",
-            "kind": "Game",
-            "venue": "Venue unconfirmed"
+            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-washington/12-12-2026/?c=98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
+            "kind": "Game"
           }
         ],
-        "record": "11-1",
+        "record": "12-1",
         "districtRecord": "7-0",
         "districtPlace": "1st",
         "districtName": "2A-I District 3",
-        "pointsFor": 502,
-        "pointsAgainst": 141,
-        "streak": "9W",
+        "pointsFor": 530,
+        "pointsAgainst": 144,
+        "streak": "10W",
         "mascot": "Bulldogs"
       },
       "roster": {
@@ -1826,12 +1883,12 @@
             "profile": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/athletes/kade-delozier/?careerid=r8q0f5lfk0on7"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": {
         "source": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/stats/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "tables": [
           {
@@ -1874,19 +1931,19 @@
               [
                 "8",
                 "Major Brooks",
-                "11",
-                "133",
-                "187",
-                "2196",
-                ".711",
-                "16.5",
-                "199.6",
-                "12.1",
+                "12",
+                "144",
+                "203",
+                "2290",
+                ".709",
+                "15.9",
+                "190.8",
+                "12.0",
                 "27",
-                "2.5",
-                "4",
+                "2.3",
+                "7",
                 "63",
-                "141.0"
+                "133.4"
               ],
               [
                 "19",
@@ -1909,19 +1966,19 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "146",
-              "201",
-              "2306",
-              ".726",
-              "15.8",
-              "192.2",
-              "12.2",
+              "13",
+              "157",
+              "217",
+              "2400",
+              ".724",
+              "15.3",
+              "184.6",
+              "12.1",
               "27",
-              "2.3",
-              "5",
+              "2.1",
+              "8",
               "63",
-              "139.6"
+              "132.7"
             ]
           },
           {
@@ -1954,11 +2011,11 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "14",
-                "91",
-                "6.5",
-                "8.3",
+                "12",
+                "18",
+                "144",
+                "8.0",
+                "12.0",
                 "38",
                 "0",
                 "1"
@@ -1966,35 +2023,35 @@
               [
                 "7",
                 "Max Madrid",
-                "11",
-                "130",
-                "1205",
-                "9.3",
-                "109.5",
+                "12",
+                "156",
+                "1302",
+                "8.3",
+                "108.5",
                 "75",
                 "5",
-                "26"
+                "27"
               ],
               [
                 "8",
                 "Major Brooks",
-                "11",
-                "37",
-                "114",
-                "3.1",
-                "10.4",
+                "12",
+                "47",
+                "181",
+                "3.9",
+                "15.1",
                 "19",
                 "0",
-                "1"
+                "3"
               ],
               [
                 "9",
                 "Micah Torres",
-                "6",
+                "7",
                 "3",
                 "20",
                 "6.7",
-                "3.3",
+                "2.9",
                 "6",
                 "0",
                 ""
@@ -2014,11 +2071,11 @@
               [
                 "11",
                 "Isaac Beisel",
-                "11",
+                "12",
                 "2",
                 "11",
                 "5.5",
-                "1.0",
+                "0.9",
                 "",
                 "0",
                 ""
@@ -2026,11 +2083,11 @@
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "35",
                 "400",
                 "11.4",
-                "36.4",
+                "33.3",
                 "81",
                 "0",
                 "5"
@@ -2123,14 +2180,14 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "304",
-              "2491",
-              "8.2",
-              "207.6",
+              "13",
+              "344",
+              "2708",
+              "7.9",
+              "208.3",
               "81",
               "6",
-              "42"
+              "45"
             ]
           },
           {
@@ -2161,88 +2218,88 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "52",
-                "865",
-                "16.6",
-                "78.6",
+                "12",
+                "59",
+                "921",
+                "15.6",
+                "76.8",
                 "63",
                 "14"
               ],
               [
                 "2",
                 "Kade Wilson",
-                "11",
-                "32",
-                "505",
-                "15.8",
-                "45.9",
+                "12",
+                "33",
+                "519",
+                "15.7",
+                "43.3",
                 "56",
                 "5"
               ],
               [
                 "3",
                 "Colt Monsey",
-                "11",
+                "12",
                 "15",
                 "308",
                 "20.5",
-                "28.0",
+                "25.7",
                 "56",
                 "3"
               ],
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "13",
                 "117",
                 "9.0",
-                "11.7",
+                "10.6",
                 "27",
                 "1"
               ],
               [
                 "7",
                 "Max Madrid",
-                "11",
-                "9",
-                "198",
-                "22.0",
-                "18.0",
+                "12",
+                "12",
+                "222",
+                "18.5",
+                "18.5",
                 "75",
                 "2"
               ],
               [
                 "11",
                 "Isaac Beisel",
-                "11",
+                "12",
                 "6",
                 "97",
                 "16.2",
-                "8.8",
+                "8.1",
                 "40",
                 ""
               ],
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "2",
                 "71",
                 "35.5",
-                "6.5",
+                "5.9",
                 "62",
                 "1"
               ],
               [
                 "13",
                 "Nathan Shaugnessy",
-                "6",
+                "7",
                 "5",
                 "36",
                 "7.2",
-                "6.0",
+                "5.1",
                 "13",
                 ""
               ],
@@ -2305,11 +2362,11 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "143",
-              "2286",
-              "16.0",
-              "190.5",
+              "13",
+              "154",
+              "2380",
+              "15.5",
+              "183.1",
               "75",
               "26"
             ]
@@ -2344,98 +2401,98 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "91",
-                "865",
-                "195",
+                "12",
+                "144",
+                "921",
+                "223",
                 "3",
                 "25",
-                "1179",
-                "107.2"
+                "1316",
+                "109.7"
               ],
               [
                 "2",
                 "Kade Wilson",
-                "11",
+                "12",
                 "",
-                "505",
+                "519",
                 "30",
                 "20",
                 "",
-                "555",
-                "50.5"
+                "569",
+                "47.4"
               ],
               [
                 "3",
                 "Colt Monsey",
-                "11",
+                "12",
                 "",
                 "308",
                 "",
                 "",
                 "",
                 "308",
-                "28.0"
+                "25.7"
               ],
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "",
                 "117",
                 "",
                 "",
                 "",
                 "117",
-                "11.7"
+                "10.6"
               ],
               [
                 "6",
                 "Parker Rogers",
-                "11",
+                "12",
                 "",
                 "",
                 "16",
                 "",
                 "",
                 "16",
-                "1.5"
+                "1.3"
               ],
               [
                 "7",
                 "Max Madrid",
-                "11",
-                "1205",
-                "198",
+                "12",
+                "1302",
+                "222",
                 "7",
                 "",
                 "",
-                "1410",
-                "128.2"
+                "1531",
+                "127.6"
               ],
               [
                 "8",
                 "Major Brooks",
-                "11",
-                "114",
+                "12",
+                "181",
                 "",
                 "",
                 "",
                 "",
-                "114",
-                "10.4"
+                "181",
+                "15.1"
               ],
               [
                 "9",
                 "Micah Torres",
-                "6",
+                "7",
                 "20",
                 "",
                 "",
                 "",
                 "",
                 "20",
-                "3.3"
+                "2.9"
               ],
               [
                 "10",
@@ -2452,38 +2509,38 @@
               [
                 "11",
                 "Isaac Beisel",
-                "11",
+                "12",
                 "11",
                 "97",
                 "",
                 "",
                 "",
                 "108",
-                "9.8"
+                "9.0"
               ],
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "400",
                 "71",
                 "12",
                 "",
                 "",
                 "483",
-                "43.9"
+                "40.3"
               ],
               [
                 "13",
                 "Nathan Shaugnessy",
-                "6",
+                "7",
                 "",
                 "36",
                 "",
                 "",
                 "",
                 "36",
-                "6.0"
+                "5.1"
               ],
               [
                 "14",
@@ -2621,14 +2678,14 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "2491",
-              "2286",
-              "637",
+              "13",
+              "2708",
+              "2380",
+              "665",
               "23",
               "25",
-              "5462",
-              "455.2"
+              "5801",
+              "446.2"
             ]
           },
           {
@@ -2657,72 +2714,72 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "91",
+                "12",
+                "144",
                 "",
-                "865",
-                "956",
-                "86.9"
+                "921",
+                "1065",
+                "88.8"
               ],
               [
                 "2",
                 "Kade Wilson",
-                "11",
+                "12",
                 "",
                 "",
-                "505",
-                "505",
-                "45.9"
+                "519",
+                "519",
+                "43.3"
               ],
               [
                 "3",
                 "Colt Monsey",
-                "11",
+                "12",
                 "",
                 "",
                 "308",
                 "308",
-                "28.0"
+                "25.7"
               ],
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "",
                 "",
                 "117",
                 "117",
-                "11.7"
+                "10.6"
               ],
               [
                 "7",
                 "Max Madrid",
-                "11",
-                "1205",
+                "12",
+                "1302",
                 "",
-                "198",
-                "1403",
-                "127.5"
+                "222",
+                "1524",
+                "127.0"
               ],
               [
                 "8",
                 "Major Brooks",
-                "11",
-                "114",
-                "2196",
+                "12",
+                "181",
+                "2290",
                 "",
-                "2310",
-                "210.0"
+                "2471",
+                "205.9"
               ],
               [
                 "9",
                 "Micah Torres",
-                "6",
+                "7",
                 "20",
                 "",
                 "",
                 "20",
-                "3.3"
+                "2.9"
               ],
               [
                 "10",
@@ -2737,32 +2794,32 @@
               [
                 "11",
                 "Isaac Beisel",
-                "11",
+                "12",
                 "11",
                 "",
                 "97",
                 "108",
-                "9.8"
+                "9.0"
               ],
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "400",
                 "",
                 "71",
                 "471",
-                "42.8"
+                "39.3"
               ],
               [
                 "13",
                 "Nathan Shaugnessy",
-                "6",
+                "7",
                 "",
                 "",
                 "36",
                 "36",
-                "6.0"
+                "5.1"
               ],
               [
                 "14",
@@ -2878,12 +2935,12 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "2491",
-              "2306",
-              "2286",
-              "4797",
-              "399.8"
+              "13",
+              "2708",
+              "2400",
+              "2380",
+              "5108",
+              "392.9"
             ]
           },
           {
@@ -2912,27 +2969,27 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "22",
-                "10",
-                "32",
-                "2.9",
+                "12",
+                "25",
+                "12",
+                "37",
+                "3.1",
                 "1.0"
               ],
               [
                 "1",
                 "Eli Summerlin",
-                "11",
                 "12",
+                "13",
                 "14",
-                "26",
-                "2.4",
+                "27",
+                "2.3",
                 "1.0"
               ],
               [
                 "2",
                 "Kade Wilson",
-                "11",
+                "12",
                 "1",
                 "2",
                 "3",
@@ -2942,52 +2999,52 @@
               [
                 "3",
                 "Colt Monsey",
-                "11",
-                "15",
-                "23",
-                "38",
-                "3.5",
-                "15.0"
+                "12",
+                "17",
+                "28",
+                "45",
+                "3.8",
+                "17.0"
               ],
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
-                "8",
-                "3",
                 "11",
+                "8",
+                "4",
+                "12",
                 "1.1",
                 ""
               ],
               [
                 "6",
                 "Parker Rogers",
-                "11",
-                "23",
-                "19",
-                "42",
-                "3.8",
-                "4.0"
+                "12",
+                "26",
+                "22",
+                "48",
+                "4.0",
+                "5.0"
               ],
               [
                 "7",
                 "Max Madrid",
-                "11",
+                "12",
                 "13",
-                "11",
-                "25",
-                "2.3",
+                "12",
+                "26",
+                "2.2",
                 "3.0"
               ],
               [
                 "9",
                 "Micah Torres",
-                "6",
-                "2",
                 "7",
-                "9",
-                "1.5",
-                ""
+                "4",
+                "8",
+                "12",
+                "1.7",
+                "1.0"
               ],
               [
                 "10",
@@ -3002,31 +3059,31 @@
               [
                 "11",
                 "Isaac Beisel",
-                "11",
-                "29",
-                "36",
-                "65",
-                "5.9",
-                "4.0"
+                "12",
+                "31",
+                "41",
+                "72",
+                "6.0",
+                "5.0"
               ],
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
-                "23",
-                "31",
-                "54",
-                "4.9",
+                "12",
+                "25",
+                "32",
+                "57",
+                "4.8",
                 "11.0"
               ],
               [
                 "13",
                 "Nathan Shaugnessy",
-                "6",
+                "7",
                 "3",
                 "1",
                 "4",
-                "0.7",
+                "0.6",
                 ""
               ],
               [
@@ -3112,11 +3169,11 @@
               [
                 "26",
                 "Maverick Rea",
-                "10",
-                "18",
-                "19",
-                "37",
-                "3.7",
+                "11",
+                "22",
+                "21",
+                "43",
+                "3.9",
                 "3.0"
               ],
               [
@@ -3212,22 +3269,22 @@
               [
                 "44",
                 "Rain Ragland",
-                "8",
+                "9",
                 "10",
-                "18",
-                "28",
-                "3.5",
+                "20",
+                "30",
+                "3.3",
                 "6.0"
               ],
               [
                 "50",
                 "Nate Uyetake",
-                "8",
-                "14",
-                "18",
-                "32",
-                "4.0",
-                "8.0"
+                "9",
+                "15",
+                "19",
+                "34",
+                "3.8",
+                "9.0"
               ],
               [
                 "51",
@@ -3242,12 +3299,12 @@
               [
                 "52",
                 "Lincoln Torres",
+                "4",
+                "15",
                 "3",
-                "10",
-                "3",
-                "13",
-                "4.3",
-                "8.0"
+                "18",
+                "4.5",
+                "10.0"
               ],
               [
                 "59",
@@ -3323,12 +3380,12 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "269",
-              "300",
-              "571",
-              "47.6",
-              "79.0"
+              "13",
+              "294",
+              "324",
+              "620",
+              "47.7",
+              "87.0"
             ]
           },
           {
@@ -3355,25 +3412,25 @@
               [
                 "3",
                 "Colt Monsey",
-                "11",
-                "5.0",
+                "12",
+                "7.0",
                 "",
-                "0.5",
+                "0.6",
                 ""
               ],
               [
                 "11",
                 "Isaac Beisel",
-                "11",
-                "1.0",
+                "12",
+                "2.0",
                 "",
-                "0.1",
+                "0.2",
                 ""
               ],
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "4.5",
                 "",
                 "0.4",
@@ -3400,17 +3457,17 @@
               [
                 "44",
                 "Rain Ragland",
-                "8",
+                "9",
                 "3.0",
                 "",
-                "0.4",
+                "0.3",
                 ""
               ],
               [
                 "50",
                 "Nate Uyetake",
-                "8",
-                "2.0",
+                "9",
+                "3.0",
                 "",
                 "0.3",
                 ""
@@ -3427,20 +3484,20 @@
               [
                 "52",
                 "Lincoln Torres",
-                "3",
-                "4.0",
+                "4",
+                "6.0",
                 "",
-                "1.3",
+                "1.5",
                 ""
               ]
             ],
             "total": [
               "",
               "Season Totals",
-              "12",
-              "26.0",
+              "13",
+              "32.0",
               "",
-              "2.2",
+              "2.5",
               ""
             ]
           },
@@ -3480,12 +3537,12 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "2",
+                "12",
+                "3",
                 "25",
-                "12.5",
-                "0.2",
-                "7",
+                "8.3",
+                "0.3",
+                "8",
                 "",
                 "",
                 "",
@@ -3495,7 +3552,7 @@
               [
                 "1",
                 "Eli Summerlin",
-                "11",
+                "12",
                 "2",
                 "",
                 "",
@@ -3510,7 +3567,7 @@
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "4",
                 "",
                 "",
@@ -3525,26 +3582,26 @@
               [
                 "6",
                 "Parker Rogers",
-                "11",
+                "12",
+                "1",
                 "",
                 "",
-                "",
-                "",
+                "0.1",
                 "5",
                 "",
                 "",
-                "1",
+                "2",
                 "",
                 ""
               ],
               [
                 "7",
                 "Max Madrid",
-                "11",
-                "1",
+                "12",
+                "2",
                 "",
                 "",
-                "0.1",
+                "0.2",
                 "4",
                 "",
                 "",
@@ -3555,13 +3612,13 @@
               [
                 "9",
                 "Micah Torres",
-                "6",
+                "7",
                 "",
                 "",
                 "",
                 "",
                 "1",
-                "1",
+                "2",
                 "",
                 "1",
                 "",
@@ -3570,7 +3627,7 @@
               [
                 "11",
                 "Isaac Beisel",
-                "11",
+                "12",
                 "",
                 "",
                 "",
@@ -3585,7 +3642,7 @@
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "",
                 "",
                 "",
@@ -3630,12 +3687,12 @@
               [
                 "26",
                 "Maverick Rea",
-                "10",
+                "11",
                 "1",
                 "",
                 "",
                 "0.1",
-                "7",
+                "8",
                 "",
                 "",
                 "",
@@ -3660,7 +3717,7 @@
               [
                 "44",
                 "Rain Ragland",
-                "8",
+                "9",
                 "",
                 "",
                 "",
@@ -3675,7 +3732,7 @@
               [
                 "50",
                 "Nate Uyetake",
-                "8",
+                "9",
                 "",
                 "",
                 "",
@@ -3684,6 +3741,21 @@
                 "",
                 "",
                 "2",
+                "",
+                ""
+              ],
+              [
+                "52",
+                "Lincoln Torres",
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "1",
+                "",
+                "",
+                "",
                 "",
                 ""
               ],
@@ -3721,15 +3793,15 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "11",
+              "13",
+              "14",
               "25",
-              "2.3",
-              "0.9",
-              "31",
-              "5",
-              "",
+              "1.8",
+              "1.1",
+              "34",
               "6",
+              "",
+              "7",
               "",
               ""
             ]
@@ -3760,7 +3832,7 @@
               [
                 "1",
                 "Eli Summerlin",
-                "11",
+                "12",
                 "49",
                 "2649",
                 "54.1",
@@ -3770,23 +3842,23 @@
               [
                 "16",
                 "Noah Wilhelm",
-                "5",
-                "32",
-                "1743",
-                "54.5",
+                "6",
+                "37",
+                "2000",
+                "54.1",
                 "60",
-                "4"
+                "5"
               ]
             ],
             "total": [
               "",
               "Season Totals",
-              "12",
-              "81",
-              "4392",
-              "54.2",
+              "13",
+              "86",
+              "4649",
+              "54.1",
               "60",
-              "15"
+              "16"
             ]
           },
           {
@@ -3815,7 +3887,7 @@
               [
                 "6",
                 "Parker Rogers",
-                "11",
+                "12",
                 "9",
                 "204",
                 "22.7",
@@ -3825,10 +3897,10 @@
               [
                 "13",
                 "Nathan Shaugnessy",
-                "6",
                 "7",
-                "270",
-                "38.6",
+                "9",
+                "345",
+                "38.3",
                 "63",
                 "3"
               ]
@@ -3836,10 +3908,10 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "16",
-              "474",
-              "29.6",
+              "13",
+              "18",
+              "549",
+              "30.5",
               "63",
               "5"
             ]
@@ -3880,22 +3952,22 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
-                "8",
-                "195",
-                "24.4",
+                "12",
+                "9",
+                "223",
+                "24.8",
                 "63",
                 "2",
                 "3",
                 "1.5",
                 "3",
                 "",
-                "198"
+                "226"
               ],
               [
                 "2",
                 "Kade Wilson",
-                "11",
+                "12",
                 "1",
                 "30",
                 "30.0",
@@ -3910,7 +3982,7 @@
               [
                 "6",
                 "Parker Rogers",
-                "11",
+                "12",
                 "1",
                 "16",
                 "16.0",
@@ -3925,7 +3997,7 @@
               [
                 "7",
                 "Max Madrid",
-                "11",
+                "12",
                 "1",
                 "7",
                 "7.0",
@@ -3955,7 +4027,7 @@
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "1",
                 "12",
                 "12.0",
@@ -4016,17 +4088,17 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "22",
-              "637",
-              "29.0",
+              "13",
+              "23",
+              "665",
+              "28.9",
               "88",
               "3",
               "23",
               "7.7",
               "3",
               "",
-              "660"
+              "688"
             ]
           },
           {
@@ -4059,7 +4131,7 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
+                "12",
                 "16",
                 "96",
                 "",
@@ -4071,7 +4143,7 @@
               [
                 "1",
                 "Eli Summerlin",
-                "11",
+                "12",
                 "",
                 "",
                 "",
@@ -4083,7 +4155,7 @@
               [
                 "2",
                 "Kade Wilson",
-                "11",
+                "12",
                 "5",
                 "30",
                 "",
@@ -4095,7 +4167,7 @@
               [
                 "3",
                 "Colt Monsey",
-                "11",
+                "12",
                 "3",
                 "18",
                 "",
@@ -4107,7 +4179,7 @@
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "1",
                 "6",
                 "2",
@@ -4117,11 +4189,23 @@
                 ""
               ],
               [
+                "6",
+                "Parker Rogers",
+                "12",
+                "1",
+                "6",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
                 "7",
                 "Max Madrid",
-                "11",
-                "28",
-                "168",
+                "12",
+                "29",
+                "174",
                 "",
                 "",
                 "",
@@ -4131,9 +4215,9 @@
               [
                 "8",
                 "Major Brooks",
-                "11",
-                "1",
-                "6",
+                "12",
+                "3",
+                "18",
                 "",
                 "",
                 "",
@@ -4155,7 +4239,7 @@
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "6",
                 "36",
                 "",
@@ -4167,7 +4251,7 @@
               [
                 "16",
                 "Noah Wilhelm",
-                "5",
+                "6",
                 "",
                 "",
                 "",
@@ -4227,22 +4311,22 @@
               [
                 "52",
                 "Lincoln Torres",
-                "3",
+                "4",
                 "",
                 "",
                 "",
                 "1",
                 "",
                 "2",
-                "0.7"
+                "0.5"
               ]
             ],
             "total": [
               "",
               "Season Totals",
-              "12",
-              "69",
-              "414",
+              "13",
+              "73",
+              "438",
               "2",
               "2",
               "62",
@@ -4284,7 +4368,7 @@
               [
                 "1",
                 "Eli Summerlin",
-                "11",
+                "12",
                 "56",
                 "60",
                 ".9",
@@ -4293,7 +4377,7 @@
                 "",
                 "",
                 "56",
-                "5.1"
+                "4.7"
               ],
               [
                 "10",
@@ -4312,7 +4396,7 @@
               [
                 "16",
                 "Noah Wilhelm",
-                "5",
+                "6",
                 "2",
                 "3",
                 ".7",
@@ -4321,13 +4405,13 @@
                 "",
                 "",
                 "2",
-                ".4"
+                ".3"
               ]
             ],
             "total": [
               "",
               "Season Totals",
-              "12",
+              "13",
               "62",
               "67",
               ".9",
@@ -4336,7 +4420,7 @@
               "",
               "",
               "62",
-              "5.2"
+              "4.8"
             ]
           },
           {
@@ -4371,7 +4455,7 @@
               [
                 "0",
                 "Caleb Peterson",
-                "11",
+                "12",
                 "1",
                 "14",
                 "",
@@ -4379,12 +4463,12 @@
                 "",
                 "",
                 "16",
-                "1.5"
+                "1.3"
               ],
               [
                 "2",
                 "Kade Wilson",
-                "11",
+                "12",
                 "",
                 "5",
                 "",
@@ -4392,12 +4476,12 @@
                 "",
                 "",
                 "5",
-                "0.5"
+                "0.4"
               ],
               [
                 "3",
                 "Colt Monsey",
-                "11",
+                "12",
                 "",
                 "3",
                 "",
@@ -4410,11 +4494,24 @@
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "",
                 "1",
                 "",
                 "",
+                "",
+                "",
+                "1",
+                "0.1"
+              ],
+              [
+                "6",
+                "Parker Rogers",
+                "12",
+                "",
+                "",
+                "",
+                "1",
                 "",
                 "",
                 "1",
@@ -4423,28 +4520,28 @@
               [
                 "7",
                 "Max Madrid",
-                "11",
-                "26",
+                "12",
+                "27",
                 "2",
                 "",
                 "",
                 "",
                 "",
-                "28",
-                "2.5"
+                "29",
+                "2.4"
               ],
               [
                 "8",
                 "Major Brooks",
-                "11",
-                "1",
+                "12",
+                "3",
                 "",
                 "",
                 "",
                 "",
                 "",
-                "1",
-                "0.1"
+                "3",
+                "0.3"
               ],
               [
                 "10",
@@ -4462,7 +4559,7 @@
               [
                 "12",
                 "Braxton McGinnis",
-                "11",
+                "12",
                 "5",
                 "1",
                 "",
@@ -4515,15 +4612,15 @@
             "total": [
               "",
               "Season Totals",
-              "12",
-              "42",
+              "13",
+              "45",
               "26",
               "",
-              "1",
+              "2",
               "",
               "",
-              "69",
-              "5.8"
+              "73",
+              "5.6"
             ]
           },
           {
@@ -4548,7 +4645,7 @@
               [
                 "5",
                 "Cayden Mathurin",
-                "10",
+                "11",
                 "",
                 "1",
                 "1"
@@ -4557,15 +4654,15 @@
             "total": [
               "",
               "Season Totals",
-              "12",
+              "13",
               "",
               "1",
               "1"
             ]
           }
         ],
-        "games": 11,
-        "updatedAt": "2026-11-21T07:55:11Z"
+        "games": 12,
+        "updatedAt": "2026-12-06T08:42:16Z"
       }
     },
     "Heritage Hall": {
@@ -4574,7 +4671,7 @@
         "school": "Heritage Hall",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/oklahoma-city/heritage-hall-chargers/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -4781,7 +4878,7 @@
       },
       "roster": {
         "source": "https://www.maxpreps.com/ok/oklahoma-city/heritage-hall-chargers/football/roster/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "players": [
           {
@@ -5354,7 +5451,7 @@
         "school": "Jones",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/jones/jones-longhorns/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -5975,7 +6072,7 @@
             "profile": "https://www.maxpreps.com/ok/jones/jones-longhorns/athletes/wyatt-ellefson/?careerid=udeqaaf8qic22"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": null
@@ -5986,7 +6083,7 @@
         "school": "Shiloh Christian",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ar/springdale/shiloh-christian-saints/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -6783,7 +6880,683 @@
             "profile": "https://www.maxpreps.com/ar/springdale/shiloh-christian-saints/athletes/aleksandr-kelley/?careerid=kqmecdfl7fki2"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
+        "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
+      },
+      "stats": null
+    },
+    "Sequoyah": {
+      "base": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/football/",
+      "schedule": {
+        "school": "Sequoyah",
+        "season": "2026-27",
+        "source": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/football/schedule/",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
+        "status": "ok",
+        "events": [
+          {
+            "id": "1a9d3ef3-0059-4726-84a7-268c41bf6619",
+            "date": "2026-08-28",
+            "time": "19:00",
+            "opponent": "Inola",
+            "opponentBase": "https://www.maxpreps.com/ok/inola/inola-longhorns/football/",
+            "mascot": "Longhorns",
+            "site": "Away",
+            "district": false,
+            "result": "L 42-12",
+            "score": 12,
+            "opponentScore": 42,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/inola-vs-sequoyah-claremore/8-28-2026/?c=1a9d3ef3-0059-4726-84a7-268c41bf6619",
+            "kind": "Game"
+          },
+          {
+            "id": "bc43448a-9976-4d32-b4f4-20f7fbd2d9eb",
+            "date": "2026-09-04",
+            "time": "19:00",
+            "opponent": "Cleveland",
+            "opponentBase": "https://www.maxpreps.com/ok/cleveland/cleveland-tigers/football/",
+            "mascot": "Tigers",
+            "site": "Home",
+            "district": false,
+            "result": "L 42-41",
+            "score": 41,
+            "opponentScore": 42,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/cleveland-vs-sequoyah-claremore/9-4-2026/?c=bc43448a-9976-4d32-b4f4-20f7fbd2d9eb",
+            "kind": "Game"
+          },
+          {
+            "id": "6a93929a-f424-4562-8e08-65347ab9733a",
+            "date": "2026-09-11",
+            "time": "19:00",
+            "opponent": "Wyandotte",
+            "opponentBase": "https://www.maxpreps.com/ok/wyandotte/wyandotte-bears/football/",
+            "mascot": "Bears",
+            "site": "Away",
+            "district": false,
+            "result": "L 54-33",
+            "score": 33,
+            "opponentScore": 54,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-claremore-vs-wyandotte/9-11-2026/?c=6a93929a-f424-4562-8e08-65347ab9733a",
+            "kind": "Game"
+          },
+          {
+            "id": "b0614af9-8e78-462d-a857-34b90bcb2040",
+            "date": "2026-09-25",
+            "time": "19:00",
+            "opponent": "Holland Hall",
+            "opponentBase": "https://www.maxpreps.com/ok/tulsa/holland-hall-dutch/football/",
+            "mascot": "Dutch",
+            "site": "Home",
+            "district": true,
+            "result": "L 42-6",
+            "score": 6,
+            "opponentScore": 42,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/holland-hall-tulsa-vs-sequoyah-claremore/9-25-2026/?c=b0614af9-8e78-462d-a857-34b90bcb2040",
+            "kind": "Game"
+          },
+          {
+            "id": "642da771-0cec-4adb-b30f-e6c665a9ee19",
+            "date": "2026-10-02",
+            "time": "19:00",
+            "opponent": "Central",
+            "opponentBase": "https://www.maxpreps.com/ok/tulsa/central-braves/football/",
+            "mascot": "Braves",
+            "site": "Away",
+            "district": true,
+            "result": "W 35-6",
+            "score": 35,
+            "opponentScore": 6,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/central-tulsa-vs-sequoyah-claremore/10-2-2026/?c=642da771-0cec-4adb-b30f-e6c665a9ee19",
+            "kind": "Game"
+          },
+          {
+            "id": "377be303-c46e-4c16-b0d4-dfe1ba98fd82",
+            "date": "2026-10-09",
+            "time": "19:00",
+            "opponent": "Sperry",
+            "opponentBase": "https://www.maxpreps.com/ok/sperry/sperry-pirates/football/",
+            "mascot": "Pirates",
+            "site": "Home",
+            "district": true,
+            "result": "L 45-42",
+            "score": 42,
+            "opponentScore": 45,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-claremore-vs-sperry/10-9-2026/?c=377be303-c46e-4c16-b0d4-dfe1ba98fd82",
+            "kind": "Game"
+          },
+          {
+            "id": "114b5cf7-a2ac-4b9f-b53a-c1e737bffff4",
+            "date": "2026-10-15",
+            "time": "19:00",
+            "opponent": "Westville",
+            "opponentBase": "https://www.maxpreps.com/ok/westville/westville-yellowjackets/football/",
+            "mascot": "Yellowjackets",
+            "site": "Away",
+            "district": true,
+            "result": "W 29-20",
+            "score": 29,
+            "opponentScore": 20,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-claremore-vs-westville/10-15-2026/?c=114b5cf7-a2ac-4b9f-b53a-c1e737bffff4",
+            "kind": "Game"
+          },
+          {
+            "id": "f1a046bf-8764-4745-8c9b-f00181c25f74",
+            "date": "2026-10-23",
+            "time": "19:00",
+            "opponent": "Okmulgee",
+            "opponentBase": "https://www.maxpreps.com/ok/okmulgee/okmulgee-bulldogs/football/",
+            "mascot": "Bulldogs",
+            "site": "Away",
+            "district": true,
+            "result": "W 50-0",
+            "score": 50,
+            "opponentScore": 0,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/okmulgee-vs-sequoyah-claremore/10-23-2026/?c=f1a046bf-8764-4745-8c9b-f00181c25f74",
+            "kind": "Game"
+          },
+          {
+            "id": "68086ccc-122d-47dc-a7d7-a10c4e70a1d6",
+            "date": "2026-10-30",
+            "time": "19:00",
+            "opponent": "Rejoice Christian",
+            "opponentBase": "https://www.maxpreps.com/ok/owasso/rejoice-christian-eagles/football/",
+            "mascot": "Eagles",
+            "site": "Home",
+            "district": true,
+            "result": "L 28-21",
+            "score": 21,
+            "opponentScore": 28,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/rejoice-christian-owasso-vs-sequoyah-claremore/10-30-2026/?c=68086ccc-122d-47dc-a7d7-a10c4e70a1d6",
+            "kind": "Game"
+          },
+          {
+            "id": "7591cb50-445c-465a-8650-12af3a49936d",
+            "date": "2026-11-06",
+            "time": "19:00",
+            "opponent": "Henryetta",
+            "opponentBase": "https://www.maxpreps.com/ok/henryetta/henryetta-knights/football/",
+            "mascot": "Knights",
+            "site": "Home",
+            "district": true,
+            "result": "W 37-34",
+            "score": 37,
+            "opponentScore": 34,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/henryetta-vs-sequoyah-claremore/11-6-2026/?c=7591cb50-445c-465a-8650-12af3a49936d",
+            "kind": "Game"
+          },
+          {
+            "id": "b0a5e0df-2cb1-4f2f-8c8a-ee84e6ffc621",
+            "date": "2026-11-13",
+            "time": "19:00",
+            "opponent": "Lincoln Christian",
+            "opponentBase": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/",
+            "mascot": "Bulldogs",
+            "site": "Away",
+            "district": false,
+            "result": "L 63-6",
+            "score": 6,
+            "opponentScore": 63,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-sequoyah-claremore/11-13-2026/?c=b0a5e0df-2cb1-4f2f-8c8a-ee84e6ffc621",
+            "kind": "Game"
+          }
+        ],
+        "record": "4-7",
+        "districtRecord": "4-3",
+        "districtPlace": "4th",
+        "districtName": "2A-I District 4",
+        "pointsFor": 312,
+        "pointsAgainst": 376,
+        "streak": "1L",
+        "mascot": "Eagles"
+      },
+      "roster": {
+        "source": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/football/roster/",
+        "checkedAt": "2026-11-08T21:15:00.000Z",
+        "status": "error",
+        "players": [
+          {
+            "sourceId": "f49d31f3-f4c4-4dcc-8c32-94334901cd12",
+            "number": "1",
+            "name": "Easton Gardiner",
+            "grade": "Fr.",
+            "position": "RB, MLB",
+            "height": "5' 9\"",
+            "weight": "155 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/easton-gardiner/?careerid=585q7uts4rt44"
+          },
+          {
+            "sourceId": "45fa6919-a7b1-4109-a1d3-3ea34513f4e8",
+            "number": "2",
+            "name": "John Hull",
+            "grade": "So.",
+            "position": "RB, CB",
+            "height": "5' 10\"",
+            "weight": "165 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/john-hull/?careerid=be23t23ac9mee"
+          },
+          {
+            "sourceId": "6ada6e6a-aae8-431d-8ff0-153ae8a32b3d",
+            "number": "3",
+            "name": "Gabriel Faughtenberry",
+            "grade": "So.",
+            "position": "RB, OLB",
+            "height": "5' 10\"",
+            "weight": "140 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/gabriel-faughtenberry/?careerid=76v6adui1qraa"
+          },
+          {
+            "sourceId": "6410de00-e3f8-431b-9179-a2592043d2fc",
+            "number": "4",
+            "name": "Wyatt Mullins",
+            "grade": "Sr.",
+            "position": "MLB, RB",
+            "height": "6' 0\"",
+            "weight": "215 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/wyatt-mullins/?careerid=efb8i0n9vjuaa"
+          },
+          {
+            "sourceId": "8280a890-e307-4ef9-974a-5593cc7668a6",
+            "number": "5",
+            "name": "Gunner Allison",
+            "grade": "Sr.",
+            "position": "QB, OLB",
+            "height": "5' 11\"",
+            "weight": "190 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/gunner-allison/?careerid=ocd5th39cb7qa"
+          },
+          {
+            "sourceId": "d868af4b-9056-4adc-8ada-cbcd496d5941",
+            "number": "6",
+            "name": "Lyrik Prater",
+            "grade": "So.",
+            "position": "QB, FS",
+            "height": "6' 2\"",
+            "weight": "160 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/lyrik-prater/?careerid=og6v5t8b2tm77"
+          },
+          {
+            "sourceId": "2f31ec67-b5c6-4489-8b11-61583cff5033",
+            "number": "7",
+            "name": "Broc Lambert",
+            "grade": "Sr.",
+            "position": "DE",
+            "height": "6' 1\"",
+            "weight": "215 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/broc-lambert/?careerid=p3557hhll8ftd"
+          },
+          {
+            "sourceId": "1060b92a-50e6-4373-b69f-f93fcfd63088",
+            "number": "8",
+            "name": "Silas York",
+            "grade": "Jr.",
+            "position": "WR, CB",
+            "height": "5' 8\"",
+            "weight": "130 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/silas-york/?careerid=3l0851ljkc5rb"
+          },
+          {
+            "sourceId": "73c54e20-c4c0-4b00-92ca-8f20f716f6c1",
+            "number": "9",
+            "name": "Cullen Priest",
+            "grade": "So.",
+            "position": "OLB, RB",
+            "height": "6' 0\"",
+            "weight": "150 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cullen-priest/?careerid=oi3elugfoq9k4"
+          },
+          {
+            "sourceId": "9927755e-effd-48ab-b688-732fbb17648f",
+            "number": "10",
+            "name": "Mason Weeks",
+            "grade": "Sr.",
+            "position": "WR, CB",
+            "height": "5' 9\"",
+            "weight": "135 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/mason-weeks/?careerid=ed2s81dumrem6"
+          },
+          {
+            "sourceId": "4c04218d-70c2-4542-8f81-ae281f1f5321",
+            "number": "11",
+            "name": "Tysen Faughtenberry",
+            "grade": "Fr.",
+            "position": "WR, CB",
+            "height": "5' 7\"",
+            "weight": "150 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/tysen-faughtenberry/?careerid=071b22lhkarl5"
+          },
+          {
+            "sourceId": "b7ada3c8-478c-49d2-ad00-43472c6ff235",
+            "number": "12",
+            "name": "Parker Dowell",
+            "grade": "Sr.",
+            "position": "FB, MLB",
+            "height": "5' 11\"",
+            "weight": "197 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/parker-dowell/?careerid=8silfg6uu24n7"
+          },
+          {
+            "sourceId": "8d0152ba-8fe8-478c-9cbc-84a30dc8ace6",
+            "number": "13",
+            "name": "Baron Parkey",
+            "grade": "So.",
+            "position": "FB, TE",
+            "height": "6' 2\"",
+            "weight": "170 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/baron-parkey/?careerid=b6qn43qkonhee"
+          },
+          {
+            "sourceId": "31af7de0-1839-4612-b873-9c562ebd1d5b",
+            "number": "15",
+            "name": "Cristian Castro",
+            "grade": "Sr.",
+            "position": "RB, MLB",
+            "height": "5' 11\"",
+            "weight": "185 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cristian-castro/?careerid=evm4edntsgkbb"
+          },
+          {
+            "sourceId": "41f36be7-bf53-4b47-bd22-90536fd1b92c",
+            "number": "18",
+            "name": "Callen Foster",
+            "grade": "Fr.",
+            "position": "QB",
+            "height": "5' 10\"",
+            "weight": "160 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/callen-foster/?careerid=0dsbnmhuf60qa"
+          },
+          {
+            "sourceId": "50fcd2e0-5052-48ff-a25d-683dd8f98834",
+            "number": "20",
+            "name": "Lucas Howard",
+            "grade": "Sr.",
+            "position": "WR, CB",
+            "height": "5' 10\"",
+            "weight": "155 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/lucas-howard/?careerid=trj77kisutecc"
+          },
+          {
+            "sourceId": "54e8dfe6-c36a-4b8a-af77-814fd0c56485",
+            "number": "21",
+            "name": "Andre Geiger",
+            "grade": "Sr.",
+            "position": "WR, OLB",
+            "height": "5' 11\"",
+            "weight": "170 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/andre-geiger/?careerid=k7k26bgrpggl5"
+          },
+          {
+            "sourceId": "9c9ec774-32a5-47cb-9122-780774b171c5",
+            "number": "22",
+            "name": "Gavin Gatzemeyer",
+            "grade": "So.",
+            "position": "DE, TE",
+            "height": "5' 9\"",
+            "weight": "175 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/gavin-gatzemeyer/?careerid=b95ndr71i59k4"
+          },
+          {
+            "sourceId": "4d287935-089a-4b08-8ca1-d1477d8fdbfa",
+            "number": "23",
+            "name": "Bryson Nichols",
+            "grade": "Jr.",
+            "position": "QB, MLB",
+            "height": "5' 10\"",
+            "weight": "170 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/bryson-nichols/?careerid=hd6e4ck4114dd"
+          },
+          {
+            "sourceId": "fc650880-0df4-41cf-bd4e-723cd3d4ac0d",
+            "number": "24",
+            "name": "Alex Decker",
+            "grade": "Jr.",
+            "position": "RB, OLB",
+            "height": "5' 7\"",
+            "weight": "165 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/alex-decker/?careerid=1ads1e1as8055"
+          },
+          {
+            "sourceId": "6f09c8e1-4631-4d5b-b42f-00dc1dfa9969",
+            "number": "27",
+            "name": "Blaze Myers",
+            "grade": "So.",
+            "position": "WR",
+            "height": "5' 6\"",
+            "weight": "140 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/blaze-myers/?careerid=ac0mq3m181422"
+          },
+          {
+            "sourceId": "76405e83-6af8-45cb-8240-98ef146378d4",
+            "number": "28",
+            "name": "Whyatt Cates",
+            "grade": "Jr.",
+            "position": "TE, OLB",
+            "height": "6' 2\"",
+            "weight": "195 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/whyatt-cates/?careerid=0p934o4n8iurb"
+          },
+          {
+            "sourceId": "47670a7b-b312-4cfb-97c8-fb320192fc4d",
+            "number": "32",
+            "name": "Cody Atkinson",
+            "grade": "So.",
+            "position": "CB, WR",
+            "height": "5' 7\"",
+            "weight": "135 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cody-atkinson/?careerid=daaogvrd8jdj3"
+          },
+          {
+            "sourceId": "15f01607-8405-4ca3-8b46-3c36c85d81c7",
+            "number": "34",
+            "name": "Chandler Smith",
+            "grade": "So.",
+            "position": "T, MLB",
+            "height": "5' 9\"",
+            "weight": "175 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/chandler-smith/?careerid=auvqdf06agp00"
+          },
+          {
+            "sourceId": "9a6bf4a4-db31-430a-aab6-79c7ba0aed90",
+            "number": "36",
+            "name": "Chandlar Eagle",
+            "grade": "Sr.",
+            "position": "SS, WR",
+            "height": "5' 10\"",
+            "weight": "155 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/chandlar-eagle/?careerid=gvupit2rrft11"
+          },
+          {
+            "sourceId": "72ca7edd-b17f-47c7-9542-a649f934f4ab",
+            "number": "38",
+            "name": "Jerico Kersey",
+            "grade": "Fr.",
+            "position": "FB, MLB",
+            "height": "5' 8\"",
+            "weight": "165 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/jerico-kersey/?careerid=ujk8pmj1mqgaa"
+          },
+          {
+            "sourceId": "9989a245-31ae-451a-8920-9c5660650643",
+            "number": "40",
+            "name": "Kessler Osten",
+            "grade": "Jr.",
+            "position": "RB, CB",
+            "height": "6' 0\"",
+            "weight": "150 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/kessler-osten/?careerid=jpbcac4i0qqff"
+          },
+          {
+            "sourceId": "fba8600e-3816-4c62-b1d3-46e3a1b5ef44",
+            "number": "51",
+            "name": "Asher Evans",
+            "grade": "Jr.",
+            "position": "G, DE",
+            "height": "6' 0\"",
+            "weight": "205 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/asher-evans/?careerid=plqk96ob7h599"
+          },
+          {
+            "sourceId": "4e44e5c3-6e63-4b0e-a0a8-816ed49cee65",
+            "number": "52",
+            "name": "Ivan Crittenden",
+            "grade": "Jr.",
+            "position": "T, DE",
+            "height": "6' 1\"",
+            "weight": "225 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/ivan-crittenden/?careerid=qtldej3so3atd"
+          },
+          {
+            "sourceId": "dc40de51-7e86-4ea2-b382-0606d9482c98",
+            "number": "53",
+            "name": "Rosco Looney",
+            "grade": "So.",
+            "position": "T, DE",
+            "height": "6' 3\"",
+            "weight": "210 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/rosco-looney/?careerid=0rcmdoaqbbuj3"
+          },
+          {
+            "sourceId": "f3f73668-59c7-4e66-8440-5543fc903dec",
+            "number": "56",
+            "name": "Levi Kocsis",
+            "grade": "So.",
+            "position": "TE, DE",
+            "height": "6' 3\"",
+            "weight": "215 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/levi-kocsis/?careerid=onbjqcjr7v7j3"
+          },
+          {
+            "sourceId": "ce1293af-36cc-4ee3-9898-aee08841b73f",
+            "number": "57",
+            "name": "Landon Woods",
+            "grade": "Fr.",
+            "position": "G, DE",
+            "height": "5' 8\"",
+            "weight": "150 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/landon-woods/?careerid=5q15eb37p6crb"
+          },
+          {
+            "sourceId": "3179c49e-5121-4cbe-9f69-cb0ee0cf9d7c",
+            "number": "58",
+            "name": "Dakota Brownlow",
+            "grade": "So.",
+            "position": "FB, MLB",
+            "height": "5' 9\"",
+            "weight": "190 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/dakota-brownlow/?careerid=qmkv25lp8rf22"
+          },
+          {
+            "sourceId": "3a5a329f-d8f4-4606-bb18-2d6981a2e446",
+            "number": "60",
+            "name": "Cameron Gill",
+            "grade": "So.",
+            "position": "C, DE",
+            "height": "5' 8\"",
+            "weight": "175 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cameron-gill/?careerid=na7nlehefo1rb"
+          },
+          {
+            "sourceId": "1432285f-a3e2-4379-aa4e-64a8ee3e9ad0",
+            "number": "62",
+            "name": "Jace Johnson",
+            "grade": "Jr.",
+            "position": "T, DT",
+            "height": "5' 11\"",
+            "weight": "195 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/jace-johnson/?careerid=s9aar2dd9t255"
+          },
+          {
+            "sourceId": "360373b8-c2bc-47f5-bf43-355dca2d181e",
+            "number": "63",
+            "name": "Austin Prather",
+            "grade": "Sr.",
+            "position": "T, DE",
+            "height": "6' 1\"",
+            "weight": "230 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/austin-prather/?careerid=07slik5it0q11"
+          },
+          {
+            "sourceId": "96ade3bd-01e0-431a-830c-25f0a0c89182",
+            "number": "65",
+            "name": "Riley Jones",
+            "grade": "Fr.",
+            "position": "T, DE",
+            "height": "5' 11\"",
+            "weight": "210 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/riley-jones/?careerid=nj7qt7p328rrb"
+          },
+          {
+            "sourceId": "d5ca7577-37c9-4b6b-a7cd-0e595c0bba54",
+            "number": "66",
+            "name": "Asher Mader",
+            "grade": "Sr.",
+            "position": "DE, T",
+            "height": "6' 3\"",
+            "weight": "",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/asher-mader/?careerid=d02cfsl2equ99"
+          },
+          {
+            "sourceId": "5c1ca11f-346f-4768-9bc1-25c61130147d",
+            "number": "71",
+            "name": "Tristan Vineyard",
+            "grade": "So.",
+            "position": "T, DT",
+            "height": "5' 11\"",
+            "weight": "210 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/tristan-vineyard/?careerid=v7mtfp1985rk4"
+          },
+          {
+            "sourceId": "a6d76e87-0730-480b-8fc6-62e119d2eb50",
+            "number": "72",
+            "name": "Johnny Crittenden",
+            "grade": "Fr.",
+            "position": "T, DE",
+            "height": "6' 2\"",
+            "weight": "250 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/johnny-crittenden/?careerid=5937rinegnatd"
+          },
+          {
+            "sourceId": "72a425d3-3da1-4edc-90f7-ec220f1c5e21",
+            "number": "76",
+            "name": "Michael Neel",
+            "grade": "Fr.",
+            "position": "T, NG",
+            "height": "6' 4\"",
+            "weight": "",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/michael-neel/?careerid=f4j48vcsd5t11"
+          },
+          {
+            "sourceId": "8eb05927-ad0a-4aa2-ab46-30b34c89810f",
+            "number": "78",
+            "name": "Conor Warembourg",
+            "grade": "Jr.",
+            "position": "T, NG",
+            "height": "5' 8\"",
+            "weight": "202 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/conor-warembourg/?careerid=k2hlvpmkb07p9"
+          },
+          {
+            "sourceId": "0c4f83a6-6908-46f1-8fbf-1de858c0b19f",
+            "number": "80",
+            "name": "Dwight Inkelaar",
+            "grade": "Sr.",
+            "position": "WR, DE",
+            "height": "5' 10\"",
+            "weight": "215 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/dwight-inkelaar/?careerid=ocv59e3c6e2m6"
+          },
+          {
+            "sourceId": "0f208452-1abe-4d3c-9b44-c5ea93bf0428",
+            "number": "82",
+            "name": "Jackson Czapansky",
+            "grade": "Jr.",
+            "position": "WR, CB",
+            "height": "5' 9\"",
+            "weight": "150 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/jackson-czapansky/?careerid=knom7qf75ci99"
+          },
+          {
+            "sourceId": "7d5fe9d4-f5e0-49b3-b6b9-aa7baf5edfc2",
+            "number": "84",
+            "name": "Ryder Walker",
+            "grade": "Fr.",
+            "position": "TE, DE",
+            "height": "5' 8\"",
+            "weight": "145 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/ryder-walker/?careerid=nnjj0mq8dmsi2"
+          },
+          {
+            "sourceId": "4dde1078-ea18-4baf-b288-4bf234d7b687",
+            "number": "85",
+            "name": "Nathan Jones",
+            "grade": "So.",
+            "position": "RB",
+            "height": "5' 7\"",
+            "weight": "135 lb",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/nathan-jones/?careerid=ip7dljfbarutd"
+          },
+          {
+            "sourceId": "486294ec-a9ab-4ab5-ba20-975304f608f2",
+            "number": "90",
+            "name": "Cory Park",
+            "grade": "Sr.",
+            "position": "",
+            "height": "",
+            "weight": "",
+            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cory-park/?careerid=rujis3mljsti2"
+          }
+        ],
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": null
@@ -6794,7 +7567,7 @@
         "school": "Victory Christian",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/tulsa/victory-christian-conquerors/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -7549,686 +8322,430 @@
             "profile": "https://www.maxpreps.com/ok/tulsa/victory-christian-conquerors/athletes/joaquin-bradford/?careerid=q90adqoj9tni2"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": null
     },
-    "Sequoyah": {
-      "base": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/football/",
+    "Spiro": {
+      "base": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/",
       "schedule": {
-        "school": "Sequoyah",
+        "school": "Spiro",
         "season": "2026-27",
-        "source": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "source": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/schedule/",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
-            "id": "1a9d3ef3-0059-4726-84a7-268c41bf6619",
+            "id": "d7ffe62c-0104-41a1-959f-1633cb9cd6d1",
             "date": "2026-08-28",
-            "time": "19:00",
-            "opponent": "Inola",
-            "opponentBase": "https://www.maxpreps.com/ok/inola/inola-longhorns/football/",
-            "mascot": "Longhorns",
-            "site": "Away",
-            "district": false,
-            "result": "L 42-12",
-            "score": 12,
-            "opponentScore": 42,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/inola-vs-sequoyah-claremore/8-28-2026/?c=1a9d3ef3-0059-4726-84a7-268c41bf6619",
-            "kind": "Game"
-          },
-          {
-            "id": "bc43448a-9976-4d32-b4f4-20f7fbd2d9eb",
-            "date": "2026-09-04",
-            "time": "19:00",
-            "opponent": "Cleveland",
-            "opponentBase": "https://www.maxpreps.com/ok/cleveland/cleveland-tigers/football/",
-            "mascot": "Tigers",
-            "site": "Home",
-            "district": false,
-            "result": "L 42-41",
-            "score": 41,
-            "opponentScore": 42,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/cleveland-vs-sequoyah-claremore/9-4-2026/?c=bc43448a-9976-4d32-b4f4-20f7fbd2d9eb",
-            "kind": "Game"
-          },
-          {
-            "id": "6a93929a-f424-4562-8e08-65347ab9733a",
-            "date": "2026-09-11",
-            "time": "19:00",
-            "opponent": "Wyandotte",
-            "opponentBase": "https://www.maxpreps.com/ok/wyandotte/wyandotte-bears/football/",
-            "mascot": "Bears",
-            "site": "Away",
-            "district": false,
-            "result": "L 54-33",
-            "score": 33,
-            "opponentScore": 54,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-claremore-vs-wyandotte/9-11-2026/?c=6a93929a-f424-4562-8e08-65347ab9733a",
-            "kind": "Game"
-          },
-          {
-            "id": "b0614af9-8e78-462d-a857-34b90bcb2040",
-            "date": "2026-09-25",
-            "time": "19:00",
-            "opponent": "Holland Hall",
-            "opponentBase": "https://www.maxpreps.com/ok/tulsa/holland-hall-dutch/football/",
-            "mascot": "Dutch",
-            "site": "Home",
-            "district": true,
-            "result": "L 42-6",
-            "score": 6,
-            "opponentScore": 42,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/holland-hall-tulsa-vs-sequoyah-claremore/9-25-2026/?c=b0614af9-8e78-462d-a857-34b90bcb2040",
-            "kind": "Game"
-          },
-          {
-            "id": "642da771-0cec-4adb-b30f-e6c665a9ee19",
-            "date": "2026-10-02",
-            "time": "19:00",
-            "opponent": "Central",
-            "opponentBase": "https://www.maxpreps.com/ok/tulsa/central-braves/football/",
-            "mascot": "Braves",
-            "site": "Away",
-            "district": true,
-            "result": "W 35-6",
-            "score": 35,
-            "opponentScore": 6,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/central-tulsa-vs-sequoyah-claremore/10-2-2026/?c=642da771-0cec-4adb-b30f-e6c665a9ee19",
-            "kind": "Game"
-          },
-          {
-            "id": "377be303-c46e-4c16-b0d4-dfe1ba98fd82",
-            "date": "2026-10-09",
-            "time": "19:00",
-            "opponent": "Sperry",
-            "opponentBase": "https://www.maxpreps.com/ok/sperry/sperry-pirates/football/",
-            "mascot": "Pirates",
-            "site": "Home",
-            "district": true,
-            "result": "L 45-42",
-            "score": 42,
-            "opponentScore": 45,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-claremore-vs-sperry/10-9-2026/?c=377be303-c46e-4c16-b0d4-dfe1ba98fd82",
-            "kind": "Game"
-          },
-          {
-            "id": "114b5cf7-a2ac-4b9f-b53a-c1e737bffff4",
-            "date": "2026-10-15",
             "time": "19:00",
             "opponent": "Westville",
             "opponentBase": "https://www.maxpreps.com/ok/westville/westville-yellowjackets/football/",
             "mascot": "Yellowjackets",
+            "site": "Home",
+            "district": false,
+            "result": "L 46-6",
+            "score": 6,
+            "opponentScore": 46,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/spiro-vs-westville/8-28-2026/?c=d7ffe62c-0104-41a1-959f-1633cb9cd6d1",
+            "kind": "Game"
+          },
+          {
+            "id": "b52ac650-fd73-4930-b3c4-cbf81d5e9968",
+            "date": "2026-09-04",
+            "time": "19:00",
+            "opponent": "Gore",
+            "opponentBase": "https://www.maxpreps.com/ok/gore/gore-pirates/football/",
+            "mascot": "Pirates",
+            "site": "Away",
+            "district": false,
+            "result": "L 47-6",
+            "score": 6,
+            "opponentScore": 47,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/gore-vs-spiro/9-4-2026/?c=b52ac650-fd73-4930-b3c4-cbf81d5e9968",
+            "kind": "Game"
+          },
+          {
+            "id": "e13ba21d-0782-46a2-98b7-003a2d37d733",
+            "date": "2026-09-11",
+            "time": "19:00",
+            "opponent": "Wilburton",
+            "opponentBase": "https://www.maxpreps.com/ok/wilburton/wilburton-diggers/football/",
+            "mascot": "Diggers",
+            "site": "Home",
+            "district": false,
+            "result": "L 42-0",
+            "score": 0,
+            "opponentScore": 42,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/spiro-vs-wilburton/9-11-2026/?c=e13ba21d-0782-46a2-98b7-003a2d37d733",
+            "kind": "Game"
+          },
+          {
+            "id": "63dcbe1a-8d4c-468a-9952-879c72d4a930",
+            "date": "2026-09-25",
+            "time": "19:00",
+            "opponent": "Hugo",
+            "opponentBase": "https://www.maxpreps.com/ok/hugo/hugo-buffaloes/football/",
+            "mascot": "Buffaloes",
             "site": "Away",
             "district": true,
-            "result": "W 29-20",
-            "score": 29,
-            "opponentScore": 20,
+            "result": "L 45-0",
+            "score": 0,
+            "opponentScore": 45,
             "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-claremore-vs-westville/10-15-2026/?c=114b5cf7-a2ac-4b9f-b53a-c1e737bffff4",
+            "url": "https://www.maxpreps.com/ok/football/game/hugo-vs-spiro/9-25-2026/?c=63dcbe1a-8d4c-468a-9952-879c72d4a930",
             "kind": "Game"
           },
           {
-            "id": "f1a046bf-8764-4745-8c9b-f00181c25f74",
-            "date": "2026-10-23",
+            "id": "fc267918-797d-4bae-91f0-19a8dfcbb81e",
+            "date": "2026-10-02",
             "time": "19:00",
-            "opponent": "Okmulgee",
-            "opponentBase": "https://www.maxpreps.com/ok/okmulgee/okmulgee-bulldogs/football/",
-            "mascot": "Bulldogs",
+            "opponent": "Checotah",
+            "opponentBase": "https://www.maxpreps.com/ok/checotah/checotah-wildcats/football/",
+            "mascot": "Wildcats",
+            "site": "Home",
+            "district": true,
+            "result": "L 2-0",
+            "score": 0,
+            "opponentScore": 2,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/checotah-vs-spiro/10-2-2026/?c=fc267918-797d-4bae-91f0-19a8dfcbb81e",
+            "kind": "Game"
+          },
+          {
+            "id": "f6da0f21-4c83-4bda-ad54-09ec52b1ee67",
+            "date": "2026-10-09",
+            "time": "19:00",
+            "opponent": "Roland",
+            "opponentBase": "https://www.maxpreps.com/ok/roland/roland-rangers/football/",
+            "mascot": "Rangers",
             "site": "Away",
             "district": true,
-            "result": "W 50-0",
-            "score": 50,
-            "opponentScore": 0,
+            "result": "L 15-0",
+            "score": 0,
+            "opponentScore": 15,
             "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/okmulgee-vs-sequoyah-claremore/10-23-2026/?c=f1a046bf-8764-4745-8c9b-f00181c25f74",
+            "url": "https://www.maxpreps.com/ok/football/game/roland-vs-spiro/10-9-2026/?c=f6da0f21-4c83-4bda-ad54-09ec52b1ee67",
             "kind": "Game"
           },
           {
-            "id": "68086ccc-122d-47dc-a7d7-a10c4e70a1d6",
-            "date": "2026-10-30",
-            "time": "19:00",
-            "opponent": "Rejoice Christian",
-            "opponentBase": "https://www.maxpreps.com/ok/owasso/rejoice-christian-eagles/football/",
-            "mascot": "Eagles",
-            "site": "Home",
-            "district": true,
-            "result": "L 28-21",
-            "score": 21,
-            "opponentScore": 28,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/rejoice-christian-owasso-vs-sequoyah-claremore/10-30-2026/?c=68086ccc-122d-47dc-a7d7-a10c4e70a1d6",
-            "kind": "Game"
-          },
-          {
-            "id": "7591cb50-445c-465a-8650-12af3a49936d",
-            "date": "2026-11-06",
-            "time": "19:00",
-            "opponent": "Henryetta",
-            "opponentBase": "https://www.maxpreps.com/ok/henryetta/henryetta-knights/football/",
-            "mascot": "Knights",
-            "site": "Home",
-            "district": true,
-            "result": "W 37-34",
-            "score": 37,
-            "opponentScore": 34,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/henryetta-vs-sequoyah-claremore/11-6-2026/?c=7591cb50-445c-465a-8650-12af3a49936d",
-            "kind": "Game"
-          },
-          {
-            "id": "b0a5e0df-2cb1-4f2f-8c8a-ee84e6ffc621",
-            "date": "2026-11-13",
+            "id": "a2fd12c5-7d70-4e87-967c-68576d2e04f4",
+            "date": "2026-10-15",
             "time": "19:00",
             "opponent": "Lincoln Christian",
             "opponentBase": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/",
             "mascot": "Bulldogs",
-            "site": "Away",
-            "district": false,
-            "result": "L 63-6",
-            "score": 6,
-            "opponentScore": 63,
+            "site": "Home",
+            "district": true,
+            "result": "L 1-0",
+            "score": 0,
+            "opponentScore": 1,
             "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-sequoyah-claremore/11-13-2026/?c=b0a5e0df-2cb1-4f2f-8c8a-ee84e6ffc621",
+            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-spiro/10-15-2026/?c=a2fd12c5-7d70-4e87-967c-68576d2e04f4",
+            "kind": "Game"
+          },
+          {
+            "id": "a3c5bc9a-c764-4ebe-9d98-f7bbecd1977e",
+            "date": "2026-10-23",
+            "time": "19:00",
+            "opponent": "Victory Christian",
+            "opponentBase": "https://www.maxpreps.com/ok/tulsa/victory-christian-conquerors/football/",
+            "mascot": "Conquerors",
+            "site": "Home",
+            "district": true,
+            "result": "L 15-0",
+            "score": 0,
+            "opponentScore": 15,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/spiro-vs-victory-christian-tulsa/10-23-2026/?c=a3c5bc9a-c764-4ebe-9d98-f7bbecd1977e",
+            "kind": "Game"
+          },
+          {
+            "id": "cb09a07a-6b2d-4572-ba2c-124b1b943565",
+            "date": "2026-10-30",
+            "time": "19:00",
+            "opponent": "Sequoyah",
+            "opponentBase": "https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/football/",
+            "mascot": "Indians",
+            "site": "Away",
+            "district": true,
+            "result": "L 15-0",
+            "score": 0,
+            "opponentScore": 15,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-tahlequah-vs-spiro/10-30-2026/?c=cb09a07a-6b2d-4572-ba2c-124b1b943565",
+            "kind": "Game"
+          },
+          {
+            "id": "ff0874b7-7b2e-4072-b02d-ed9732be5b0c",
+            "date": "2026-10-30",
+            "time": "19:00",
+            "opponent": "Sequoyah",
+            "opponentBase": "https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/football/",
+            "mascot": "Indians",
+            "site": "Away",
+            "district": true,
+            "result": "",
+            "score": null,
+            "opponentScore": null,
+            "status": "scheduled",
+            "url": "",
+            "kind": "Game"
+          },
+          {
+            "id": "2a0f2f6b-2be9-4584-96ef-0b53b5fe68eb",
+            "date": "2026-11-06",
+            "time": "19:00",
+            "opponent": "Heavener",
+            "opponentBase": "https://www.maxpreps.com/ok/heavener/heavener-wolves/football/",
+            "mascot": "Wolves",
+            "site": "Away",
+            "district": true,
+            "result": "L 15-0",
+            "score": 0,
+            "opponentScore": 15,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/heavener-vs-spiro/11-6-2026/?c=2a0f2f6b-2be9-4584-96ef-0b53b5fe68eb",
             "kind": "Game"
           }
         ],
-        "record": "4-7",
-        "districtRecord": "4-3",
-        "districtPlace": "4th",
-        "districtName": "2A-I District 4",
-        "pointsFor": 312,
-        "pointsAgainst": 376,
-        "streak": "1L",
-        "mascot": "Eagles"
+        "record": "0-10",
+        "districtRecord": "0-7",
+        "districtPlace": "8th",
+        "districtName": "2A-I District 3",
+        "pointsFor": 12,
+        "pointsAgainst": 243,
+        "streak": "10L",
+        "mascot": "Bulldogs"
       },
       "roster": {
-        "source": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/football/roster/",
-        "checkedAt": "2026-11-08T21:15:00.000Z",
-        "status": "error",
+        "source": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/roster/",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
+        "status": "ok",
         "players": [
           {
-            "sourceId": "f49d31f3-f4c4-4dcc-8c32-94334901cd12",
-            "number": "1",
-            "name": "Easton Gardiner",
-            "grade": "Fr.",
-            "position": "RB, MLB",
-            "height": "5' 9\"",
-            "weight": "155 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/easton-gardiner/?careerid=585q7uts4rt44"
-          },
-          {
-            "sourceId": "45fa6919-a7b1-4109-a1d3-3ea34513f4e8",
+            "sourceId": "4997cc81-a1ec-41fc-9baf-cc6ed1035d8d",
             "number": "2",
-            "name": "John Hull",
-            "grade": "So.",
-            "position": "RB, CB",
-            "height": "5' 10\"",
-            "weight": "165 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/john-hull/?careerid=be23t23ac9mee"
+            "name": "WR, DB",
+            "grade": "70",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/blaine-fant/?careerid=0b8bc32qii722",
+            "height": "Blaine Fant",
+            "weight": "150 lb",
+            "profile": ""
           },
           {
-            "sourceId": "6ada6e6a-aae8-431d-8ff0-153ae8a32b3d",
-            "number": "3",
-            "name": "Gabriel Faughtenberry",
-            "grade": "So.",
-            "position": "RB, OLB",
-            "height": "5' 10\"",
-            "weight": "140 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/gabriel-faughtenberry/?careerid=76v6adui1qraa"
-          },
-          {
-            "sourceId": "6410de00-e3f8-431b-9179-a2592043d2fc",
-            "number": "4",
-            "name": "Wyatt Mullins",
-            "grade": "Sr.",
-            "position": "MLB, RB",
-            "height": "6' 0\"",
-            "weight": "215 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/wyatt-mullins/?careerid=efb8i0n9vjuaa"
-          },
-          {
-            "sourceId": "8280a890-e307-4ef9-974a-5593cc7668a6",
+            "sourceId": "c03c93b1-e7c3-432c-87c5-9197f9d48bf9",
             "number": "5",
-            "name": "Gunner Allison",
-            "grade": "Sr.",
-            "position": "QB, OLB",
-            "height": "5' 11\"",
-            "weight": "190 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/gunner-allison/?careerid=ocd5th39cb7qa"
+            "name": "WR, LB",
+            "grade": "71",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/braden-hammontree/?careerid=sf94vrlntafee",
+            "height": "Braden Hammontree",
+            "weight": "127 lb",
+            "profile": ""
           },
           {
-            "sourceId": "d868af4b-9056-4adc-8ada-cbcd496d5941",
-            "number": "6",
-            "name": "Lyrik Prater",
-            "grade": "So.",
-            "position": "QB, FS",
-            "height": "6' 2\"",
-            "weight": "160 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/lyrik-prater/?careerid=og6v5t8b2tm77"
-          },
-          {
-            "sourceId": "2f31ec67-b5c6-4489-8b11-61583cff5033",
-            "number": "7",
-            "name": "Broc Lambert",
-            "grade": "Sr.",
-            "position": "DE",
-            "height": "6' 1\"",
-            "weight": "215 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/broc-lambert/?careerid=p3557hhll8ftd"
-          },
-          {
-            "sourceId": "1060b92a-50e6-4373-b69f-f93fcfd63088",
-            "number": "8",
-            "name": "Silas York",
-            "grade": "Jr.",
-            "position": "WR, CB",
-            "height": "5' 8\"",
-            "weight": "130 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/silas-york/?careerid=3l0851ljkc5rb"
-          },
-          {
-            "sourceId": "73c54e20-c4c0-4b00-92ca-8f20f716f6c1",
+            "sourceId": "b8323e8f-9701-4476-af1e-0aca5e4188fe",
             "number": "9",
-            "name": "Cullen Priest",
-            "grade": "So.",
-            "position": "OLB, RB",
-            "height": "6' 0\"",
-            "weight": "150 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cullen-priest/?careerid=oi3elugfoq9k4"
+            "name": "K, P",
+            "grade": "",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/ferdinand-poerschke/?careerid=suohdhaahc7qa",
+            "height": "Ferdinand Poerschke",
+            "weight": "151 lb",
+            "profile": ""
           },
           {
-            "sourceId": "9927755e-effd-48ab-b688-732fbb17648f",
+            "sourceId": "216ea018-abb4-431d-8684-7eb349d3a93f",
             "number": "10",
-            "name": "Mason Weeks",
-            "grade": "Sr.",
-            "position": "WR, CB",
-            "height": "5' 9\"",
-            "weight": "135 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/mason-weeks/?careerid=ed2s81dumrem6"
+            "name": "WR, DB",
+            "grade": "66",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/wyatt-wiedel/?careerid=bl5chuloqe822",
+            "height": "Wyatt Wiedel",
+            "weight": "115 lb",
+            "profile": ""
           },
           {
-            "sourceId": "4c04218d-70c2-4542-8f81-ae281f1f5321",
+            "sourceId": "d6355c9a-aa72-415f-b25c-b01db026f410",
             "number": "11",
-            "name": "Tysen Faughtenberry",
-            "grade": "Fr.",
-            "position": "WR, CB",
-            "height": "5' 7\"",
-            "weight": "150 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/tysen-faughtenberry/?careerid=071b22lhkarl5"
+            "name": "TE, LB",
+            "grade": "74",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/shane-yoast/?careerid=4m73sfb1o3ek4",
+            "height": "Shane Yoast",
+            "weight": "180 lb",
+            "profile": ""
           },
           {
-            "sourceId": "b7ada3c8-478c-49d2-ad00-43472c6ff235",
-            "number": "12",
-            "name": "Parker Dowell",
-            "grade": "Sr.",
-            "position": "FB, MLB",
-            "height": "5' 11\"",
-            "weight": "197 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/parker-dowell/?careerid=8silfg6uu24n7"
-          },
-          {
-            "sourceId": "8d0152ba-8fe8-478c-9cbc-84a30dc8ace6",
+            "sourceId": "aae31ceb-3a47-413d-a71e-22eb4c0259c2",
             "number": "13",
-            "name": "Baron Parkey",
-            "grade": "So.",
-            "position": "FB, TE",
-            "height": "6' 2\"",
-            "weight": "170 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/baron-parkey/?careerid=b6qn43qkonhee"
+            "name": "WR, DB",
+            "grade": "64",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/katcher-whitaker/?careerid=qsg7tme65vng0",
+            "height": "Katcher Whitaker",
+            "weight": "105 lb",
+            "profile": ""
           },
           {
-            "sourceId": "31af7de0-1839-4612-b873-9c562ebd1d5b",
+            "sourceId": "4fc626c6-a64c-4450-b5d9-f847d9f5e76e",
             "number": "15",
-            "name": "Cristian Castro",
-            "grade": "Sr.",
-            "position": "RB, MLB",
-            "height": "5' 11\"",
-            "weight": "185 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cristian-castro/?careerid=evm4edntsgkbb"
+            "name": "QB, DL",
+            "grade": "74",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/jacob-sullivan/?careerid=o418jqs7gduk4",
+            "height": "Jacob Sullivan",
+            "weight": "172 lb",
+            "profile": ""
           },
           {
-            "sourceId": "41f36be7-bf53-4b47-bd22-90536fd1b92c",
+            "sourceId": "5914c631-072e-42fa-ad7b-ec24310d3852",
             "number": "18",
-            "name": "Callen Foster",
-            "grade": "Fr.",
-            "position": "QB",
-            "height": "5' 10\"",
-            "weight": "160 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/callen-foster/?careerid=0dsbnmhuf60qa"
+            "name": "WR, DB",
+            "grade": "",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/mason-owens/?careerid=mu3h03vk36osc",
+            "height": "Mason Owens",
+            "weight": "121 lb",
+            "profile": ""
           },
           {
-            "sourceId": "50fcd2e0-5052-48ff-a25d-683dd8f98834",
-            "number": "20",
-            "name": "Lucas Howard",
-            "grade": "Sr.",
-            "position": "WR, CB",
-            "height": "5' 10\"",
-            "weight": "155 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/lucas-howard/?careerid=trj77kisutecc"
-          },
-          {
-            "sourceId": "54e8dfe6-c36a-4b8a-af77-814fd0c56485",
-            "number": "21",
-            "name": "Andre Geiger",
-            "grade": "Sr.",
-            "position": "WR, OLB",
-            "height": "5' 11\"",
-            "weight": "170 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/andre-geiger/?careerid=k7k26bgrpggl5"
-          },
-          {
-            "sourceId": "9c9ec774-32a5-47cb-9122-780774b171c5",
+            "sourceId": "549477ca-833c-41de-915e-744e7c26555c",
             "number": "22",
-            "name": "Gavin Gatzemeyer",
-            "grade": "So.",
-            "position": "DE, TE",
-            "height": "5' 9\"",
-            "weight": "175 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/gavin-gatzemeyer/?careerid=b95ndr71i59k4"
+            "name": "RB, LB",
+            "grade": "64",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/joshua-collins/?careerid=qhrgd74f2gebb",
+            "height": "Joshua Collins",
+            "weight": "143 lb",
+            "profile": ""
           },
           {
-            "sourceId": "4d287935-089a-4b08-8ca1-d1477d8fdbfa",
+            "sourceId": "9887dcf7-6b58-47c1-b1eb-a5c730078cac",
             "number": "23",
-            "name": "Bryson Nichols",
-            "grade": "Jr.",
-            "position": "QB, MLB",
-            "height": "5' 10\"",
-            "weight": "170 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/bryson-nichols/?careerid=hd6e4ck4114dd"
+            "name": "WR, DE",
+            "grade": "68",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/noah-benefield/?careerid=2cqtqvt7ht277",
+            "height": "Noah Benefield",
+            "weight": "138 lb",
+            "profile": ""
           },
           {
-            "sourceId": "fc650880-0df4-41cf-bd4e-723cd3d4ac0d",
+            "sourceId": "7b4ac32b-c034-447e-8bff-5bf011a177d3",
             "number": "24",
-            "name": "Alex Decker",
-            "grade": "Jr.",
-            "position": "RB, OLB",
-            "height": "5' 7\"",
-            "weight": "165 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/alex-decker/?careerid=1ads1e1as8055"
+            "name": "FB, LB",
+            "grade": "67",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/dreadon-phillips/?careerid=gu0osko2r7sff",
+            "height": "Dreadon Phillips",
+            "weight": "201 lb",
+            "profile": ""
           },
           {
-            "sourceId": "6f09c8e1-4631-4d5b-b42f-00dc1dfa9969",
-            "number": "27",
-            "name": "Blaze Myers",
-            "grade": "So.",
-            "position": "WR",
-            "height": "5' 6\"",
-            "weight": "140 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/blaze-myers/?careerid=ac0mq3m181422"
-          },
-          {
-            "sourceId": "76405e83-6af8-45cb-8240-98ef146378d4",
+            "sourceId": "d4cfc3c2-a25c-4e79-8adc-e4dc589b76ac",
             "number": "28",
-            "name": "Whyatt Cates",
-            "grade": "Jr.",
-            "position": "TE, OLB",
-            "height": "6' 2\"",
-            "weight": "195 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/whyatt-cates/?careerid=0p934o4n8iurb"
-          },
-          {
-            "sourceId": "47670a7b-b312-4cfb-97c8-fb320192fc4d",
-            "number": "32",
-            "name": "Cody Atkinson",
-            "grade": "So.",
-            "position": "CB, WR",
-            "height": "5' 7\"",
+            "name": "WR, DE",
+            "grade": "69",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/bentlee-stone/?careerid=ubv2h3ol9r644",
+            "height": "Bentlee Stone",
             "weight": "135 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cody-atkinson/?careerid=daaogvrd8jdj3"
+            "profile": ""
           },
           {
-            "sourceId": "15f01607-8405-4ca3-8b46-3c36c85d81c7",
-            "number": "34",
-            "name": "Chandler Smith",
-            "grade": "So.",
-            "position": "T, MLB",
-            "height": "5' 9\"",
-            "weight": "175 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/chandler-smith/?careerid=auvqdf06agp00"
+            "sourceId": "93ae8ebc-47ed-46b1-9668-956bd4e83693",
+            "number": "30",
+            "name": "FB, LB",
+            "grade": "70",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/braxon-sapp/?careerid=smmaupiu05prb",
+            "height": "Braxon Sapp",
+            "weight": "185 lb",
+            "profile": ""
           },
           {
-            "sourceId": "9a6bf4a4-db31-430a-aab6-79c7ba0aed90",
-            "number": "36",
-            "name": "Chandlar Eagle",
-            "grade": "Sr.",
-            "position": "SS, WR",
-            "height": "5' 10\"",
-            "weight": "155 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/chandlar-eagle/?careerid=gvupit2rrft11"
-          },
-          {
-            "sourceId": "72ca7edd-b17f-47c7-9542-a649f934f4ab",
-            "number": "38",
-            "name": "Jerico Kersey",
-            "grade": "Fr.",
-            "position": "FB, MLB",
-            "height": "5' 8\"",
-            "weight": "165 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/jerico-kersey/?careerid=ujk8pmj1mqgaa"
-          },
-          {
-            "sourceId": "9989a245-31ae-451a-8920-9c5660650643",
-            "number": "40",
-            "name": "Kessler Osten",
-            "grade": "Jr.",
-            "position": "RB, CB",
-            "height": "6' 0\"",
-            "weight": "150 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/kessler-osten/?careerid=jpbcac4i0qqff"
-          },
-          {
-            "sourceId": "fba8600e-3816-4c62-b1d3-46e3a1b5ef44",
-            "number": "51",
-            "name": "Asher Evans",
-            "grade": "Jr.",
-            "position": "G, DE",
-            "height": "6' 0\"",
-            "weight": "205 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/asher-evans/?careerid=plqk96ob7h599"
-          },
-          {
-            "sourceId": "4e44e5c3-6e63-4b0e-a0a8-816ed49cee65",
+            "sourceId": "4f006510-1a8b-4e06-9ce0-1643959c91e8",
             "number": "52",
-            "name": "Ivan Crittenden",
-            "grade": "Jr.",
-            "position": "T, DE",
-            "height": "6' 1\"",
-            "weight": "225 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/ivan-crittenden/?careerid=qtldej3so3atd"
+            "name": "OL, DL",
+            "grade": "67",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/dredon-phillips/?careerid=ue0hq6p96fso8",
+            "height": "Dredon Phillips",
+            "weight": "201 lb",
+            "profile": ""
           },
           {
-            "sourceId": "dc40de51-7e86-4ea2-b382-0606d9482c98",
-            "number": "53",
-            "name": "Rosco Looney",
-            "grade": "So.",
-            "position": "T, DE",
-            "height": "6' 3\"",
-            "weight": "210 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/rosco-looney/?careerid=0rcmdoaqbbuj3"
+            "sourceId": "1bb2292a-b545-4580-82fe-fc96e62eb6e6",
+            "number": "55",
+            "name": "OL, LB",
+            "grade": "74",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/shane-yoast/?careerid=4m73sfb1o3ek4",
+            "height": "Shane Yoast",
+            "weight": "180 lb",
+            "profile": ""
           },
           {
-            "sourceId": "f3f73668-59c7-4e66-8440-5543fc903dec",
-            "number": "56",
-            "name": "Levi Kocsis",
-            "grade": "So.",
-            "position": "TE, DE",
-            "height": "6' 3\"",
-            "weight": "215 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/levi-kocsis/?careerid=onbjqcjr7v7j3"
-          },
-          {
-            "sourceId": "ce1293af-36cc-4ee3-9898-aee08841b73f",
-            "number": "57",
-            "name": "Landon Woods",
-            "grade": "Fr.",
-            "position": "G, DE",
-            "height": "5' 8\"",
-            "weight": "150 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/landon-woods/?careerid=5q15eb37p6crb"
-          },
-          {
-            "sourceId": "3179c49e-5121-4cbe-9f69-cb0ee0cf9d7c",
-            "number": "58",
-            "name": "Dakota Brownlow",
-            "grade": "So.",
-            "position": "FB, MLB",
-            "height": "5' 9\"",
-            "weight": "190 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/dakota-brownlow/?careerid=qmkv25lp8rf22"
-          },
-          {
-            "sourceId": "3a5a329f-d8f4-4606-bb18-2d6981a2e446",
+            "sourceId": "48cc683c-c632-492f-95cc-b4f9f4e77622",
             "number": "60",
-            "name": "Cameron Gill",
-            "grade": "So.",
-            "position": "C, DE",
-            "height": "5' 8\"",
-            "weight": "175 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cameron-gill/?careerid=na7nlehefo1rb"
+            "name": "OL, DL",
+            "grade": "71",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/ace-coker/?careerid=8njablcva79rb",
+            "height": "Ace Coker",
+            "weight": "218 lb",
+            "profile": ""
           },
           {
-            "sourceId": "1432285f-a3e2-4379-aa4e-64a8ee3e9ad0",
-            "number": "62",
-            "name": "Jace Johnson",
-            "grade": "Jr.",
-            "position": "T, DT",
-            "height": "5' 11\"",
-            "weight": "195 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/jace-johnson/?careerid=s9aar2dd9t255"
+            "sourceId": "a2c6c3c2-6674-44e2-9c28-ef00911ecb8d",
+            "number": "61",
+            "name": "OL, DL",
+            "grade": "66",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/carson-duke/?careerid=4vhblkk42q2ue",
+            "height": "Carson Duke",
+            "weight": "153 lb",
+            "profile": ""
           },
           {
-            "sourceId": "360373b8-c2bc-47f5-bf43-355dca2d181e",
-            "number": "63",
-            "name": "Austin Prather",
-            "grade": "Sr.",
-            "position": "T, DE",
-            "height": "6' 1\"",
-            "weight": "230 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/austin-prather/?careerid=07slik5it0q11"
-          },
-          {
-            "sourceId": "96ade3bd-01e0-431a-830c-25f0a0c89182",
+            "sourceId": "716cc2e4-3e57-4f79-be2a-875863770371",
             "number": "65",
-            "name": "Riley Jones",
-            "grade": "Fr.",
-            "position": "T, DE",
-            "height": "5' 11\"",
-            "weight": "210 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/riley-jones/?careerid=nj7qt7p328rrb"
+            "name": "OL, DL",
+            "grade": "71",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/grayson-rone/?careerid=ecafogc2sehbb",
+            "height": "Grayson Rone",
+            "weight": "200 lb",
+            "profile": ""
           },
           {
-            "sourceId": "d5ca7577-37c9-4b6b-a7cd-0e595c0bba54",
-            "number": "66",
-            "name": "Asher Mader",
-            "grade": "Sr.",
-            "position": "DE, T",
-            "height": "6' 3\"",
-            "weight": "",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/asher-mader/?careerid=d02cfsl2equ99"
-          },
-          {
-            "sourceId": "5c1ca11f-346f-4768-9bc1-25c61130147d",
-            "number": "71",
-            "name": "Tristan Vineyard",
-            "grade": "So.",
-            "position": "T, DT",
-            "height": "5' 11\"",
-            "weight": "210 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/tristan-vineyard/?careerid=v7mtfp1985rk4"
-          },
-          {
-            "sourceId": "a6d76e87-0730-480b-8fc6-62e119d2eb50",
+            "sourceId": "427e9b77-6f78-4f5c-bf50-7ace290264b4",
             "number": "72",
-            "name": "Johnny Crittenden",
-            "grade": "Fr.",
-            "position": "T, DE",
-            "height": "6' 2\"",
-            "weight": "250 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/johnny-crittenden/?careerid=5937rinegnatd"
+            "name": "OL, DL",
+            "grade": "73",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/taylor-covey/?careerid=le5l8vgg7o9dd",
+            "height": "Taylor Covey",
+            "weight": "264 lb",
+            "profile": ""
           },
           {
-            "sourceId": "72a425d3-3da1-4edc-90f7-ec220f1c5e21",
-            "number": "76",
-            "name": "Michael Neel",
-            "grade": "Fr.",
-            "position": "T, NG",
-            "height": "6' 4\"",
-            "weight": "",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/michael-neel/?careerid=f4j48vcsd5t11"
+            "sourceId": "a9f1d8d0-e3c7-4c1a-87fc-280ab23bb6ee",
+            "number": "75",
+            "name": "OL, DL",
+            "grade": "",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/kason-watts/?careerid=vcrnoneti6j77",
+            "height": "Kason Watts",
+            "weight": "268 lb",
+            "profile": ""
           },
           {
-            "sourceId": "8eb05927-ad0a-4aa2-ab46-30b34c89810f",
-            "number": "78",
-            "name": "Conor Warembourg",
-            "grade": "Jr.",
-            "position": "T, NG",
-            "height": "5' 8\"",
-            "weight": "202 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/conor-warembourg/?careerid=k2hlvpmkb07p9"
-          },
-          {
-            "sourceId": "0c4f83a6-6908-46f1-8fbf-1de858c0b19f",
-            "number": "80",
-            "name": "Dwight Inkelaar",
-            "grade": "Sr.",
-            "position": "WR, DE",
-            "height": "5' 10\"",
-            "weight": "215 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/dwight-inkelaar/?careerid=ocv59e3c6e2m6"
-          },
-          {
-            "sourceId": "0f208452-1abe-4d3c-9b44-c5ea93bf0428",
-            "number": "82",
-            "name": "Jackson Czapansky",
-            "grade": "Jr.",
-            "position": "WR, CB",
-            "height": "5' 9\"",
-            "weight": "150 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/jackson-czapansky/?careerid=knom7qf75ci99"
-          },
-          {
-            "sourceId": "7d5fe9d4-f5e0-49b3-b6b9-aa7baf5edfc2",
-            "number": "84",
-            "name": "Ryder Walker",
-            "grade": "Fr.",
-            "position": "TE, DE",
-            "height": "5' 8\"",
-            "weight": "145 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/ryder-walker/?careerid=nnjj0mq8dmsi2"
-          },
-          {
-            "sourceId": "4dde1078-ea18-4baf-b288-4bf234d7b687",
-            "number": "85",
-            "name": "Nathan Jones",
-            "grade": "So.",
-            "position": "RB",
-            "height": "5' 7\"",
-            "weight": "135 lb",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/nathan-jones/?careerid=ip7dljfbarutd"
-          },
-          {
-            "sourceId": "486294ec-a9ab-4ab5-ba20-975304f608f2",
-            "number": "90",
-            "name": "Cory Park",
-            "grade": "Sr.",
-            "position": "",
-            "height": "",
-            "weight": "",
-            "profile": "https://www.maxpreps.com/ok/claremore/sequoyah-eagles/athletes/cory-park/?careerid=rujis3mljsti2"
+            "sourceId": "aa43b2dd-0e7c-4fd6-bba2-a1a648d9ae51",
+            "number": "88",
+            "name": "TE, LB",
+            "grade": "",
+            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/wyatt-west/?careerid=r83g3ksd0duo8",
+            "height": "Wyatt West",
+            "weight": "170 lb",
+            "profile": ""
           }
-        ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
-        "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
+        ]
       },
-      "stats": null
+      "stats": {
+        "source": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/stats/",
+        "checkedAt": "2026-10-11T22:50:23.121Z",
+        "status": "not-published",
+        "tables": [],
+        "games": null
+      }
     },
     "Checotah": {
       "base": "https://www.maxpreps.com/ok/checotah/checotah-wildcats/football/",
@@ -8236,7 +8753,7 @@
         "school": "Checotah",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/checotah/checotah-wildcats/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -8459,7 +8976,7 @@
       },
       "roster": {
         "source": "https://www.maxpreps.com/ok/checotah/checotah-wildcats/football/roster/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "players": [
           {
@@ -10879,433 +11396,13 @@
         "updatedAt": "2026-10-19T06:14:48Z"
       }
     },
-    "Spiro": {
-      "base": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/",
-      "schedule": {
-        "school": "Spiro",
-        "season": "2026-27",
-        "source": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
-        "status": "ok",
-        "events": [
-          {
-            "id": "d7ffe62c-0104-41a1-959f-1633cb9cd6d1",
-            "date": "2026-08-28",
-            "time": "19:00",
-            "opponent": "Westville",
-            "opponentBase": "https://www.maxpreps.com/ok/westville/westville-yellowjackets/football/",
-            "mascot": "Yellowjackets",
-            "site": "Home",
-            "district": false,
-            "result": "L 46-6",
-            "score": 6,
-            "opponentScore": 46,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/spiro-vs-westville/8-28-2026/?c=d7ffe62c-0104-41a1-959f-1633cb9cd6d1",
-            "kind": "Game"
-          },
-          {
-            "id": "b52ac650-fd73-4930-b3c4-cbf81d5e9968",
-            "date": "2026-09-04",
-            "time": "19:00",
-            "opponent": "Gore",
-            "opponentBase": "https://www.maxpreps.com/ok/gore/gore-pirates/football/",
-            "mascot": "Pirates",
-            "site": "Away",
-            "district": false,
-            "result": "L 47-6",
-            "score": 6,
-            "opponentScore": 47,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/gore-vs-spiro/9-4-2026/?c=b52ac650-fd73-4930-b3c4-cbf81d5e9968",
-            "kind": "Game"
-          },
-          {
-            "id": "e13ba21d-0782-46a2-98b7-003a2d37d733",
-            "date": "2026-09-11",
-            "time": "19:00",
-            "opponent": "Wilburton",
-            "opponentBase": "https://www.maxpreps.com/ok/wilburton/wilburton-diggers/football/",
-            "mascot": "Diggers",
-            "site": "Home",
-            "district": false,
-            "result": "L 42-0",
-            "score": 0,
-            "opponentScore": 42,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/spiro-vs-wilburton/9-11-2026/?c=e13ba21d-0782-46a2-98b7-003a2d37d733",
-            "kind": "Game"
-          },
-          {
-            "id": "63dcbe1a-8d4c-468a-9952-879c72d4a930",
-            "date": "2026-09-25",
-            "time": "19:00",
-            "opponent": "Hugo",
-            "opponentBase": "https://www.maxpreps.com/ok/hugo/hugo-buffaloes/football/",
-            "mascot": "Buffaloes",
-            "site": "Away",
-            "district": true,
-            "result": "L 45-0",
-            "score": 0,
-            "opponentScore": 45,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/hugo-vs-spiro/9-25-2026/?c=63dcbe1a-8d4c-468a-9952-879c72d4a930",
-            "kind": "Game"
-          },
-          {
-            "id": "fc267918-797d-4bae-91f0-19a8dfcbb81e",
-            "date": "2026-10-02",
-            "time": "19:00",
-            "opponent": "Checotah",
-            "opponentBase": "https://www.maxpreps.com/ok/checotah/checotah-wildcats/football/",
-            "mascot": "Wildcats",
-            "site": "Home",
-            "district": true,
-            "result": "L 2-0",
-            "score": 0,
-            "opponentScore": 2,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/checotah-vs-spiro/10-2-2026/?c=fc267918-797d-4bae-91f0-19a8dfcbb81e",
-            "kind": "Game"
-          },
-          {
-            "id": "f6da0f21-4c83-4bda-ad54-09ec52b1ee67",
-            "date": "2026-10-09",
-            "time": "19:00",
-            "opponent": "Roland",
-            "opponentBase": "https://www.maxpreps.com/ok/roland/roland-rangers/football/",
-            "mascot": "Rangers",
-            "site": "Away",
-            "district": true,
-            "result": "L 15-0",
-            "score": 0,
-            "opponentScore": 15,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/roland-vs-spiro/10-9-2026/?c=f6da0f21-4c83-4bda-ad54-09ec52b1ee67",
-            "kind": "Game"
-          },
-          {
-            "id": "a2fd12c5-7d70-4e87-967c-68576d2e04f4",
-            "date": "2026-10-15",
-            "time": "19:00",
-            "opponent": "Lincoln Christian",
-            "opponentBase": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/",
-            "mascot": "Bulldogs",
-            "site": "Home",
-            "district": true,
-            "result": "L 1-0",
-            "score": 0,
-            "opponentScore": 1,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-spiro/10-15-2026/?c=a2fd12c5-7d70-4e87-967c-68576d2e04f4",
-            "kind": "Game"
-          },
-          {
-            "id": "a3c5bc9a-c764-4ebe-9d98-f7bbecd1977e",
-            "date": "2026-10-23",
-            "time": "19:00",
-            "opponent": "Victory Christian",
-            "opponentBase": "https://www.maxpreps.com/ok/tulsa/victory-christian-conquerors/football/",
-            "mascot": "Conquerors",
-            "site": "Home",
-            "district": true,
-            "result": "L 15-0",
-            "score": 0,
-            "opponentScore": 15,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/spiro-vs-victory-christian-tulsa/10-23-2026/?c=a3c5bc9a-c764-4ebe-9d98-f7bbecd1977e",
-            "kind": "Game"
-          },
-          {
-            "id": "cb09a07a-6b2d-4572-ba2c-124b1b943565",
-            "date": "2026-10-30",
-            "time": "19:00",
-            "opponent": "Sequoyah",
-            "opponentBase": "https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/football/",
-            "mascot": "Indians",
-            "site": "Away",
-            "district": true,
-            "result": "L 15-0",
-            "score": 0,
-            "opponentScore": 15,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-tahlequah-vs-spiro/10-30-2026/?c=cb09a07a-6b2d-4572-ba2c-124b1b943565",
-            "kind": "Game"
-          },
-          {
-            "id": "ff0874b7-7b2e-4072-b02d-ed9732be5b0c",
-            "date": "2026-10-30",
-            "time": "19:00",
-            "opponent": "Sequoyah",
-            "opponentBase": "https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/football/",
-            "mascot": "Indians",
-            "site": "Away",
-            "district": true,
-            "result": "",
-            "score": null,
-            "opponentScore": null,
-            "status": "scheduled",
-            "url": "",
-            "kind": "Game"
-          },
-          {
-            "id": "2a0f2f6b-2be9-4584-96ef-0b53b5fe68eb",
-            "date": "2026-11-06",
-            "time": "19:00",
-            "opponent": "Heavener",
-            "opponentBase": "https://www.maxpreps.com/ok/heavener/heavener-wolves/football/",
-            "mascot": "Wolves",
-            "site": "Away",
-            "district": true,
-            "result": "L 15-0",
-            "score": 0,
-            "opponentScore": 15,
-            "status": "completed",
-            "url": "https://www.maxpreps.com/ok/football/game/heavener-vs-spiro/11-6-2026/?c=2a0f2f6b-2be9-4584-96ef-0b53b5fe68eb",
-            "kind": "Game"
-          }
-        ],
-        "record": "0-10",
-        "districtRecord": "0-7",
-        "districtPlace": "8th",
-        "districtName": "2A-I District 3",
-        "pointsFor": 12,
-        "pointsAgainst": 243,
-        "streak": "10L",
-        "mascot": "Bulldogs"
-      },
-      "roster": {
-        "source": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/roster/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
-        "status": "ok",
-        "players": [
-          {
-            "sourceId": "4997cc81-a1ec-41fc-9baf-cc6ed1035d8d",
-            "number": "2",
-            "name": "WR, DB",
-            "grade": "70",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/blaine-fant/?careerid=0b8bc32qii722",
-            "height": "Blaine Fant",
-            "weight": "150 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "c03c93b1-e7c3-432c-87c5-9197f9d48bf9",
-            "number": "5",
-            "name": "WR, LB",
-            "grade": "71",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/braden-hammontree/?careerid=sf94vrlntafee",
-            "height": "Braden Hammontree",
-            "weight": "127 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "b8323e8f-9701-4476-af1e-0aca5e4188fe",
-            "number": "9",
-            "name": "K, P",
-            "grade": "",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/ferdinand-poerschke/?careerid=suohdhaahc7qa",
-            "height": "Ferdinand Poerschke",
-            "weight": "151 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "216ea018-abb4-431d-8684-7eb349d3a93f",
-            "number": "10",
-            "name": "WR, DB",
-            "grade": "66",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/wyatt-wiedel/?careerid=bl5chuloqe822",
-            "height": "Wyatt Wiedel",
-            "weight": "115 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "d6355c9a-aa72-415f-b25c-b01db026f410",
-            "number": "11",
-            "name": "TE, LB",
-            "grade": "74",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/shane-yoast/?careerid=4m73sfb1o3ek4",
-            "height": "Shane Yoast",
-            "weight": "180 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "aae31ceb-3a47-413d-a71e-22eb4c0259c2",
-            "number": "13",
-            "name": "WR, DB",
-            "grade": "64",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/katcher-whitaker/?careerid=qsg7tme65vng0",
-            "height": "Katcher Whitaker",
-            "weight": "105 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "4fc626c6-a64c-4450-b5d9-f847d9f5e76e",
-            "number": "15",
-            "name": "QB, DL",
-            "grade": "74",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/jacob-sullivan/?careerid=o418jqs7gduk4",
-            "height": "Jacob Sullivan",
-            "weight": "172 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "5914c631-072e-42fa-ad7b-ec24310d3852",
-            "number": "18",
-            "name": "WR, DB",
-            "grade": "",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/mason-owens/?careerid=mu3h03vk36osc",
-            "height": "Mason Owens",
-            "weight": "121 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "549477ca-833c-41de-915e-744e7c26555c",
-            "number": "22",
-            "name": "RB, LB",
-            "grade": "64",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/joshua-collins/?careerid=qhrgd74f2gebb",
-            "height": "Joshua Collins",
-            "weight": "143 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "9887dcf7-6b58-47c1-b1eb-a5c730078cac",
-            "number": "23",
-            "name": "WR, DE",
-            "grade": "68",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/noah-benefield/?careerid=2cqtqvt7ht277",
-            "height": "Noah Benefield",
-            "weight": "138 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "7b4ac32b-c034-447e-8bff-5bf011a177d3",
-            "number": "24",
-            "name": "FB, LB",
-            "grade": "67",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/dreadon-phillips/?careerid=gu0osko2r7sff",
-            "height": "Dreadon Phillips",
-            "weight": "201 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "d4cfc3c2-a25c-4e79-8adc-e4dc589b76ac",
-            "number": "28",
-            "name": "WR, DE",
-            "grade": "69",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/bentlee-stone/?careerid=ubv2h3ol9r644",
-            "height": "Bentlee Stone",
-            "weight": "135 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "93ae8ebc-47ed-46b1-9668-956bd4e83693",
-            "number": "30",
-            "name": "FB, LB",
-            "grade": "70",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/braxon-sapp/?careerid=smmaupiu05prb",
-            "height": "Braxon Sapp",
-            "weight": "185 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "4f006510-1a8b-4e06-9ce0-1643959c91e8",
-            "number": "52",
-            "name": "OL, DL",
-            "grade": "67",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/dredon-phillips/?careerid=ue0hq6p96fso8",
-            "height": "Dredon Phillips",
-            "weight": "201 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "1bb2292a-b545-4580-82fe-fc96e62eb6e6",
-            "number": "55",
-            "name": "OL, LB",
-            "grade": "74",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/shane-yoast/?careerid=4m73sfb1o3ek4",
-            "height": "Shane Yoast",
-            "weight": "180 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "48cc683c-c632-492f-95cc-b4f9f4e77622",
-            "number": "60",
-            "name": "OL, DL",
-            "grade": "71",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/ace-coker/?careerid=8njablcva79rb",
-            "height": "Ace Coker",
-            "weight": "218 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "a2c6c3c2-6674-44e2-9c28-ef00911ecb8d",
-            "number": "61",
-            "name": "OL, DL",
-            "grade": "66",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/carson-duke/?careerid=4vhblkk42q2ue",
-            "height": "Carson Duke",
-            "weight": "153 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "716cc2e4-3e57-4f79-be2a-875863770371",
-            "number": "65",
-            "name": "OL, DL",
-            "grade": "71",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/grayson-rone/?careerid=ecafogc2sehbb",
-            "height": "Grayson Rone",
-            "weight": "200 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "427e9b77-6f78-4f5c-bf50-7ace290264b4",
-            "number": "72",
-            "name": "OL, DL",
-            "grade": "73",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/taylor-covey/?careerid=le5l8vgg7o9dd",
-            "height": "Taylor Covey",
-            "weight": "264 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "a9f1d8d0-e3c7-4c1a-87fc-280ab23bb6ee",
-            "number": "75",
-            "name": "OL, DL",
-            "grade": "",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/kason-watts/?careerid=vcrnoneti6j77",
-            "height": "Kason Watts",
-            "weight": "268 lb",
-            "profile": ""
-          },
-          {
-            "sourceId": "aa43b2dd-0e7c-4fd6-bba2-a1a648d9ae51",
-            "number": "88",
-            "name": "TE, LB",
-            "grade": "",
-            "position": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/athletes/wyatt-west/?careerid=r83g3ksd0duo8",
-            "height": "Wyatt West",
-            "weight": "170 lb",
-            "profile": ""
-          }
-        ]
-      },
-      "stats": {
-        "source": "https://www.maxpreps.com/ok/spiro/spiro-bulldogs/football/stats/",
-        "checkedAt": "2026-10-11T22:50:23.121Z",
-        "status": "not-published",
-        "tables": [],
-        "games": null
-      }
-    },
     "Heavener": {
       "base": "https://www.maxpreps.com/ok/heavener/heavener-wolves/football/",
       "schedule": {
         "school": "Heavener",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/heavener/heavener-wolves/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -11804,7 +11901,7 @@
             "profile": "https://www.maxpreps.com/ok/heavener/heavener-wolves/athletes/anthony-bernal/?careerid=95j54igriba44"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": {
@@ -11821,7 +11918,7 @@
         "school": "Chisholm",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/enid/chisholm-longhorns/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -12446,7 +12543,7 @@
             "profile": "https://www.maxpreps.com/ok/enid/chisholm-longhorns/football/roster/"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": {
@@ -14589,7 +14686,7 @@
         "school": "Hugo",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/hugo/hugo-buffaloes/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -15258,7 +15355,7 @@
             "profile": "https://www.maxpreps.com/ok/hugo/hugo-buffaloes/athletes/team-sacked/?careerid=2ufcvrvhrdh55"
           }
         ],
-        "attemptedAt": "2026-11-29T21:48:47.208Z",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
         "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": {
@@ -17926,7 +18023,7 @@
         "school": "Roland",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/roland/roland-rangers/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -18101,7 +18198,7 @@
       },
       "roster": {
         "source": "https://www.maxpreps.com/ok/roland/roland-rangers/football/roster/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "players": [
           {
@@ -18390,7 +18487,7 @@
         "school": "Cascia Hall",
         "season": "2026-27",
         "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/schedule/",
-        "checkedAt": "2026-11-29T21:48:47.208Z",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
         "status": "ok",
         "events": [
           {
@@ -18608,29 +18705,29 @@
             "opponent": "Lincoln Christian",
             "opponentBase": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/",
             "mascot": "Bulldogs",
-            "site": "Neutral (verify)",
+            "site": "Away",
             "district": false,
-            "result": "",
-            "score": null,
-            "opponentScore": null,
-            "status": "scheduled",
+            "result": "L 28-3",
+            "score": 3,
+            "opponentScore": 28,
+            "status": "completed",
             "url": "https://www.maxpreps.com/ok/football/game/cascia-hall-tulsa-vs-lincoln-christian-tulsa/12-4-2026/?c=40a1bec3-649f-4294-96c0-b17ec82e3840",
             "kind": "Game"
           }
         ],
-        "record": "12-0",
+        "record": "12-1",
         "districtRecord": "7-0",
         "districtPlace": "1st",
         "districtName": "2A-I District 1",
-        "pointsFor": 507,
-        "pointsAgainst": 96,
-        "streak": "12W",
+        "pointsFor": 510,
+        "pointsAgainst": 124,
+        "streak": "1L",
         "mascot": "Commandos"
       },
       "roster": {
-        "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/roster/print/?print=1",
+        "source": "https://www.maxpreps.com/ok/tulsa/cascia-hall-commandos/football/roster/",
         "checkedAt": "2026-12-02T02:14:05.589Z",
-        "status": "ok",
+        "status": "error",
         "players": [
           {
             "sourceId": "cascia-maxpreps-0",
@@ -18965,7 +19062,9 @@
             "height": "6'1\"",
             "weight": "165 lbs"
           }
-        ]
+        ],
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
+        "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
       },
       "stats": {
         "source": "https://brokestes.github.io/lincoln-christian-broadcast-desk/cascia-research.html",
@@ -19826,13 +19925,269 @@
           }
         ]
       }
+    },
+    "Washington": {
+      "base": "https://www.maxpreps.com/ok/washington/washington-warriors/football/",
+      "schedule": {
+        "school": "Washington",
+        "season": "2026-27",
+        "source": "https://www.maxpreps.com/ok/washington/washington-warriors/football/schedule/",
+        "checkedAt": "2026-12-06T21:56:11.920Z",
+        "status": "ok",
+        "events": [
+          {
+            "id": "187fe326-1fb4-45de-8931-db036461b2fd",
+            "date": "2026-08-28",
+            "time": "19:00",
+            "opponent": "Perkins-Tryon",
+            "opponentBase": "https://www.maxpreps.com/ok/perkins/perkins-tryon-demons/football/",
+            "mascot": "Demons",
+            "site": "Away",
+            "district": false,
+            "result": "W 34-0",
+            "score": 34,
+            "opponentScore": 0,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/perkins-tryon-vs-washington/8-28-2026/?c=187fe326-1fb4-45de-8931-db036461b2fd",
+            "kind": "Game"
+          },
+          {
+            "id": "5ff5623c-eef6-451f-a8cb-4f5860c632a2",
+            "date": "2026-09-04",
+            "time": "19:00",
+            "opponent": "Sulphur",
+            "opponentBase": "https://www.maxpreps.com/ok/sulphur/sulphur-bulldogs/football/",
+            "mascot": "Bulldogs",
+            "site": "Away",
+            "district": false,
+            "result": "L 28-27",
+            "score": 27,
+            "opponentScore": 28,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/sulphur-vs-washington/9-4-2026/?c=5ff5623c-eef6-451f-a8cb-4f5860c632a2",
+            "kind": "Game"
+          },
+          {
+            "id": "437b7e90-d42c-4a6b-9c3b-fbb13d77d3b0",
+            "date": "2026-09-11",
+            "time": "19:00",
+            "opponent": "Purcell",
+            "opponentBase": "https://www.maxpreps.com/ok/purcell/purcell-dragons/football/",
+            "mascot": "Dragons",
+            "site": "Home",
+            "district": false,
+            "result": "W 55-7",
+            "score": 55,
+            "opponentScore": 7,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/purcell-vs-washington/9-11-2026/?c=437b7e90-d42c-4a6b-9c3b-fbb13d77d3b0",
+            "kind": "Game"
+          },
+          {
+            "id": "1e54fb8c-4139-4cab-83ee-50c8bffaf252",
+            "date": "2026-09-25",
+            "time": "19:00",
+            "opponent": "Little Axe",
+            "opponentBase": "https://www.maxpreps.com/ok/norman/little-axe-indians/football/",
+            "mascot": "Indians",
+            "site": "Away",
+            "district": true,
+            "result": "W 45-0",
+            "score": 45,
+            "opponentScore": 0,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/little-axe-norman-vs-washington/9-25-2026/?c=1e54fb8c-4139-4cab-83ee-50c8bffaf252",
+            "kind": "Game"
+          },
+          {
+            "id": "5b216a05-6a58-403a-b6aa-ec6eb466c296",
+            "date": "2026-10-02",
+            "time": "19:00",
+            "opponent": "Dickson",
+            "opponentBase": "https://www.maxpreps.com/ok/ardmore/dickson-comets/football/",
+            "mascot": "Comets",
+            "site": "Home",
+            "district": true,
+            "result": "W 43-13",
+            "score": 43,
+            "opponentScore": 13,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/dickson-ardmore-vs-washington/10-2-2026/?c=5b216a05-6a58-403a-b6aa-ec6eb466c296",
+            "kind": "Game"
+          },
+          {
+            "id": "d9df9f44-01b3-4a7e-8671-69324622e367",
+            "date": "2026-10-08",
+            "time": "19:00",
+            "opponent": "Casady",
+            "opponentBase": "https://www.maxpreps.com/ok/oklahoma-city/casady-cyclones/football/",
+            "mascot": "Cyclones",
+            "site": "Away",
+            "district": true,
+            "result": "W 55-10",
+            "score": 55,
+            "opponentScore": 10,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/casady-oklahoma-city-vs-washington/10-8-2026/?c=d9df9f44-01b3-4a7e-8671-69324622e367",
+            "kind": "Game"
+          },
+          {
+            "id": "4f1178d2-e98d-4083-aa09-21eed706e09c",
+            "date": "2026-10-15",
+            "time": "19:00",
+            "opponent": "Anadarko",
+            "opponentBase": "https://www.maxpreps.com/ok/anadarko/anadarko-warriors/football/",
+            "mascot": "Warriors",
+            "site": "Home",
+            "district": true,
+            "result": "W 48-6",
+            "score": 48,
+            "opponentScore": 6,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/anadarko-vs-washington/10-15-2026/?c=4f1178d2-e98d-4083-aa09-21eed706e09c",
+            "kind": "Game"
+          },
+          {
+            "id": "eeaa223c-136d-4475-9758-a0ddd3ef8065",
+            "date": "2026-10-23",
+            "time": "19:00",
+            "opponent": "Crossings Christian",
+            "opponentBase": "https://www.maxpreps.com/ok/oklahoma-city/crossings-christian-knights/football/",
+            "mascot": "Knights",
+            "site": "Home",
+            "district": true,
+            "result": "W 57-7",
+            "score": 57,
+            "opponentScore": 7,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/crossings-christian-oklahoma-city-vs-washington/10-23-2026/?c=eeaa223c-136d-4475-9758-a0ddd3ef8065",
+            "kind": "Game"
+          },
+          {
+            "id": "3fad2716-8fc8-470e-b15a-9b40d1209ed7",
+            "date": "2026-10-30",
+            "time": "19:00",
+            "opponent": "Lindsay",
+            "opponentBase": "https://www.maxpreps.com/ok/lindsay/lindsay-leopards/football/",
+            "mascot": "Leopards",
+            "site": "Away",
+            "district": true,
+            "result": "W 48-0",
+            "score": 48,
+            "opponentScore": 0,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/lindsay-vs-washington/10-30-2026/?c=3fad2716-8fc8-470e-b15a-9b40d1209ed7",
+            "kind": "Game"
+          },
+          {
+            "id": "3055bd84-179d-4c59-bacb-3e76bf03c55f",
+            "date": "2026-11-06",
+            "time": "19:00",
+            "opponent": "Chandler",
+            "opponentBase": "https://www.maxpreps.com/ok/chandler/chandler-lions/football/",
+            "mascot": "Lions",
+            "site": "Home",
+            "district": true,
+            "result": "W 63-0",
+            "score": 63,
+            "opponentScore": 0,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/chandler-vs-washington/11-6-2026/?c=3055bd84-179d-4c59-bacb-3e76bf03c55f",
+            "kind": "Game"
+          },
+          {
+            "id": "181137ee-4276-41fa-bcdf-6f6a488c0e2c",
+            "date": "2026-11-13",
+            "time": "19:00",
+            "opponent": "Dewey",
+            "opponentBase": "https://www.maxpreps.com/ok/dewey/dewey-bulldoggers/football/",
+            "mascot": "Bulldoggers",
+            "site": "Home",
+            "district": false,
+            "result": "W 62-8",
+            "score": 62,
+            "opponentScore": 8,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/dewey-vs-washington/11-13-2026/?c=181137ee-4276-41fa-bcdf-6f6a488c0e2c",
+            "kind": "Game"
+          },
+          {
+            "id": "8378b267-6e2a-4043-bb82-613d60f6c129",
+            "date": "2026-11-20",
+            "time": "19:00",
+            "opponent": "Sequoyah",
+            "opponentBase": "https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/football/",
+            "mascot": "Indians",
+            "site": "Home",
+            "district": false,
+            "result": "W 55-29",
+            "score": 55,
+            "opponentScore": 29,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/sequoyah-tahlequah-vs-washington/11-20-2026/?c=8378b267-6e2a-4043-bb82-613d60f6c129",
+            "kind": "Game"
+          },
+          {
+            "id": "eda33b71-47ba-4f00-aecc-186c20b15959",
+            "date": "2026-12-04",
+            "time": "19:00",
+            "opponent": "Kiefer",
+            "opponentBase": "https://www.maxpreps.com/ok/kiefer/kiefer-trojans/football/",
+            "mascot": "Trojans",
+            "site": "Home",
+            "district": false,
+            "result": "W 56-20",
+            "score": 56,
+            "opponentScore": 20,
+            "status": "completed",
+            "url": "https://www.maxpreps.com/ok/football/game/kiefer-vs-washington/12-4-2026/?c=eda33b71-47ba-4f00-aecc-186c20b15959",
+            "kind": "Game"
+          },
+          {
+            "id": "98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
+            "date": "2026-12-12",
+            "time": "12:00",
+            "opponent": "Lincoln Christian",
+            "opponentBase": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/football/",
+            "mascot": "Bulldogs",
+            "site": "Home",
+            "district": false,
+            "result": "",
+            "score": null,
+            "opponentScore": null,
+            "status": "scheduled",
+            "url": "https://www.maxpreps.com/ok/football/game/lincoln-christian-tulsa-vs-washington/12-12-2026/?c=98c075f9-6f36-4a0b-9a0b-cc0853d2cc89",
+            "kind": "Game"
+          }
+        ],
+        "record": "12-1",
+        "districtRecord": "7-0",
+        "districtPlace": "1st",
+        "districtName": "2A-I District 2",
+        "pointsFor": 648,
+        "pointsAgainst": 128,
+        "streak": "11W",
+        "mascot": "Warriors"
+      },
+      "roster": {
+        "source": "https://www.maxpreps.com/ok/washington/washington-warriors/football/roster/",
+        "status": "error",
+        "attemptedAt": "2026-12-06T21:56:11.920Z",
+        "warning": "Source could not be refreshed. Last successful data retained; do not treat its timestamp as a new verification."
+      },
+      "stats": null
     }
   },
   "news": {
     "source": "https://lcssports.com/sports/football",
-    "checkedAt": "2026-11-29T21:48:47.208Z",
+    "checkedAt": "2026-12-06T21:56:11.920Z",
     "status": "ok",
     "articles": [
+      {
+        "title": "SEMIFINAL PREVIEW: No. 1 Lincoln Meets No. 3 Cascia Hall for First Time Ever With Title Berth at Stake",
+        "url": "https://lcssports.com/news/2026/12/2/football-semifinal-preview-no-1-lincoln-and-no-3-cascia-hall-meet-for-first-time-ever-with-title-berth-on-the-line.aspx",
+        "date": "2026-12-02"
+      },
       {
         "title": "No. 1 Lincoln Heads to 9th Straight State Semifinal After Dominant 49-3 Win Over Chisholm",
         "url": "https://lcssports.com/news/2026/11/24/football-no-1-lincoln-heads-to-9th-straight-state-semifinal-after-dominant-49-3-win-over-chisholm.aspx",
@@ -19847,14 +20202,9 @@
         "title": "No. 1 Bulldogs Roll From Start to Finish in 63-6 Playoff Win Over Sequoyah Claremore",
         "url": "https://lcssports.com/news/2026/11/17/football-no-1-bulldogs-roll-from-start-to-finish-in-63-6-playoff-win-over-sequoyah-claremore.aspx",
         "date": "2026-11-17"
-      },
-      {
-        "title": "ROUND 1 PREVIEW: Bulldogs Begin Chase for 4th Straight Gold Ball in Round 1 Tonight",
-        "url": "https://lcssports.com/news/2026/11/13/football-round-1-preview-bulldogs-begin-chase-for-4th-straight-gold-ball-in-round-1-tonight.aspx",
-        "date": "2026-11-13"
       }
     ]
   },
-  "failures": 9,
+  "failures": 10,
   "mode": "public-data-only"
 }
