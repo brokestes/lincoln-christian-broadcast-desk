@@ -763,7 +763,7 @@
       return (Number(an)-Number(bn)) || a.name.localeCompare(b.name);
     });
     var hint=document.getElementById('printPreviewHint');
-    if(hint) hint.textContent='Full Lincoln roster, matchup notes, and roomy team scoring boxes by quarter.';
+    if(hint) hint.textContent='Full Lincoln roster, matchup notes, and four running-score columns by quarter.';
     var timeText=String(game.time || 'Time TBD');
     if (/^\d{1,2}:\d{2}$/.test(timeText)) {
       var parts=timeText.split(':'), hour=Number(parts[0]);
@@ -774,10 +774,14 @@
       return !/ROSTER GAP|ROSTER ·|SCHEDULE ·|STATS STATUS|DEC\. 8 AT METRO|Archive coverage/i.test(x.text);
     }).slice(0,8);
     var rows=roster.map(function(p){return '<div class="bb-roster-item"><b>'+html(p.number || '—')+'</b><span>'+html(p.name)+'</span></div>';}).join('');
+    var rosterMarkup='<section class="bb-full-roster"><h2>Lincoln Christian roster</h2><p class="bb-roster-note">Roster and jersey numbers subject to game-day confirmation. A dash means the number is unconfirmed.</p><div class="bb-roster-columns">'+(rows || 'Roster not yet available.')+'</div></section>';
+    var girls=state.activeSport==='girls-basketball';
+    var quarterMarkup=girls
+      ? '<section class="bb-running-score"><h2>Running score by quarter</h2><p>Lincoln Christian vs '+html(game.opponent)+'</p><table><thead><tr><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>'
+      : '<section class="bb-quarter-grid"><h2>Team scoring by quarter</h2><table><thead><tr><th>Lincoln Christian vs '+html(game.opponent)+'</th><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><th>Lincoln Christian</th><td></td><td></td><td></td><td></td></tr><tr><th>'+html(game.opponent)+'</th><td></td><td></td><td></td><td></td></tr></tbody></table></section>';
     document.getElementById('printSheet').innerHTML=
       '<article class="basketball-print-sheet"><header><div><p class="print-kicker">LINCOLN CHRISTIAN BASKETBALL</p><h1>Lincoln Christian vs '+html(game.opponent)+'</h1><p>'+html(formatFullDate(game.date))+' · '+html(timeText)+' · '+html(game.venue || game.site || 'Site TBD')+'</p></div><strong>'+html(sportLabels[state.activeSport].toUpperCase())+' GAME SHEET</strong></header>'+
-      '<section class="bb-full-roster"><h2>Lincoln Christian roster</h2><p class="bb-roster-note">Roster and jersey numbers subject to game-day confirmation. A dash means the number is unconfirmed.</p><div class="bb-roster-columns">'+(rows || 'Roster not yet available.')+'</div></section>'+
-      '<section class="bb-quarter-grid"><h2>Team scoring by quarter</h2><table><thead><tr><th>Lincoln Christian vs '+html(game.opponent)+'</th><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><th>Lincoln Christian</th><td></td><td></td><td></td><td></td></tr><tr><th>'+html(game.opponent)+'</th><td></td><td></td><td></td><td></td></tr></tbody></table></section>'+
+      (girls ? '<div class="bb-girls-score-layout">'+rosterMarkup+quarterMarkup+'</div>' : rosterMarkup+quarterMarkup)+
       (notes.length?'<section class="bb-game-notes"><h2>Game notes</h2><ul>'+notes.map(function(n){return '<li>'+html(n.text)+'</li>';}).join('')+'</ul></section>':'')+
       '<footer>Confirm rosters, jersey numbers and game details before air.</footer></article>';
     return true;

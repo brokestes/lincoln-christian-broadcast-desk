@@ -69,7 +69,7 @@
       if(girls) {
         var lcs='https://lcssports.com/news/2026/4/29/girls-basketball-after-back-to-back-titles-postseason-honors-roll-in-for-bulldog-girls.aspx';
         result.lincolnStory.push(entry('PROGRAM · Coach Melody Stewart’s Bulldogs went 29–2 and won a second consecutive Class 4A title in 2025–26.',lcs,'Official season recap · Apr. 29, 2026','Lincoln athletics'));
-        result.lincolnStory.push(entry('RETURNING PRODUCTION · 2025–26: Azariah Woodruff averaged 9.1 points, Jayla Albert 8.1, Niya Willoby 7.2, Laine Dooley 5.3 and Ivey Wheeler 4.1. Prior-season averages, not 2026–27 stats.',lcs,'2025–26 season recap','Lincoln athletics'));
+        result.lincolnStory.push(entry('RETURNING PRODUCTION · 2025–26: Azariah Woodruff averaged 9.1 points, Jayla Albert 8.1, Niya Willoby 7.2 and Ivey Wheeler 4.1. Prior-season averages, not 2026–27 stats.',lcs,'2025–26 season recap','Lincoln athletics'));
         result.lincolnStory.push(entry('NEW ROLES · Graduated seniors Maddi Stewart (13.9 PPG), Alexis Leyva (9.6 PPG, 4.9 APG) and Kayli Atkinson (6.6 PPG) helped lead the title run. Who fills their scoring and leadership roles?',lcs,'2025–26 season recap','Lincoln athletics'));
         result.opponentStory.push(entry('COACHING · Rachel Skalnik was listed as Metro’s girls coach on its 2025–26 OSSAA team page; confirm current coach before air.','https://www.ossaarankings.com/Default.aspx?sel=ssch&t=169029','2025–26 listing','OSSAA Rankings'));
       } else {

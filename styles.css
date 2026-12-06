@@ -540,3 +540,19 @@ tr:hover td { background: #fffafb; }
   .basketball-print-sheet .bb-game-notes ul { margin: 4px 0; padding-left: 17px; }
   .basketball-print-sheet .bb-game-notes li { margin: 3px 0; font-size: 8pt; break-inside: avoid; }
 }
+/* Girls' basketball: full roster beside four tall running-score columns. */
+.bb-girls-score-layout { display: grid; grid-template-columns: 36% 1fr; gap: 14px; align-items: stretch; }
+.bb-girls-score-layout .bb-roster-columns { display: block; }
+.bb-girls-score-layout .bb-roster-item { display: grid; grid-template-columns: 26px 1fr; }
+.bb-running-score { display: flex; flex-direction: column; min-width: 0; padding: 8px 0; }
+.bb-running-score h2, .bb-running-score p { margin: 0 0 4px; }
+.bb-running-score p { font-size: 8pt; }
+.bb-running-score table { width: 100%; table-layout: fixed; border-collapse: collapse; flex: 1; }
+.bb-running-score th, .bb-running-score td { border: 1px solid #222; text-align: center; }
+.bb-running-score th { height: 22px; font-size: 9pt; }
+.bb-running-score td { height: 5.55in; vertical-align: top; }
+@media print {
+  .basketball-print-sheet .bb-girls-score-layout { break-inside: avoid; }
+  .basketball-print-sheet .bb-girls-score-layout .bb-roster-columns { display: block; }
+  .basketball-print-sheet .bb-girls-score-layout .bb-roster-item { padding: 3px 2px; }
+}
