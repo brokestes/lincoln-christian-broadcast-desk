@@ -18,6 +18,10 @@ window.LCChampionship=(function(){
     if(feed.officialSchedule&&semi&&!feed.officialSchedule.events.some(function(e){return e.date===semi.date&&/^cascia hall/i.test(e.opponent||'');}))feed.officialSchedule.events.push(Object.assign({},semi,{sourceId:'cascia-20261204',sport:'football'}));
     var existing=feed.teams.Washington;if(!existing)feed.teams.Washington=clone(fallback);else ['schedule','roster','stats'].forEach(function(k){var old=existing[k],manual=fallback[k],oldStamp=k==='stats'?old&&old.updatedAt:old&&old.checkedAt,manualStamp=k==='stats'?manual.updatedAt:manual.checkedAt;if(!old||old.status!=='ok'||!oldStamp||new Date(oldStamp)<new Date(manualStamp))existing[k]=clone(manual);});
     Object.keys(currentStats).forEach(function(name){var team=feed.teams[name],incoming=currentStats[name],old=team&&team.stats;if(team&&(!old||old.status!=='ok'||!old.updatedAt||new Date(old.updatedAt)<=new Date(incoming.updatedAt)))team.stats=clone(incoming);});
+    // Forfeits can be included in provider team GP even though they were not played.
+    var completed=(lincoln.events||[]).filter(function(e){return e.status==='completed'&&!e.publishedAward;}).length;
+    var ls=feed.teams['Lincoln Christian'].stats;
+    if(ls&&completed&&ls.tables)ls.tables.forEach(function(t){var gi=t.headers.indexOf('GP');if(gi>=0&&t.total&&Number(t.total[gi])>completed)t.headers.forEach(function(h,i){if(h.toUpperCase().slice(-2)==='/G')t.total[i]='';});});
     var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     if(today<=fixture.date&&(!feed.target||!feed.target.date||feed.target.date<fixture.date))feed.target={date:fixture.date,opponent:fixture.opponent,time:fixture.time,site:fixture.site,source:matchup};
     return feed;
