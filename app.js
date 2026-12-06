@@ -315,7 +315,7 @@
     if (state.activeSport !== 'football') {
       var basketballFeed = currentSportData().basketballStats;
       var basketballMessage = basketballFeed && !Number(basketballFeed.games)
-        ? 'Full Lincoln roster and large team score tally boxes for each quarter. Confirm roster and jersey numbers on game day.'
+        ? 'Lincoln and opponent season stats, the full Lincoln roster, and running-score columns below. Confirm the roster and jersey numbers on game day.'
         : 'Full Lincoln roster and large team score tally boxes for each quarter.';
       document.getElementById('printOptions').innerHTML = '<p class="source-note">'+html(basketballMessage)+'</p>';
       return;
@@ -756,33 +756,28 @@
     reader.readAsText(file);
   }
   function renderBasketballPrintSheet(game) {
-    var roster = (currentSportData().roster || []).slice();
-    roster.sort(function(a,b) {
-      var an=String(a.number || '').trim(), bn=String(b.number || '').trim();
-      if (!an && bn) return 1; if (an && !bn) return -1;
-      return (Number(an)-Number(bn)) || a.name.localeCompare(b.name);
+    var data=currentSportData(), feed=data.basketballStats || {}, team=feed.team || {}, t=team.totals || {}, a=team.averages || {};
+    var roster=(data.roster || []).slice();
+    roster.sort(function(x,y) {
+      var xn=String(x.number || '').trim(), yn=String(y.number || '').trim();
+      if (!xn && yn) return 1; if (xn && !yn) return -1;
+      return (Number(xn)-Number(yn)) || x.name.localeCompare(y.name);
     });
     var hint=document.getElementById('printPreviewHint');
-    if(hint) hint.textContent='Full Lincoln roster, matchup notes, and four running-score columns by quarter.';
+    if(hint) hint.textContent='Lincoln and opponent season stats, full Lincoln roster, and running-score columns.';
     var timeText=String(game.time || 'Time TBD');
     if (/^\d{1,2}:\d{2}$/.test(timeText)) {
       var parts=timeText.split(':'), hour=Number(parts[0]);
       timeText=((hour%12)||12)+':'+parts[1]+(hour>=12?' PM':' AM');
     }
-    var facts=window.LincolnPrep ? window.LincolnPrep.facts(state.activeSport,game) : {};
-    var notes=(facts.lincolnStory||[]).concat(facts.opponentStory||[],facts.keys||[]).filter(function(x){
-      return !/ROSTER GAP|ROSTER ·|SCHEDULE ·|STATS STATUS|DEC\. 8 AT METRO|Archive coverage/i.test(x.text);
-    }).slice(0,8);
-    var rows=roster.map(function(p){return '<div class="bb-roster-item"><b>'+html(p.number || '—')+'</b><span>'+html(p.name)+'</span></div>';}).join('');
-    var rosterMarkup='<section class="bb-full-roster"><h2>Lincoln Christian roster</h2><p class="bb-roster-note">Roster and jersey numbers subject to game-day confirmation. A dash means the number is unconfirmed.</p><div class="bb-roster-columns">'+(rows || 'Roster not yet available.')+'</div></section>';
-    var girls=state.activeSport==='girls-basketball';
-    var quarterMarkup=girls
-      ? '<section class="bb-running-score"><h2>Running score by quarter</h2><p>Lincoln Christian vs '+html(game.opponent)+'</p><table><thead><tr><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>'
-      : '<section class="bb-quarter-grid"><h2>Team scoring by quarter</h2><table><thead><tr><th>Lincoln Christian vs '+html(game.opponent)+'</th><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><th>Lincoln Christian</th><td></td><td></td><td></td><td></td></tr><tr><th>'+html(game.opponent)+'</th><td></td><td></td><td></td><td></td></tr></tbody></table></section>';
+    function v(x){return x === undefined || x === null || x === "" ? "—" : html(x);}
+    var rows=roster.map(function(p){return '<div class="bb-roster-item"><b>'+v(p.number)+'</b><span>'+html(p.name)+'</span></div>';}).join('');
     document.getElementById('printSheet').innerHTML=
       '<article class="basketball-print-sheet"><header><div><p class="print-kicker">LINCOLN CHRISTIAN BASKETBALL</p><h1>Lincoln Christian vs '+html(game.opponent)+'</h1><p>'+html(formatFullDate(game.date))+' · '+html(timeText)+' · '+html(game.venue || game.site || 'Site TBD')+'</p></div><strong>'+html(sportLabels[state.activeSport].toUpperCase())+' GAME SHEET</strong></header>'+
-      (girls ? '<div class="bb-girls-score-layout">'+rosterMarkup+quarterMarkup+'</div>' : rosterMarkup+quarterMarkup)+
-      (notes.length?'<section class="bb-game-notes"><h2>Game notes</h2><ul>'+notes.map(function(n){return '<li>'+html(n.text)+'</li>';}).join('')+'</ul></section>':'')+
+      '<section class="bb-print-team"><h2>Lincoln season · '+html(feed.games)+' recorded game'+(feed.games===1?'':'s')+'</h2><p><b>PTS</b> '+v(t.pf)+' · '+v(a.ppg)+' PPG &nbsp; <b>OPP PTS</b> '+v(t.pa)+' · '+v(a.papg)+' PAPG &nbsp; <b>FG</b> '+v(t.fgm)+'/'+v(t.fga)+' ('+v(a.fgPct)+') &nbsp; <b>3PT</b> '+v(t.threeM)+'/'+v(t.threeA)+' ('+v(a.threePct)+') &nbsp; <b>FT</b> '+v(t.ftm)+'/'+v(t.fta)+' ('+v(a.ftPct)+')<br><b>REB</b> '+v(t.reb)+' · '+v(a.reb)+' /G &nbsp; <b>AST</b> '+v(t.ast)+' · '+v(a.ast)+' /G &nbsp; <b>TO</b> '+v(t.turnovers)+' · '+v(a.turnovers)+' /G &nbsp; <b>STL</b> '+v(t.steals)+' · <b>BLK</b> '+v(t.blocks)+' · <b>CHG</b> '+v(t.charges)+'</p></section>'+
+      '<section class="bb-print-opponent"><b>'+html(game.opponent)+' season</b> · PPG ______ · PAPG ______ · FG% ______ · 3PT% ______ · FT% ______ · REB/G ______ · TO/G ______</section>'+
+      '<section class="bb-full-roster"><h2>Lincoln Christian roster</h2><p class="bb-roster-note">Roster and jersey numbers subject to game-day confirmation. A dash means the number is unconfirmed.</p><div class="bb-roster-columns">'+(rows || 'Roster not yet available.')+'</div></section>'+
+      '<section class="bb-running-score"><h2>Running score by quarter</h2><p>Lincoln Christian vs '+html(game.opponent)+'</p><table><thead><tr><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>'+
       '<footer>Confirm rosters, jersey numbers and game details before air.</footer></article>';
     return true;
   }

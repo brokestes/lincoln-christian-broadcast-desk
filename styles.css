@@ -556,3 +556,15 @@ tr:hover td { background: #fffafb; }
   .basketball-print-sheet .bb-girls-score-layout .bb-roster-columns { display: block; }
   .basketball-print-sheet .bb-girls-score-layout .bb-roster-item { padding: 3px 2px; }
 }
+
+/* Basketball packet: original season-stat blocks, single roster, running score below. */
+.basketball-print-sheet .bb-roster-columns { display: block; }
+.basketball-print-sheet .bb-roster-item { display: grid; grid-template-columns: 28px 1fr; }
+.basketball-print-sheet .bb-running-score { display: block; clear: both; }
+.basketball-print-sheet .bb-running-score td { height: 3.15in; }
+@media print {
+  .basketball-print-sheet .bb-roster-columns { display: block; }
+  .basketball-print-sheet .bb-roster-item { padding: 1px 2px; line-height: 1.1; }
+  .basketball-print-sheet .bb-running-score { break-inside: avoid; }
+  .basketball-print-sheet .bb-running-score td { height: 3.15in; }
+}
