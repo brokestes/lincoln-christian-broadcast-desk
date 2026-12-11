@@ -79,6 +79,25 @@
         "checkedAt": "2026-12-02T02:16:46.764Z",
         "note": "MaxPreps final; official school calendar does not list a result."
       }
+    },
+    {
+      "sport": "girls-basketball",
+      "date": "2026-12-08",
+      "opponent": "Metro Christian",
+      "opponentNames": [
+        "Metro Christian",
+        "Metro Christian Patriots"
+      ],
+      "status": "completed",
+      "confirmedAt": "2026-12-11T22:27:57.240Z",
+      "provenance": "MaxPreps girls varsity final",
+      "note": "School calendar has not yet posted the result.",
+      "publishedResult": {
+        "result": "W, 70-27",
+        "source": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/basketball/girls/schedule/",
+        "checkedAt": "2026-12-11T22:27:57.240Z",
+        "note": "MaxPreps girls varsity final; Lincoln calendar was blank at the check."
+      }
     }
   ]
 }
