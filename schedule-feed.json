@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-11T05:56:45.071Z",
+  "generatedAt": "2026-12-11T22:28:13.885Z",
   "sports": {
     "football": {
       "source": "https://lcssports.com/sports/football/schedule",
@@ -564,7 +564,7 @@
     "girls-basketball": {
       "source": "https://lcssports.com/sports/womens-basketball/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-11T05:56:45.071Z",
+      "checkedAt": "2026-12-11T22:28:13.885Z",
       "status": "ok",
       "events": [
         {
@@ -605,9 +605,21 @@
           "site": "Away",
           "venue": "Tulsa, OK",
           "district": false,
-          "result": "",
+          "result": "W, 70-27",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "providerStatus": "scheduled",
+          "confirmedUpdate": {
+            "status": "completed",
+            "confirmedAt": "2026-12-11T22:28:13.885Z",
+            "provenance": "MaxPreps girls varsity final",
+            "note": "School calendar has not posted the result."
+          },
+          "resultProvenance": {
+            "source": "https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/basketball/girls/schedule/",
+            "checkedAt": "2026-12-11T22:28:13.885Z",
+            "note": "MaxPreps girls varsity final; Lincoln calendar was blank at the check."
+          }
         },
         {
           "id": "official-girls-basketball-5928",
