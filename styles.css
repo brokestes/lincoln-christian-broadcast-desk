@@ -571,3 +571,18 @@ tr:hover td { background: #fffafb; }
 
 /* Basketball game selector */
 .basketball-game-filter{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:1rem 0;color:var(--muted);font-size:.8rem;font-weight:700}.basketball-game-filter select{min-width:14rem;max-width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:7px;background:#fff;color:#222;font:inherit}
+
+/* Player stats on printed basketball sheets */
+.basketball-print-sheet .bb-print-player-stats{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt}
+.basketball-print-sheet .bb-print-player-stats th,.basketball-print-sheet .bb-print-player-stats td{border-bottom:1px solid #bbb;padding:2px 3px;text-align:center}
+.basketball-print-sheet .bb-print-player-stats th:nth-child(1){width:5%}
+.basketball-print-sheet .bb-print-player-stats th:nth-child(2){width:30%;text-align:left}
+.basketball-print-sheet .bb-print-player-stats .bb-player-name{text-align:left;white-space:nowrap}
+.basketball-print-sheet .bb-print-opponent p{margin:2px 0;font-size:8pt}
+.basketball-print-sheet .bb-opponent-page{margin-top:12px}
+@media print{
+ .basketball-print-sheet .bb-print-player-stats th,.basketball-print-sheet .bb-print-player-stats td{padding:1px 3px;font-size:7.5pt}
+ .basketball-print-sheet .bb-running-score td{height:2.6in}
+ .basketball-print-sheet .bb-opponent-page{break-before:page;margin-top:0}
+ .basketball-print-sheet .bb-opponent-page tr{break-inside:avoid}
+}
