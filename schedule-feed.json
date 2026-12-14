@@ -83,13 +83,19 @@
           "sport": "girls-basketball",
           "date": "2026-12-11",
           "time": "",
-          "opponent": "TBA",
+          "opponent": "Dale Pirates",
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
           "result": "",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "confirmedUpdate": {
+            "status": "completed",
+            "confirmedAt": "2026-12-14",
+            "provenance": "MaxPreps and Prep Girls Hoops",
+            "note": "Lincoln won; reported finals conflict: 75-43 versus 75-41. Confirm score."
+          }
         },
         {
           "id": "official-girls-basketball-5930",
@@ -97,13 +103,24 @@
           "sport": "girls-basketball",
           "date": "2026-12-12",
           "time": "",
-          "opponent": "TBA",
+          "opponent": "Washington Warriors",
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
-          "result": "",
+          "result": "L, 51-68",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "confirmedUpdate": {
+            "status": "completed",
+            "confirmedAt": "2026-12-14",
+            "provenance": "MaxPreps final",
+            "note": "Dale tournament final; school calendar had not yet posted the result."
+          },
+          "resultProvenance": {
+            "source": "https://www.maxpreps.com/news/JV4iAnSHxk2TOOK9pUp2oA/basketball-recap-lincoln-christians-undefeated-season-over-after-three-games.htm",
+            "checkedAt": "2026-12-14",
+            "note": "MaxPreps final."
+          }
         },
         {
           "id": "official-girls-basketball-5613",
