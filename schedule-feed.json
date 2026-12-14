@@ -69,13 +69,18 @@
           "sport": "girls-basketball",
           "date": "2026-12-10",
           "time": "",
-          "opponent": "TBA",
+          "opponent": "Dale JV",
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
-          "result": "",
+          "result": "W, 96-17",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "resultProvenance": {
+            "source": "https://www.hudl.com/reports/teams/162299/stats",
+            "checkedAt": "2026-12-14",
+            "note": "Hudl tagged score 96–17 matches Skordle's Dec. 10 Dale JV listing; Hudl's game selector incorrectly labels this entry as Dec. 11 Dale 75–43. Confirm official classification."
+          }
         },
         {
           "id": "official-girls-basketball-5929",
