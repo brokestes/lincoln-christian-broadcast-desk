@@ -181,7 +181,7 @@
       feed.roster.forEach(function (entry) {
         var match = existing.find(function (p) { return p.name.toLowerCase() === entry.name.toLowerCase(); });
         if (match) {
-          if (sport === "girls-basketball" && entry.name === "Reese Nelson") match.number = "5";
+          match.number = entry.number;
           ["number","name","grade","position","source"].forEach(function (key) { if (entry[key] && !match[key]) match[key] = entry[key]; });
         } else {
           existing.push(Object.assign({ note:"", spotlight:false }, entry));
@@ -222,6 +222,10 @@
     if (rosterTeam === "opponent" && g) { if (!Array.isArray(g.opponentRoster)) g.opponentRoster = []; return g.opponentRoster; }
     return currentSportData().roster;
   }
+  function broadcastRoster() {
+    var roster=visibleRoster(), names=window.LincolnHudlNames && window.LincolnHudlNames[state.activeSport];
+    return rosterTeam !== 'lincoln' || !names ? roster : roster.filter(function(p){return names.indexOf(String(p.name || '').toLowerCase()) >= 0;});
+  }
   function findPlayer(id) { return visibleRoster().find(function (p) { return p.id === id; }); }
   function keyPlayersFirst(roster) {
     return roster.slice().sort(function(a,b){return Number(!!b.spotlight)-Number(!!a.spotlight);});
@@ -250,7 +254,7 @@
     }
     if (state.activeSport !== 'football' && rosterTeam === 'lincoln') {
       var basketballCheck = currentSportData().basketballCheck;
-      message = 'Lincoln basketball player list: ' + visibleRoster().length + ' names imported from the authenticated Hudl player list. This is not an official Lincoln Christian roster release, and no heights, grades, positions, or player stats are assumed. Confirm with Lincoln before using it on air.' + (basketballCheck ? ' Last reviewed ' + basketballCheck.checkedAt + '.' : '');
+      message = 'Lincoln basketball player list: ' + broadcastRoster().length + ' names shown from the Hudl athlete list (confirm for game day). This is not an official Lincoln Christian roster release, and no heights, grades, positions, or player stats are assumed. Confirm with Lincoln before using it on air.' + (basketballCheck ? ' Last reviewed ' + basketballCheck.checkedAt + '.' : '');
     }
     var markup = '<p>' + html(message) + (rosterTeam === 'opponent' && info ? ' <a href="' + html(info.source) + '" target="_blank" rel="noreferrer">Open roster ↗</a>' : '') + '</p>';
     document.getElementById("deskRosterStatus").innerHTML = markup;
@@ -306,7 +310,7 @@
       var picker = breakdowns.length ? '<label class="basketball-game-filter">View stats for <select data-basketball-game aria-label="Choose basketball game"><option value="">Season totals</option>'+breakdowns.map(function(item,i){return '<option value="'+i+'"'+(String(i)===selection?' selected':'')+'>'+html(item.label)+'</option>';}).join('')+'</select></label>' : '';
       var description = selectedGame ? 'Hudl game report: '+selectedGame.label+'. '+(selectedGame.warning || 'Team totals may include events not assigned to a player.') : (feed.sourceName || '')+'. Season totals and per-game averages cover '+feed.games+' Hudl games.';
       el.innerHTML = '<section class="stat-team basketball-stat-team"><div class="stat-source"><strong>Lincoln Christian '+html(sportLabels[state.activeSport].toLowerCase())+' · '+html(feed.season)+' · '+(selectedGame ? html(selectedGame.label) : html(feed.games)+' recorded games')+'</strong><p>Hudl source checked '+html(window.LincolnWeekly ? window.LincolnWeekly.stamp(feed.checkedAt) : feed.checkedAt)+'. '+html(description)+'</p><a href="'+html(feed.source)+'" target="_blank" rel="noreferrer">Open Hudl report ↗</a></div>'+picker+'<section class="basketball-team-summary"><h3>'+(selectedGame?'Team game summary':'Team season summary')+'</h3><div class="basketball-stat-cards">'+cards.map(function(c){return '<div><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div></section><section><h3>'+(selectedGame?'Player game stats':'Player season totals / averages')+'</h3><div class="table-scroll"><table class="basketball-player-table"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>'+(selectedGame?'PTS':'PTS / PPG')+'</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></section>';
-      if (opponentEl) opponentEl.innerHTML = '<section class="stat-team"><h2>'+html(game ? game.opponent : 'Opponent')+' basketball stats</h2><p class="source-note">No verified opponent Hudl or MaxPreps stat feed is connected for this game. This is not shown as zero.</p></section>';
+      if (opponentEl && window.LincolnBasketballSheet) opponentEl.innerHTML = window.LincolnBasketballSheet.renderOpponent(game,state.activeSport,html);
       return;
     }
     var lincoln=window.LincolnWeekly&&window.LincolnWeekly.statData(),opponent=game&&window.LincolnWeekly&&window.LincolnWeekly.teamStatData(game.opponent,game);
@@ -626,7 +630,7 @@
   function renderDeskRoster() {
     var query = document.getElementById("deskRosterSearch").value.toLowerCase().trim();
     renderTeamSwitch();
-    var roster = keyPlayersFirst(visibleRoster().filter(function (p) {
+    var roster = keyPlayersFirst(broadcastRoster().filter(function (p) {
       return !query || (p.name + " " + p.number + " " + p.position).toLowerCase().indexOf(query) >= 0;
     }));
     document.getElementById("deskRoster").innerHTML = roster.length ? roster.map(function (p,index) {
@@ -660,7 +664,7 @@
   function renderRoster() {
     renderTeamSwitch();
     var query = document.getElementById("rosterSearch").value.toLowerCase().trim();
-    var roster = keyPlayersFirst(visibleRoster().filter(function (p) {
+    var roster = keyPlayersFirst(broadcastRoster().filter(function (p) {
       return !query || (p.name + " " + p.number + " " + p.position + " " + p.grade).toLowerCase().indexOf(query) >= 0;
     }));
     document.getElementById("rosterBody").innerHTML = roster.length ? roster.map(function (p,index) {
@@ -771,6 +775,7 @@
     reader.readAsText(file);
   }
   function renderBasketballPrintSheet(game) {
+    if (window.LincolnBasketballSheet) return window.LincolnBasketballSheet.renderPrint(game,currentSportData(),state.activeSport,document,html,formatFullDate,sportLabels);
     var data=currentSportData(), feed=data.basketballStats || {}, team=feed.team || {}, t=team.totals || {}, a=team.averages || {};
     var roster=(data.roster || []).slice();
     roster.sort(function(x,y) {
