@@ -453,9 +453,14 @@
           "site": "Neutral",
           "venue": "Duncan High School",
           "district": false,
-          "result": "W, 70-28",
+          "result": "W, 70-29",
           "kind": "Game",
-          "status": "completed"
+          "status": "completed",
+          "resultProvenance": {
+            "source": "https://www.hudl.com/reports/teams/14289/stats",
+            "checkedAt": "2026-12-14",
+            "note": "Hudl reports 70–29; school schedule and Skordle report 70–28. Hudl used to match statistics."
+          }
         },
         {
           "id": "official-boys-basketball-5940",
