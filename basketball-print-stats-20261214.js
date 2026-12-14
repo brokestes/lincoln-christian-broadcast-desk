@@ -14,9 +14,9 @@
         var stat=forLincoln?(feed.players || []).find(function(x){return x.name.toLowerCase()===p.name.toLowerCase();}):p;
         stat=stat||{};
         var rpg=stat.rpg!=null?stat.rpg:perGame(stat.reb,stat.gp),apg=stat.apg!=null?stat.apg:perGame(stat.ast,stat.gp);
-        return '<tr><td>'+v(p.number)+'</td><td class="bb-player-name">'+v(p.name)+'</td><td>'+v(stat.gp)+'</td><td>'+v(stat.ppg)+'</td><td>'+v(rpg)+'</td><td>'+v(apg)+'</td><td>'+v(stat.fgPct)+'</td><td>'+v(stat.threePct)+'</td><td>'+v(stat.ftPct)+'</td></tr>';
+        return '<tr><td>'+v(p.number)+'</td><td class="bb-player-name">'+v(p.name)+'</td><td>'+v(stat.gp)+'</td><td>'+v(stat.pts)+'</td><td>'+v(stat.ppg)+'</td><td>'+v(rpg)+'</td><td>'+v(apg)+'</td><td>'+v(stat.fgPct)+'</td><td>'+v(stat.threePct)+'</td><td>'+v(stat.ftPct)+'</td></tr>';
       }).join('');
-      return '<table class="bb-print-player-stats"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>PPG</th><th>RPG</th><th>APG</th><th>FG%</th><th>3PT%</th><th>FT%</th></tr></thead><tbody>'+rows+'</tbody></table>';
+      return '<table class="bb-print-player-stats"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>PTS</th><th>PPG</th><th>RPG</th><th>APG</th><th>FG%</th><th>3PT%</th><th>FT%</th></tr></thead><tbody>'+rows+'</tbody></table>';
     }
     var oppSummary=opp&&opp.team?'<b>FILM POINTS</b> '+v(opp.team.pf)+'–'+v(opp.team.pa)+' &nbsp; <b>FG</b> '+v(opp.team.fg)+' &nbsp; <b>3PT</b> '+v(opp.team.three)+' &nbsp; <b>FT</b> '+v(opp.team.ft)+'<br><b>REB</b> '+v(opp.team.reb)+' &nbsp; <b>AST</b> '+v(opp.team.ast)+' &nbsp; <b>TO</b> '+v(opp.team.to):(opp && opp.summaryText ? v(opp.summaryText) : 'Team totals not available for the reported sample.');
     document.getElementById('printSheet').innerHTML=
