@@ -262,6 +262,7 @@
     if (compact && t.headers.length > 10) indices = indices.filter(function (i) { return !['C/G','Y/G','TD/G','Int/G','Avg','QB Rate','C%','Lng','Blk Pnts','Blk FGs','FR Yds','Int Yds'].includes(t.headers[i]); });
     return '<div class="table-scroll"><table class="season-table"><thead><tr>' + indices.map(function (i) { return '<th title="' + html(t.titles[i] || t.headers[i]) + '">' + html(t.headers[i] === 'Athlete Name' ? 'Player' : t.headers[i]) + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (r) { return '<tr>' + indices.map(function (i) { return '<td>' + html(r[i] || '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>' + (t.total.length === t.headers.length ? '<tfoot><tr>' + indices.map(function (i) { return '<td><strong>' + html(t.total[i] || '—') + '</strong></td>'; }).join('') + '</tr></tfoot>' : '') + '</table></div>';
   }
+  var basketballGameSelections = {};
   function renderSeasonStats() {
     var el = document.getElementById('seasonStats'), game = currentGame();
     if (state.activeSport !== 'football') {
@@ -278,7 +279,11 @@
         if (opponentEl) opponentEl.innerHTML = '<section class="stat-team"><h2>'+html(game ? game.opponent : 'Opponent')+' basketball stats</h2><p class="source-note">No verified opponent basketball stats are connected for this game. This is not shown as zero.</p></section>';
         return;
       }
-      var team = feed.team, a = team.averages, t = team.totals;
+      var breakdowns = feed.gameBreakdowns || [];
+      var selection = basketballGameSelections[state.activeSport] || '';
+      var selectedGame = selection === '' ? null : breakdowns[Number(selection)];
+      var view = selectedGame || feed;
+      var team = view.team, a = team.averages, t = team.totals;
       function mark(v){ return v === undefined || v === null || v === '' ? '—' : html(v); }
       function shooting(m,a,p){ return mark(m)+'–'+mark(a)+' <small>'+mark(p)+'</small>'; }
       var cards = [
@@ -287,10 +292,20 @@
         ['Rebounds',mark(t.reb)+' <small>'+mark(a.reb)+' /G</small>'],['Assists',mark(t.ast)+' <small>'+mark(a.ast)+' /G</small>'],
         ['Turnovers',mark(t.turnovers)+' <small>'+mark(a.turnovers)+' /G</small>'],['Steals / blocks',mark(t.steals)+' / '+mark(t.blocks)+' <small>'+mark(a.steals)+' / '+mark(a.blocks)+' /G</small>'],['Charges',mark(t.charges)+' <small>'+mark(a.charges)+' /G</small>']
       ];
-      var rows = feed.players.slice().sort(function(x,y){return y.pts-x.pts || x.name.localeCompare(y.name);}).map(function(p){
-        return '<tr><td>'+html(p.number ? '#'+p.number : '—')+'</td><td><strong>'+html(p.name)+'</strong></td><td>'+mark(p.gp)+'</td><td>'+mark(p.pts)+' <small>/ '+mark(p.ppg)+'</small></td><td>'+shooting(p.fgm,p.fga,p.fgPct)+'</td><td>'+shooting(p.threeM,p.threeA,p.threePct)+'</td><td>'+shooting(p.ftm,p.fta,p.ftPct)+'</td><td>'+mark(p.reb)+' <small>('+mark(p.oreb)+' O)</small></td><td>'+mark(p.ast)+'</td><td>'+mark(p.turnovers)+'</td><td>'+mark(p.steals)+'</td><td>'+mark(p.blocks)+'</td><td>'+mark(p.charges)+'</td></tr>';
+      if (selectedGame) {
+        cards = [
+          ['Points',mark(t.pf)],['Allowed',mark(t.pa)],
+          ['FG',shooting(t.fgm,t.fga,a.fgPct)],['3PT',shooting(t.threeM,t.threeA,a.threePct)],['FT',shooting(t.ftm,t.fta,a.ftPct)],
+          ['Rebounds',mark(t.reb)],['Assists',mark(t.ast)],['Turnovers',mark(t.turnovers)],
+          ['Steals / blocks',mark(t.steals)+' / '+mark(t.blocks)],['Charges',mark(t.charges)]
+        ];
+      }
+      var rows = view.players.slice().sort(function(x,y){return y.pts-x.pts || x.name.localeCompare(y.name);}).map(function(p){
+        return '<tr><td>'+html(p.number ? '#'+p.number : '—')+'</td><td><strong>'+html(p.name)+'</strong></td><td>'+mark(p.gp)+'</td><td>'+mark(p.pts)+(selectedGame ? '' : ' <small>/ '+mark(p.ppg)+'</small>')+'</td><td>'+shooting(p.fgm,p.fga,p.fgPct)+'</td><td>'+shooting(p.threeM,p.threeA,p.threePct)+'</td><td>'+shooting(p.ftm,p.fta,p.ftPct)+'</td><td>'+mark(p.reb)+' <small>('+mark(p.oreb)+' O)</small></td><td>'+mark(p.ast)+'</td><td>'+mark(p.turnovers)+'</td><td>'+mark(p.steals)+'</td><td>'+mark(p.blocks)+'</td><td>'+mark(p.charges)+'</td></tr>';
       }).join('');
-      el.innerHTML = '<section class="stat-team basketball-stat-team"><div class="stat-source"><strong>Lincoln Christian '+html(sportLabels[state.activeSport].toLowerCase())+' · '+html(feed.season)+' · '+html(feed.games)+' recorded game'+(feed.games===1?'':'s')+'</strong><p>Hudl source checked '+html(window.LincolnWeekly ? window.LincolnWeekly.stamp(feed.checkedAt) : feed.checkedAt)+'. '+html(feed.sourceName || '')+'. Each display combines season totals with per-game averages; the sample is currently '+html(feed.games)+' game'+(feed.games===1?'':'s')+'.</p><a href="'+html(feed.source)+'" target="_blank" rel="noreferrer">Open Hudl report ↗</a></div><section class="basketball-team-summary"><h3>Team season summary</h3><div class="basketball-stat-cards">'+cards.map(function(c){return '<div><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div></section><section><h3>Player season totals / averages</h3><div class="table-scroll"><table class="basketball-player-table"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>PTS / PPG</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></section>';
+      var picker = breakdowns.length ? '<label class="basketball-game-filter">View stats for <select data-basketball-game aria-label="Choose basketball game"><option value="">Season totals</option>'+breakdowns.map(function(item,i){return '<option value="'+i+'"'+(String(i)===selection?' selected':'')+'>'+html(item.label)+'</option>';}).join('')+'</select></label>' : '';
+      var description = selectedGame ? 'Hudl game report: '+selectedGame.label+'. '+(selectedGame.warning || 'Team totals may include events not assigned to a player.') : (feed.sourceName || '')+'. Season totals and per-game averages cover '+feed.games+' Hudl games.';
+      el.innerHTML = '<section class="stat-team basketball-stat-team"><div class="stat-source"><strong>Lincoln Christian '+html(sportLabels[state.activeSport].toLowerCase())+' · '+html(feed.season)+' · '+(selectedGame ? html(selectedGame.label) : html(feed.games)+' recorded games')+'</strong><p>Hudl source checked '+html(window.LincolnWeekly ? window.LincolnWeekly.stamp(feed.checkedAt) : feed.checkedAt)+'. '+html(description)+'</p><a href="'+html(feed.source)+'" target="_blank" rel="noreferrer">Open Hudl report ↗</a></div>'+picker+'<section class="basketball-team-summary"><h3>'+(selectedGame?'Team game summary':'Team season summary')+'</h3><div class="basketball-stat-cards">'+cards.map(function(c){return '<div><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div></section><section><h3>'+(selectedGame?'Player game stats':'Player season totals / averages')+'</h3><div class="table-scroll"><table class="basketball-player-table"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>'+(selectedGame?'PTS':'PTS / PPG')+'</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></section>';
       if (opponentEl) opponentEl.innerHTML = '<section class="stat-team"><h2>'+html(game ? game.opponent : 'Opponent')+' basketball stats</h2><p class="source-note">No verified opponent Hudl or MaxPreps stat feed is connected for this game. This is not shown as zero.</p></section>';
       return;
     }
@@ -914,6 +929,7 @@
   document.addEventListener("change", function (event) {
     var target = event.target;
     var game = currentGame();
+    if (target.matches("[data-basketball-game]")) { basketballGameSelections[state.activeSport] = target.value; renderSeasonStats(); var picker=document.querySelector('[data-basketball-game]'); if(picker) picker.focus({preventScroll:true}); return; }
     if (target.matches("[data-check]") && game) { game.checklist[target.dataset.check] = target.checked; saveState(); renderChecklist(game); }
     if (target.matches("[data-spotlight]")) {
       var player = findPlayer(target.dataset.spotlight);
