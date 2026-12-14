@@ -87,7 +87,7 @@
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
-          "result": "",
+          "result": "W, 75-43",
           "kind": "Game",
           "status": "completed",
           "confirmedUpdate": {
@@ -95,6 +95,11 @@
             "confirmedAt": "2026-12-14",
             "provenance": "MaxPreps and Prep Girls Hoops",
             "note": "Lincoln won; reported finals conflict: 75-43 versus 75-41. Confirm score."
+          },
+          "resultProvenance": {
+            "source": "https://www.hudl.com/reports/teams/162299/stats",
+            "checkedAt": "2026-12-14",
+            "note": "Hudl and MaxPreps list 75–43; Prep Girls Hoops lists 75–41. Confirm before air."
           }
         },
         {
