@@ -586,3 +586,6 @@ tr:hover td { background: #fffafb; }
  .basketball-print-sheet .bb-opponent-page{break-before:page;margin-top:0}
  .basketball-print-sheet .bb-opponent-page tr{break-inside:avoid}
 }
+
+/* More writing room for basketball player lines. */
+@media print { .basketball-print-sheet .bb-print-player-stats tbody td { padding-top:4px; padding-bottom:4px; } .basketball-print-sheet .bb-running-score td { height:1.9in; } }
