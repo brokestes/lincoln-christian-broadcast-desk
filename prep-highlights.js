@@ -88,6 +88,24 @@
       result.keys.push(entry(cg?'MATCHUP WATCH · How does Lincoln respond after allowing 68 to Washington? Collinsville scored 45 against Fort Gibson after opening 5–0. These results do not establish either team’s tempo or defensive scheme.':'MATCHUP WATCH · Lincoln scored 70 against Capitol Hill, but 43 or fewer in its two other Oklahoma games. Watch ball security and shot quality against unbeaten Collinsville; team totals alone do not establish a defensive style.',cg?'https://www.maxpreps.com/news/JV4iAnSHxk2TOOK9pUp2oA/basketball-recap-lincoln-christians-undefeated-season-over-after-three-games.htm':'https://www.maxpreps.com/ok/basketball/scores/?date=12%2F11%2F2026','Analysis based on published results','Game results'));
       result.keys.push(entry('STAT STATUS · Hudl season statistics are loaded: girls include Metro, Dale JV, Dale varsity and Washington; the two Dale entries contain different games despite matching labels. Hudl flags unidentified athletes, and the Dale JV game classification needs confirmation. Scrimmages are excluded; boys include four games. Results and stats use the Hudl score reference.',cg?'https://www.hudl.com/reports/teams/162299/stats':'https://www.hudl.com/reports/teams/14289/stats','Hudl reports · through Dec. 12','Hudl'));
     }
+
+    if ((sport==='girls-basketball'||sport==='boys-basketball') && (game.date==='2026-12-17'||game.date==='2026-12-18')) {
+      var isGirl=sport==='girls-basketball', isSeq=game.date==='2026-12-17', opp=isSeq?'Sequoyah Tahlequah':'Dale';
+      result.keys.push(entry('SCHEDULE CHECK · '+(isGirl?'Lincoln’s schedule lists Sequoyah Dec. 17 and Dale Dec. 18; MaxPreps lists Dale Dec. 17 and Sequoyah Dec. 18. Confirm opponent, time and venue before air.':'OSSAA lists Sequoyah Dec. 17 at 7:30 PM and Dale Dec. 18 at 8:30 PM in the NSU Festival. Confirm venue and times.'),isGirl?'https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/basketball/girls/schedule/':'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181238','Schedule sources checked Dec. 14','Schedule'));
+      if(isSeq && !isGirl){
+        result.opponentStory.push(entry('SEQUOYAH BOYS · Coach Zac Briscoe’s team was 5–1 in six posted games: 436 points scored, 287 allowed. Its only listed loss was 62–52 to Eufaula Dec. 10.','https://ossaarankings.com/Default.aspx?sel=teamschedule&t=184208','Through Dec. 12 · OSSAA','Opponent results'));
+        result.keys.push(entry('MATCHUP · Sequoyah scored 70 or more in three of six listed games. Watch Lincoln’s transition defense and shot selection; the scores do not establish Sequoyah’s defensive scheme.','https://ossaarankings.com/Default.aspx?sel=teamschedule&t=184208','Six posted games · analysis','Opponent results'));
+      } else if(isSeq){
+        result.opponentStory.push(entry('SEQUOYAH GIRLS · Prep Girls Hoops lists a 52–38 win over Roland on Dec. 8. MaxPreps lists Lincoln winning the 2025–26 meeting 75–39. Verify current roster and results before air.','https://prepgirlshoops.com/team/ok/sequoyah-tahlequah/','Dec. 8 result · prior-season history','Published results'));
+        result.keys.push(entry('MATCHUP · Watch Lincoln’s ball security and how it creates clean looks against Sequoyah; no specific defensive scheme is verified.','https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/girls/','Pre-game analysis','MaxPreps'));
+      } else if(!isGirl){
+        result.opponentStory.push(entry('DALE BOYS · OSSAA listed coach Fletcher Reed’s team 4–1, including a 72–67 win over Oklahoma Christian School on Dec. 12.','https://www.ossaarankings.com/default.aspx?sc=7&sel=ssch&t=178510','Through Dec. 12 · OSSAA','Opponent results'));
+        result.keys.push(entry('MATCHUP · Track Lincoln’s turnovers and rebounding against Dale; the close 72–67 final illustrates Dale’s ability to win a tight game but does not establish a playing style.','https://www.ossaarankings.com/default.aspx?sc=7&sel=ssch&t=178510','Pre-game analysis','Opponent results'));
+      } else {
+        result.opponentStory.push(entry('DALE GIRLS · Lincoln’s Hudl tags a 75–43 win over Dale on Dec. 11; another published report gives 75–41. Lincoln also has a separate 96–17 Dale JV result; its classification needs confirmation.','https://www.hudl.com/reports/teams/162299/stats','Dec. 11 and Dec. 10 · Hudl','Hudl'));
+        result.keys.push(entry('REMATCH · Compare Lincoln’s shot selection and turnovers with the first meeting. Confirm the opponent and final score before using the result on air.','https://www.hudl.com/reports/teams/162299/stats','Pre-game analysis','Hudl'));
+      }
+    }
     Object.keys(result).forEach(function(k){result[k]=result[k].filter(Boolean);});return result;
   }
   function markup(items,printing) {
