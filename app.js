@@ -477,9 +477,10 @@
       return;
     }
     var label = sportLabels[state.activeSport] || 'Basketball';
-    tab.textContent = 'Standings';
+    tab.textContent = 'OSSAA';
     panel.dataset.standingsSport = state.activeSport;
-    panel.innerHTML = '<div class="section-heading"><p class="eyebrow">SPORT-SPECIFIC STANDINGS</p><h2>'+html(label.toUpperCase())+' STANDINGS &amp; RANKINGS</h2><p>Basketball uses its own class, rankings, and standings source. Football’s Class 2A-I district tables are intentionally not shown here.</p></div><section class="stat-team"><h3>Awaiting verified basketball source</h3><p class="source-note">No basketball standings have been entered yet. When a current OSSAA or other official basketball standings source is confirmed, this panel will show only '+html(label.toLowerCase())+' data.</p></section>';
+    if (window.LincolnBasketballRankings && window.LincolnBasketballRankings.render(panel, state.activeSport)) return;
+    panel.innerHTML = '<div class="section-heading"><h2>OSSAA rankings</h2><p>Rankings are temporarily unavailable. Please refresh the page.</p></div>';
   }
 
   function renderDeskTabs() {
