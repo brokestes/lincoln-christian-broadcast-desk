@@ -1,12 +1,12 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-15T12:03:37.939Z",
+  "generatedAt": "2026-12-16T02:52:43.429Z",
   "sports": {
     "girls-basketball": {
       "source": "https://lcssports.com/sports/womens-basketball/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-15T12:03:37.939Z",
+      "checkedAt": "2026-12-16T02:52:43.429Z",
       "status": "ok",
       "events": [
         {
@@ -69,13 +69,25 @@
           "sport": "girls-basketball",
           "date": "2026-12-10",
           "time": "",
-          "opponent": "TBA",
+          "opponent": "Dale JV",
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
-          "result": "",
+          "result": "W, 96-17",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "providerStatus": "scheduled",
+          "confirmedUpdate": {
+            "status": "completed",
+            "confirmedAt": "2026-12-16T02:52:43.429Z",
+            "provenance": "OSSAA Rankings girls varsity team schedule",
+            "note": "Dale tournament result; school calendar lists opponent TBA."
+          },
+          "resultProvenance": {
+            "source": "https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239",
+            "checkedAt": "2026-12-16T02:52:43.429Z",
+            "note": "OSSAA Rankings lists this tournament opponent and final."
+          }
         },
         {
           "id": "official-girls-basketball-5929",
@@ -83,13 +95,25 @@
           "sport": "girls-basketball",
           "date": "2026-12-11",
           "time": "",
-          "opponent": "TBA",
+          "opponent": "Dale",
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
-          "result": "",
+          "result": "W, 75-43",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "providerStatus": "scheduled",
+          "confirmedUpdate": {
+            "status": "completed",
+            "confirmedAt": "2026-12-16T02:52:43.429Z",
+            "provenance": "OSSAA Rankings girls varsity team schedule",
+            "note": "Dale tournament result; school calendar lists opponent TBA."
+          },
+          "resultProvenance": {
+            "source": "https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239",
+            "checkedAt": "2026-12-16T02:52:43.429Z",
+            "note": "OSSAA Rankings lists this tournament opponent and final."
+          }
         },
         {
           "id": "official-girls-basketball-5930",
@@ -97,13 +121,25 @@
           "sport": "girls-basketball",
           "date": "2026-12-12",
           "time": "",
-          "opponent": "TBA",
+          "opponent": "Washington",
           "site": "Neutral",
           "venue": "Dale High School",
           "district": false,
-          "result": "",
+          "result": "L, 51-68",
           "kind": "Game",
-          "status": "scheduled"
+          "status": "completed",
+          "providerStatus": "scheduled",
+          "confirmedUpdate": {
+            "status": "completed",
+            "confirmedAt": "2026-12-16T02:52:43.429Z",
+            "provenance": "OSSAA Rankings girls varsity team schedule",
+            "note": "Dale tournament result; school calendar lists opponent TBA."
+          },
+          "resultProvenance": {
+            "source": "https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239",
+            "checkedAt": "2026-12-16T02:52:43.429Z",
+            "note": "OSSAA Rankings lists this tournament opponent and final."
+          }
         },
         {
           "id": "official-girls-basketball-5613",
