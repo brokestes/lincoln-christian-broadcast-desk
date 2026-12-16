@@ -98,6 +98,66 @@
         "checkedAt": "2026-12-11T22:27:57.240Z",
         "note": "MaxPreps girls varsity final; Lincoln calendar was blank at the check."
       }
+    },
+    {
+      "sport": "girls-basketball",
+      "date": "2026-12-10",
+      "opponent": "TBA",
+      "opponentNames": [
+        "TBA",
+        "Dale JV"
+      ],
+      "resolvedOpponent": "Dale JV",
+      "status": "completed",
+      "confirmedAt": "2026-12-16T02:52:29.146Z",
+      "provenance": "OSSAA Rankings girls varsity team schedule",
+      "note": "Dale tournament result; school calendar lists opponent TBA.",
+      "publishedResult": {
+        "result": "W, 96-17",
+        "source": "https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239",
+        "checkedAt": "2026-12-16T02:52:29.146Z",
+        "note": "OSSAA Rankings lists this tournament opponent and final."
+      }
+    },
+    {
+      "sport": "girls-basketball",
+      "date": "2026-12-11",
+      "opponent": "TBA",
+      "opponentNames": [
+        "TBA",
+        "Dale"
+      ],
+      "resolvedOpponent": "Dale",
+      "status": "completed",
+      "confirmedAt": "2026-12-16T02:52:29.146Z",
+      "provenance": "OSSAA Rankings girls varsity team schedule",
+      "note": "Dale tournament result; school calendar lists opponent TBA.",
+      "publishedResult": {
+        "result": "W, 75-43",
+        "source": "https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239",
+        "checkedAt": "2026-12-16T02:52:29.146Z",
+        "note": "OSSAA Rankings lists this tournament opponent and final."
+      }
+    },
+    {
+      "sport": "girls-basketball",
+      "date": "2026-12-12",
+      "opponent": "TBA",
+      "opponentNames": [
+        "TBA",
+        "Washington"
+      ],
+      "resolvedOpponent": "Washington",
+      "status": "completed",
+      "confirmedAt": "2026-12-16T02:52:29.146Z",
+      "provenance": "OSSAA Rankings girls varsity team schedule",
+      "note": "Dale tournament result; school calendar lists opponent TBA.",
+      "publishedResult": {
+        "result": "L, 51-68",
+        "source": "https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239",
+        "checkedAt": "2026-12-16T02:52:29.146Z",
+        "note": "OSSAA Rankings lists this tournament opponent and final."
+      }
     }
   ]
 }
