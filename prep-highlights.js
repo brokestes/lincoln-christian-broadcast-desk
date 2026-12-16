@@ -109,6 +109,13 @@
         result.keys.push(entry('REMATCH · Compare Lincoln’s shot selection and turnovers with the first meeting. Confirm the opponent and final score before using the result on air.','https://www.hudl.com/reports/teams/162299/stats','Pre-game analysis','Hudl'));
       }
     }
+    if ((sport==='girls-basketball'||sport==='boys-basketball') && game.date==='2026-12-17' && /sequoyah|nsu showcase/i.test(game.opponent||'')) {
+      var girls=sport==='girls-basketball';
+      result.keys.push(entry(girls?'GAME DETAILS · Lincoln’s official schedule lists Sequoyah Tahlequah at 6:00 PM at the Northeastern State University Event Center. MaxPreps lists 7:30 PM; confirm tip time before air.':'GAME DETAILS · OSSAA Rankings lists Sequoyah Tahlequah at 7:30 PM in the NSU Festival. Lincoln’s official listing says opponent and time TBA; confirm matchup, time and venue before air.',girls?'https://lcssports.com/sports/womens-basketball/schedule':'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181238','Dec. 17 matchup · checked Dec. 15, 2026',girls?'Lincoln athletics':'OSSAA Rankings'));
+      result.opponentStory.push(entry(girls?'SEQUOYAH GIRLS · Prep Girls Hoops lists Kobey Kirk and Brenly Lamb, but this is a partial player listing, not a full game-day roster.':'SEQUOYAH BOYS · MaxPreps publishes a 16-player 2026–27 roster; confirm game-day lineup and uniform numbers.',girls?'https://prepgirlshoops.com/team/ok/sequoyah-tahlequah/':'https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/roster/','Current public roster/listing checked Dec. 15, 2026',girls?'Prep Girls Hoops':'MaxPreps roster'));
+      result.keys.push(entry('STATISTICS GAP · Current-season Lincoln Hudl player and team totals/averages could not be verified at the last access check. Opponent player totals have not been verified for this packet; missing values are not zeros.',girls?'https://www.hudl.com/reports/teams/162299/stats':'https://www.hudl.com/reports/teams/14289/stats','Hudl session previously required sign-in','Hudl report'));
+      if(girls)result.lincolnStory.push(entry('MOST RECENT PUBLISHED TOURNAMENT · OSSAA Rankings lists wins over Dale JV 96–17 and Dale 75–43, followed by a 68–51 loss to Washington. These are Dec. 10–12 games; the Collinsville result was not verified at this check.','https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181239','Checked Dec. 15, 2026','OSSAA Rankings'));
+    }
     Object.keys(result).forEach(function(k){result[k]=result[k].filter(Boolean);});return result;
   }
   function markup(items,printing) {
