@@ -9,9 +9,19 @@
  function readableTime(time){if(!/^\d{2}:\d{2}$/.test(time||''))return 'Time TBD';var hour=+time.slice(0,2);return (hour%12||12)+time.slice(2)+' '+(hour>=12?'PM':'AM')+' CT';}
  function stamp(date){if(!date||isNaN(new Date(date)))return 'Not checked';return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(date));}
  function validAward(a){if(a&&(a.kind!=='forfeit'||!Number.isInteger(a.score)||!Number.isInteger(a.opponentScore)||a.score<0||a.opponentScore<0||a.score===a.opponentScore||a.result!==(a.score>a.opponentScore?'W ':'L ')+a.score+'-'+a.opponentScore||!/^https:\/\/(?:www\.maxpreps\.com|lcssports\.com|www\.touchdownfridaynight\.com)\//.test(a.source)||!/^https:\/\/(?:www\.maxpreps\.com|lcssports\.com|www\.touchdownfridaynight\.com)\//.test(a.confirmationSource)||!a.checkedAt||isNaN(new Date(a.checkedAt))))throw Error('Invalid published award');}
+ function verifiedBasketballFinals(value){
+  var girls=value.sports['girls-basketball'];
+  if(!girls||!Array.isArray(girls.events))return value;
+  girls.events.forEach(function(e){
+   if(e.id!=='official-girls-basketball-5613'||e.date!=='2026-12-15'||!/^Collinsville\b/i.test(e.opponent)||e.result||e.status==='cancelled')return;
+   e.result='W, 51-37';e.providerStatus=e.status;e.status='completed';
+   e.resultProvenance={source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=178159',checkedAt:'2026-12-17T03:46:15.728Z',note:'OSSAA lists Collinsville losing 37–51; Hudl game report also records a 51–37 Lincoln win. School schedule was blank at check.'};
+  });
+  return value;
+ }
  function validFeed(value){
   if(!value||value.version!==1||value.timeZone!=='America/Chicago'||!value.sports)throw Error('Invalid schedule feed');
-Object.keys(labels).forEach(function(sport){var data=value.sports[sport];if(!data||data.source!==sources[sport]||!Array.isArray(data.events)||data.events.length>250)throw Error('Invalid sport schedule');var seen={};data.events.forEach(function(e){if(e.sport!==sport||typeof e.id!=='string'||seen[e.id]||typeof e.opponent!=='string'||!/^20\d{2}-\d{2}-\d{2}$/.test(e.date)||e.time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time))throw Error('Invalid event');validAward(e.publishedAward);seen[e.id]=true;});});return value;
+Object.keys(labels).forEach(function(sport){var data=value.sports[sport];if(!data||data.source!==sources[sport]||!Array.isArray(data.events)||data.events.length>250)throw Error('Invalid sport schedule');var seen={};data.events.forEach(function(e){if(e.sport!==sport||typeof e.id!=='string'||seen[e.id]||typeof e.opponent!=='string'||!/^20\d{2}-\d{2}-\d{2}$/.test(e.date)||e.time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time))throw Error('Invalid event');validAward(e.publishedAward);seen[e.id]=true;});});return verifiedBasketballFinals(value);
  }
  function matches(a,b){var norm=function(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');};var x=norm(a.opponent),y=norm(b.opponent);return a.sport===b.sport && (a.id===b.id || a.sourceId && a.sourceId===b.scheduleSourceId || a.date===b.date && (x===y||b.mascot&&x===norm(b.opponent+' '+b.mascot)||a.mascot&&y===norm(a.opponent+' '+a.mascot)));}
  function allEvents(state){
