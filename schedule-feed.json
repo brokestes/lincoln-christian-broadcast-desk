@@ -1,12 +1,12 @@
 {
   "version": 1,
   "timeZone": "America/Chicago",
-  "generatedAt": "2026-12-17T13:20:06.059Z",
+  "generatedAt": "2026-12-17T19:46:32.530Z",
   "sports": {
     "girls-basketball": {
       "source": "https://lcssports.com/sports/womens-basketball/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-17T13:20:06.059Z",
+      "checkedAt": "2026-12-17T19:46:32.530Z",
       "status": "ok",
       "events": [
         {
@@ -426,7 +426,7 @@
     "football": {
       "source": "https://lcssports.com/sports/football/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-17T13:20:06.059Z",
+      "checkedAt": "2026-12-17T19:46:32.530Z",
       "status": "ok",
       "events": [
         {
@@ -696,7 +696,7 @@
     "boys-basketball": {
       "source": "https://lcssports.com/sports/boys-basketball/schedule",
       "season": "2026-27",
-      "checkedAt": "2026-12-17T13:20:06.059Z",
+      "checkedAt": "2026-12-17T19:46:32.530Z",
       "status": "ok",
       "events": [
         {
@@ -774,8 +774,8 @@
           "sourceId": "5941",
           "sport": "boys-basketball",
           "date": "2026-12-17",
-          "time": "",
-          "opponent": "NSU Showcase -",
+          "time": "19:30",
+          "opponent": "NSU Showcase - Sequoyah Tahlequah",
           "site": "Neutral",
           "venue": "Tahlequah Sequoyah HS",
           "district": false,
@@ -788,7 +788,7 @@
           "sourceId": "5942",
           "sport": "boys-basketball",
           "date": "2026-12-18",
-          "time": "",
+          "time": "20:30",
           "opponent": "NSU Showcase - Dale Pirates",
           "site": "Neutral",
           "venue": "Northeastern State Gym",
