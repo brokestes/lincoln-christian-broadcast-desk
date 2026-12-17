@@ -1059,8 +1059,8 @@
       var game=data.games.find(function(g){return scheduleMatch(g,event);});
       if(game&&older)return;
       if(!game){game=makeGame(event.id,event.date,event.opponent,'',event.site,event.venue,event.district,'');game.stats=sport==='football'?footballStats():basketballStats();game.sources=[{name:'Official Lincoln '+sportLabels[sport]+' schedule',url:schedule.source,note:'Public school schedule'}];data.games.push(game);}
-      if((game.id==='official-boys-basketball-5941'&&/^NSU Showcase\s*-\s*(TBA)?$/i.test(game.opponent))||
-         (game.id==='official-girls-basketball-5616'&&/Tournament of Champions.*TBA/i.test(game.opponent)))game.opponent=event.opponent;
+      if((/^official-boys-basketball-594[12]$/.test(event.id)&&/^NSU Showcase\s*-\s*(TBA)?$/i.test(game.opponent))||
+         (event.id==='official-girls-basketball-5616'&&/Tournament of Champions.*TBA/i.test(game.opponent)))game.opponent=event.opponent;
       game.deskNote=event.deskNote||'';
       game.date=event.date;game.time=event.time||'';game.site=event.site;if(event.district)game.district=true;if(event.venue)game.venue=event.venue;
       game.scheduleSourceId=event.sourceId;game.scheduleKind=event.kind;game.status=event.status;game.confirmedUpdate=event.confirmedUpdate||null;game.publishedAward=event.publishedAward||null;
