@@ -602,3 +602,26 @@ tr:hover td { background: #fffafb; }
 }
 
 .basketball-print-sheet .bb-lincoln-player-stats th,.basketball-print-sheet .bb-lincoln-player-stats td{font-size:6.5pt;padding-left:1px;padding-right:1px}
+
+/* Fit both rosters and the running score on one letter-size page. */
+@media print {
+ .basketball-print-sheet { padding:0; font-size:7pt; line-height:1.04; }
+ .basketball-print-sheet header { padding-bottom:3px; border-bottom-width:2px; }
+ .basketball-print-sheet h1 { font-size:14pt; margin:0; }
+ .basketball-print-sheet h2 { font-size:8pt; margin:0 0 2px; }
+ .basketball-print-sheet header p { margin:0; font-size:7pt; }
+ .basketball-print-sheet header>strong { padding:3px; font-size:7pt; }
+ .basketball-print-sheet .bb-print-team,.basketball-print-sheet .bb-print-opponent { padding:3px 0; }
+ .basketball-print-sheet .bb-print-team p,.basketball-print-sheet .bb-print-opponent p { font-size:7pt; line-height:1.1; margin:0; }
+ .basketball-print-sheet .bb-full-roster { padding:3px 0; }
+ .basketball-print-sheet .bb-roster-note { font-size:6.3pt; line-height:1.05; margin:1px 0 2px; }
+ .basketball-print-sheet .bb-print-player-stats th,.basketball-print-sheet .bb-print-player-stats td { font-size:6.3pt; padding:0 1px; line-height:1; }
+ .basketball-print-sheet .bb-lincoln-player-stats tbody td { height:16px; padding:0 1px; }
+ .basketball-print-sheet .bb-opponent-page { break-before:auto; margin:2px 0 0; }
+ .basketball-print-sheet .bb-opponent-page .bb-print-player-stats tbody td { height:11px; padding:0 1px; }
+ .basketball-print-sheet .bb-running-score { padding:3px 0 0; break-inside:avoid; }
+ .basketball-print-sheet .bb-running-score p { font-size:7pt; margin:0 0 2px; }
+ .basketball-print-sheet .bb-running-score th { height:14px; font-size:7pt; }
+ .basketball-print-sheet .bb-running-score td { height:.8in; }
+ .basketball-print-sheet footer { font-size:6pt; margin-top:2px; }
+}
