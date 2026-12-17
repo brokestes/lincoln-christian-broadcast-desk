@@ -40,7 +40,7 @@ Object.keys(games).forEach(function(sport){
  players.forEach(function(p){var existing=feed.players.find(function(x){return x.name.toLowerCase()===p.name.toLowerCase();});if(!existing){existing={name:p.name,number:p.number,gp:0};fields.forEach(function(k){existing[k]=0;});feed.players.push(existing);}existing.number=p.number;existing.gp+=1;fields.forEach(function(k){existing[k]=(existing[k]||0)+p[k];});formatPlayer(existing);});
  feed.gameBreakdowns=feed.gameBreakdowns||[];
  feed.gameBreakdowns.push({label:"Dec 15 · Collinsville · "+(sport==="girls-basketball"?"W 51–37":"L 52–70"),warning:"Hudl player rows reflect tagged events; team totals may include events not attributed to a player.",team:{totals:totals,averages:averages(totals,1)},players:players});
- feed.checkedAt="2026-12-16T18:00:00-06:00";
- feed.sourceName+=(sport==="girls-basketball"?"; includes Dec. 15 Collinsville; Dale JV classification remains unconfirmed":"; includes Dec. 15 Collinsville");
+ feed.checkedAt="2026-12-17T08:19:00-06:00";
+ feed.sourceName=sport==="girls-basketball"?"Through Dec. 15 vs Collinsville. Excludes Dale JV and scrimmages. Some events lack player attribution":"Through Dec. 15 vs Collinsville. Hudl film totals use Duncan 41–48 and Capitol Hill 70–29. OSSAA lists 41–47 and 70–28. Lincoln lists 41–48 and 70–28";
 });
 }());
