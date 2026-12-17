@@ -589,3 +589,14 @@ tr:hover td { background: #fffafb; }
 
 /* More writing room for basketball player lines. */
 @media print { .basketball-print-sheet .bb-print-player-stats tbody td { padding-top:4px; padding-bottom:4px; } .basketball-print-sheet .bb-running-score td { height:1.9in; } }
+
+/* Basketball: season numbers and individual scoring space on each line. */
+.basketball-print-sheet .bb-lincoln-player-stats th:nth-child(1){width:3.5%}
+.basketball-print-sheet .bb-lincoln-player-stats th:nth-child(2){width:21%}
+.basketball-print-sheet .bb-lincoln-player-stats th:last-child{width:22%;text-align:center}
+.basketball-print-sheet .bb-lincoln-player-stats .bb-player-tally{border:1px solid #777}
+@media print {
+ .basketball-print-sheet .bb-lincoln-player-stats th,.basketball-print-sheet .bb-lincoln-player-stats td{font-size:6.5pt;padding-left:1px;padding-right:1px}
+ .basketball-print-sheet .bb-lincoln-player-stats tbody td{height:20px;padding-top:2px;padding-bottom:2px}
+ .basketball-print-sheet .bb-running-score td{height:1.25in}
+}
