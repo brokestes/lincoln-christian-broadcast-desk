@@ -16,7 +16,7 @@
         rows:[['','Jayse Smith',1,18],['','Addison Hill',1,14]],
         note:'Dec. 11 only · Smith and Hill scored 32 of 43 against Lincoln. Dale JV excluded.',
         key:'Lincoln scored 50 points in the paint in the 75–43 win. Watch whether Dale can force more jump shots in the rematch.',
-        schedule:'VERIFY BEFORE AIR · Lincoln lists Dec. 18 at 7 PM. OSSAA lists Dec. 17 at 7 PM for Dale and also lists Lincoln vs Sequoyah at 6 PM that day.',scheduleURL:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=181239'},
+        schedule:'VERIFY BEFORE AIR · Lincoln and Dale OSSAA list Dec. 18 at 7 PM.',scheduleURL:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=181239'},
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=176663',
         games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',59,10]],
@@ -39,7 +39,7 @@
         note:'Four films through Dec. 12 · Nash 19.8 PPG, Skaggs 14.3. Millwood film excluded (63–54 vs 63–56).',
         caveat:'OSSAA shows 6–1 including Ardmore JV and two identical Kingston entries. Counted Kingston once and excluded JV.',
         key:'Lincoln made 10 threes against Collinsville but gave up 20 turnovers. Track whether Lincoln can keep that perimeter production while cutting empty possessions.',
-        schedule:'VERIFY BEFORE AIR · Dec. 18 tip disputed. Lincoln’s OSSAA entry says 8:30 PM and Dale’s says 5:30 PM. Lincoln athletics lists TBA.',scheduleURL:lcB}
+        schedule:'VERIFY BEFORE AIR · Dec. 18 tip disputed. Lincoln athletics and Lincoln OSSAA list 8:30 PM. Dale OSSAA lists 5:30 PM.',scheduleURL:lcB}
     }
   };
   window.basketballScout=function(sport,game){

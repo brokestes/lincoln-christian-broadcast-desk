@@ -17,6 +17,7 @@
    e.result='W, 51-37';e.providerStatus=e.status;e.status='completed';
    e.resultProvenance={source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=178159',checkedAt:'2026-12-17T03:46:15.728Z',note:'OSSAA lists Collinsville losing 37–51; Hudl game report also records a 51–37 Lincoln win. School schedule was blank at check.'};
   });
+  var boys=value.sports['boys-basketball'];if(boys)boys.events.forEach(function(e){if(e.id==='official-boys-basketball-5941'&&e.date==='2026-12-17'&&/sequoyah/i.test(e.opponent)&&!e.result&&e.status!=='cancelled'){e.result='L, 40-56';e.status='completed';e.resultProvenance={source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=184208',checkedAt:'2026-12-18T14:15:00Z',note:'Sequoyah OSSAA lists 56–40. Hudl tags 55–40; confirm final.'};}});
   ['girls-basketball','boys-basketball'].forEach(function(sport){
     var schedule=value.sports[sport];if(!schedule)return;
     schedule.events.forEach(function(e){
@@ -28,8 +29,8 @@
       if(e.id==='official-girls-basketball-5616'&&e.date==='2026-12-28'&&(/Tournament of Champions.*TBA|^TBA$/i.test(e.opponent)||/bixby/i.test(e.opponent))){
         e.opponent='Bixby';if(!e.time)e.time='19:00';e.deskNote='Tournament of Champions · BOK Center bracket';
       }
-      if(e.id==='official-boys-basketball-5942'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent)&&!e.time)e.deskNote='OSSAA conflict · 5:30 or 8:30 PM CT';
-      if(e.id==='official-girls-basketball-5614'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='Verify date · OSSAA lists Dec. 17';
+      if(e.id==='official-boys-basketball-5942'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='OSSAA conflict · 5:30 or 8:30 PM CT';
+      if(e.id==='official-girls-basketball-5614'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='Dec. 18 · 7 PM listed by Lincoln and Dale OSSAA';
     });
   });
   return value;
