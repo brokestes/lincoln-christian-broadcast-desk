@@ -91,11 +91,11 @@
 
     var scout=window.basketballScout && window.basketballScout(sport,game);
     if(scout){
-      var girls=sport==='girls-basketball', checked='Checked Dec. 17, 2026', hudl='https://www.hudl.com/reports/teams/'+(girls?'162299':'14289')+'/stats';
+      var girls=sport==='girls-basketball', checked='Checked Dec. 19, 2026', hudl='https://www.hudl.com/reports/teams/'+(girls?'162299':'14289')+'/stats';
       result.keys.unshift(entry(scout.schedule,scout.scheduleURL,checked,'Schedule'));
       result.opponentStory.unshift(entry(scout.summaryText+'. '+(scout.caveat||''),scout.url,'Through Dec. 15 · '+checked,'OSSAA'));
       result.opponentStory.push(entry(scout.note,scout.source,checked,scout.rows?'Hudl sample':'OSSAA'));
-      result.lincolnStory.unshift(entry(girls?'Lincoln beat Collinsville 51–37 on Dec. 15 behind 22 from Azariah Woodruff. Against four varsity opponents Lincoln is 3–1, averaging 61.8 points and allowing 43.8. OSSAA includes the separate 96–17 Dale JV win in its 4–1 record.':'Lincoln fell to Sequoyah on Dec. 17. Hudl tags 40–55 while Sequoyah OSSAA lists 40–56. Keller Tarp scored 17. The six-game Hudl sample averages 49.8 points and 18.7 turnovers.',hudl,checked,'Lincoln Hudl'));
+      result.lincolnStory.unshift(entry(girls?'Lincoln lost 55–48 to Sequoyah on Dec. 17, with 23 points from Azariah Woodruff in Hudl. Dale OSSAA reports Lincoln won 62–38 on Dec. 18. Hudl team and player stats cover five varsity games through Dec. 17, excluding Dale JV.':'Lincoln lost 71–29 to Dale on Dec. 18, per Hudl and Dale OSSAA. Hudl tags the prior Sequoyah game 40–55 while Sequoyah OSSAA lists 40–56. The seven-game Hudl sample averages 46.9 points.',hudl,checked,'Lincoln Hudl'));
       if(scout.key)result.keys.push(entry(scout.key,hudl,'Analysis · '+checked,'Hudl'));
       if(game.date==="2026-12-17")result.opponentStory.push(entry(girls?'SEQUOYAH GIRLS · Prep Girls Hoops lists Kobey Kirk and Brenly Lamb, but this is a partial player listing, not a full game-day roster.':'SEQUOYAH BOYS · MaxPreps publishes a 16-player 2026–27 roster; confirm game-day lineup and uniform numbers.',girls?'https://prepgirlshoops.com/team/ok/sequoyah-tahlequah/':'https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/roster/','Current public roster/listing checked Dec. 15, 2026',girls?'Prep Girls Hoops':'MaxPreps roster'));
       if(girls&&game.date==='2026-12-17')result.opponentStory.push(entry('Lincoln won last season’s meeting 75–39.','https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/girls/','2025–26 · checked Dec. 14','MaxPreps'));

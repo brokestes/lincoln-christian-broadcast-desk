@@ -18,6 +18,12 @@
    e.resultProvenance={source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=178159',checkedAt:'2026-12-17T03:46:15.728Z',note:'OSSAA lists Collinsville losing 37–51; Hudl game report also records a 51–37 Lincoln win. School schedule was blank at check.'};
   });
   var boys=value.sports['boys-basketball'];if(boys)boys.events.forEach(function(e){if(e.id==='official-boys-basketball-5941'&&e.date==='2026-12-17'&&/sequoyah/i.test(e.opponent)&&!e.result&&e.status!=='cancelled'){e.result='L, 40-56';e.status='completed';e.resultProvenance={source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=184208',checkedAt:'2026-12-18T14:15:00Z',note:'Sequoyah OSSAA lists 56–40. Hudl tags 55–40; confirm final.'};}});
+  var corrections=[
+  {sport:'girls-basketball',id:'official-girls-basketball-5615',date:'2026-12-17',opponent:/sequoyah/i,result:'L, 48-55',source:'https://sports.yahoo.com/high-school-sports/articles/lady-indians-dig-themsevles-deficit-045900807.html',note:'Tahlequah Daily Press and Hudl report a 55–48 Sequoyah win.'},
+  {sport:'girls-basketball',id:'official-girls-basketball-5614',date:'2026-12-18',opponent:/dale/i,result:'W, 62-38',source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=178511',note:'Dale OSSAA lists a 62–38 Lincoln win. Hudl game report not yet posted.'},
+  {sport:'boys-basketball',id:'official-boys-basketball-5942',date:'2026-12-18',opponent:/dale/i,result:'L, 29-71',source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=178510',note:'Dale OSSAA and Hudl agree on 71–29.'}
+  ];
+  corrections.forEach(function(c){var s=value.sports[c.sport];if(!s)return;s.events.forEach(function(e){if(e.id!==c.id||e.date!==c.date||!c.opponent.test(e.opponent)||e.status==='cancelled'||e.result)return;e.result=c.result;e.status='completed';e.resultProvenance={source:c.source,checkedAt:'2026-12-19T14:10:00Z',note:c.note};});});
   ['girls-basketball','boys-basketball'].forEach(function(sport){
     var schedule=value.sports[sport];if(!schedule)return;
     schedule.events.forEach(function(e){
