@@ -317,7 +317,7 @@
           return;
         }
       }
-      var description = selectedGame ? 'Hudl game report: '+selectedGame.label+'. '+(selectedGame.warning || 'Team totals may include events not assigned to a player.') : (feed.sourceName || '')+'. Season totals and per-game averages cover '+feed.games+' Hudl games.';
+      var description = selectedGame ? 'Hudl game report: '+selectedGame.label+'. '+(selectedGame.warning || 'Team totals may include events not assigned to a player.') : (feed.sourceName || '').replace(/\.$/,'')+'. Season totals and per-game averages cover '+feed.games+' Hudl games.';
       el.innerHTML = '<section class="stat-team basketball-stat-team"><div class="stat-source"><strong>Lincoln Christian '+html(sportLabels[state.activeSport].toLowerCase())+' · '+html(feed.season)+' · '+(selectedGame ? html(selectedGame.label) : html(feed.games)+' recorded games')+'</strong><p>Hudl source checked '+html(window.LincolnWeekly ? window.LincolnWeekly.stamp(feed.checkedAt) : feed.checkedAt)+'. '+html(description)+'</p><a href="'+html(feed.source)+'" target="_blank" rel="noreferrer">Open Hudl report ↗</a></div>'+picker+'<section class="basketball-team-summary"><h3>'+(selectedGame?'Team game summary':'Team season summary')+'</h3><div class="basketball-stat-cards">'+cards.map(function(c){return '<div><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div></section><section><h3>'+(selectedGame?'Player game stats':'Player season totals / averages')+'</h3><div class="table-scroll"><table class="basketball-player-table"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>'+(selectedGame?'PTS':'PTS / PPG')+'</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></section>';
       if (opponentEl && window.LincolnBasketballSheet) opponentEl.innerHTML = window.LincolnBasketballSheet.renderOpponent(game,state.activeSport,html);
       return;
@@ -566,6 +566,17 @@
     var sportName = sportLabels[state.activeSport];
     var publicRecord=function(name){return state.activeSport==='football'&&window.LincolnWeekly?window.LincolnWeekly.pregameRecord(name,game):'';};
     var lincolnRecord=publicRecord('Lincoln Christian')||game.lincolnRecord,opponentRecord=publicRecord(game.opponent)||game.opponentRecord;
+    var scout=window.basketballScout && window.basketballScout(state.activeSport,game);
+    if(scout && scout.checked && scout.games.length){
+      var wins=scout.games.filter(function(g){return g[2]>g[3];}).length;
+      opponentRecord=opponentRecord||wins+'–'+(scout.games.length-wins)+' · '+scout.through;
+      var results=currentSportData().games.filter(function(g){
+        return g.scheduleSourceId && g.date<game.date && g.status!=='cancelled' && g.scheduleKind!=='Scrimmage' &&
+          !/\bJV\b/i.test(g.opponent) && g.publicSchedule && /^[WL][, ]/.test(g.publicSchedule.result);
+      });
+      var won=results.filter(function(g){return g.publicSchedule.result[0]==='W';}).length;
+      if(results.length)lincolnRecord=lincolnRecord||won+'–'+(results.length-won)+' · varsity finals';
+    }
     var context = game.scheduleKind === 'Scrimmage' ? 'Scrimmage' : game.scheduleSourceId && !game.district ? 'School schedule' : game.district ? (state.activeSport === "football" ? "Class 2A-I District 3" : "Conference game") : "Non-district";
     function recordMarkup(record) { var parts=(record || 'Record not entered').split(' · ');var isRecord=/^\d+\s*[–-]\s*\d+/.test(parts[0]);return '<strong class="booth-record'+(isRecord?'':' booth-record-text')+'">'+html(parts[0])+(parts[1]?' <small>'+html(parts.slice(1).join(' · '))+'</small>':'')+'</strong>'; }
     document.getElementById("matchupHero").innerHTML =
@@ -662,7 +673,7 @@
       var resultClass = result.indexOf("W") === 0 ? "result-win" : (result.indexOf("L") === 0 ? "result-loss" : "");
       return '<tr class="game-row' + (game.id === activeId ? " active" : "") + '"><td><strong>' + html(formatDate(game.date).month + " " + formatDate(game.date).day) + '</strong><small>' + html(formatDate(game.date).dow) + ' · ' + html(displayGameTime(game.time)) + '</small></td>' +
         '<td><strong>' + html(game.opponent) + '</strong><small>' + html(game.mascot) + '</small></td><td>' + html(game.site) + '</td><td>' + (game.district ? "Yes" : "—") + '</td>' +
-'<td class="' + resultClass + '">' + '<strong>' + html(result || (game.scheduleKind==='Scrimmage'?'Scrimmage · no result':game.date<new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())?'Final not posted':"Upcoming")) + '</strong>' + (game.deskNote?'<small>'+html(game.deskNote)+' · Dec. 17 check</small>':'') + (game.status==='cancelled'?'<small>'+html(game.confirmedUpdate&&game.confirmedUpdate.provenance||'Source marks this game cancelled')+'</small>'+(game.publishedAward?'<small>'+awardMarkup(game)+'</small>':''):game.publicSchedule&&game.publicSchedule.note&&result?'<small>'+html(game.publicSchedule.note)+(game.publicSchedule.source?' <a href="'+html(game.publicSchedule.source)+'" target="_blank" rel="noreferrer">Result source ↗</a>':'')+'</small>':game.publicSchedule&&game.result&&scoreKey(game.result)!==scoreKey(result)&&result?'<small>Saved result: '+html(game.result)+' · differs from school feed</small>':'') + '</td><td><div class="prep-meter" title="' + pct + '% ready"><i style="width:' + pct + '%"></i></div></td>' +
+'<td class="' + resultClass + '">' + '<strong>' + html(result || (game.scheduleKind==='Scrimmage'?'Scrimmage · no result':game.date<new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())?'Final not posted':"Upcoming")) + '</strong>' + (game.deskNote?'<small>'+html(game.deskNote)+'</small> ':'') + (game.status==='cancelled'?'<small>'+html(game.confirmedUpdate&&game.confirmedUpdate.provenance||'Source marks this game cancelled')+'</small>'+(game.publishedAward?'<small>'+awardMarkup(game)+'</small>':''):game.publicSchedule&&game.publicSchedule.note&&result?'<small>'+html(game.publicSchedule.note)+(game.publicSchedule.source?' <a href="'+html(game.publicSchedule.source)+'" target="_blank" rel="noreferrer">Result source ↗</a>':'')+'</small>':game.publicSchedule&&game.result&&scoreKey(game.result)!==scoreKey(result)&&result?'<small>Saved result: '+html(game.result)+' · differs from school feed</small>':'') + '</td><td><div class="prep-meter" title="' + pct + '% ready"><i style="width:' + pct + '%"></i></div></td>' +
         '<td><button class="open-game" data-open-game="' + game.id + '">Open</button></td></tr>';
     }).join("");
     var check=data.scheduleCheck;
@@ -1070,6 +1081,12 @@
       if(!game){game=makeGame(event.id,event.date,event.opponent,'',event.site,event.venue,event.district,'');game.stats=sport==='football'?footballStats():basketballStats();game.sources=[{name:'Official Lincoln '+sportLabels[sport]+' schedule',url:schedule.source,note:'Public school schedule'}];data.games.push(game);}
       if((/^official-boys-basketball-594[12]$/.test(event.id)&&/^NSU Showcase\s*-\s*(TBA)?$/i.test(game.opponent))||
          (event.id==='official-girls-basketball-5616'&&/Tournament of Champions.*TBA/i.test(game.opponent)))game.opponent=event.opponent;
+      // Refresh only a saved placeholder on the same official basketball event.
+      if (sport!=='football' && event.sourceId && (game.id===event.id || game.scheduleSourceId===event.sourceId) &&
+          game.date===event.date && /^(?:TBA|(?:Duncan Tournament|NSU Showcase|Tournament of Champions BOK|Lincoln Winter Classic|Purcell Tournament)\s*-\s*(?:TBA)?)$/i.test(game.opponent.trim()) &&
+          event.opponent && !/\bTBA\b|-\s*$/i.test(event.opponent)) {
+        game.opponent=event.opponent;
+      }
       game.deskNote=event.deskNote||'';
       game.date=event.date;game.time=event.time||'';game.site=event.site;if(event.district)game.district=true;if(event.venue)game.venue=event.venue;
       game.scheduleSourceId=event.sourceId;game.scheduleKind=event.kind;game.status=event.status;game.confirmedUpdate=event.confirmedUpdate||null;game.publishedAward=event.publishedAward||null;

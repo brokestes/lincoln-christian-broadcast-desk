@@ -28,19 +28,18 @@
     var schedule=value.sports[sport];if(!schedule)return;
     schedule.events.forEach(function(e){
       if(e.status==='cancelled')return;
-      if(e.id==='official-girls-basketball-5614'&&e.date==='2026-12-18'&&/dale/i.test(e.opponent)&&e.result==='W, 62-38')e.deskNote='OSSAA final · Hudl stats pending as of Dec. 20';
       if(e.result)return;
       if(((e.id==='official-girls-basketball-5617'&&e.date==='2026-12-29')||(e.id==='official-girls-basketball-5618'&&e.date==='2026-12-30'))&&/TBA/i.test(e.opponent)&&!e.time){
-        e.deskNote='BOK Center · bracket pending. OSSAA lists 6 PM, unconfirmed by the event schedule.';
+        e.deskNote='BOK Center · bracket pending · OSSAA 6 PM placeholder conflicts with BOK schedule (Dec. 20 check)';
       }
-      if(e.id==='official-girls-basketball-5619'&&e.date==='2027-01-05'&&/holland hall/i.test(e.opponent)&&e.time==='18:00')e.deskNote='Lincoln lists 6 PM · OSSAA lists 6:15 PM · confirm tip';
+      if(e.id==='official-girls-basketball-5619'&&e.date==='2027-01-05'&&/holland hall/i.test(e.opponent)&&e.time==='18:00')e.deskNote='Lincoln lists 6 PM · OSSAA lists 6:15 PM · confirm tip (Dec. 20 check)';
 
       if(e.id==='official-boys-basketball-5941'&&e.date==='2026-12-17'&&(/^(NSU Showcase\s*-\s*(TBA)?|TBA)$/i.test(e.opponent)||/sequoyah/i.test(e.opponent))){
         if(!/sequoyah/i.test(e.opponent))e.opponent='Sequoyah Tahlequah';
         if(!e.time){e.time='19:30';e.deskNote='OSSAA · confirm venue';}
       }
       if(e.id==='official-girls-basketball-5616'&&e.date==='2026-12-28'&&(/Tournament of Champions.*TBA|^TBA$/i.test(e.opponent)||/bixby/i.test(e.opponent))){
-        e.opponent='Bixby';if(!e.time)e.time='19:00';e.deskNote='Tournament of Champions · BOK Center bracket';
+        e.opponent='Bixby';if(!e.time)e.time='19:00';e.deskNote='Tournament of Champions · BOK Center bracket · verified Dec. 20';
       }
       if(e.id==='official-boys-basketball-5942'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='OSSAA conflict · 5:30 or 8:30 PM CT';
       if(e.id==='official-girls-basketball-5614'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='Dec. 18 · 7 PM listed by Lincoln and Dale OSSAA';
