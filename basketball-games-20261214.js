@@ -10,6 +10,8 @@
     if(!feed) return;
     feed.gameBreakdowns=games[sport].map(function(game){
       var totals={}; teamFields.forEach(function(k,i){totals[k]=game.team[i];});
+      // Verified varsity splits in Hudl on Dec. 20. JV is a separate report.
+      if(!/\bJV\b/i.test(game.label))totals.dreb=totals.reb-totals.oreb;
       var averages={fgPct:pct(totals.fgm,totals.fga),threePct:pct(totals.threeM,totals.threeA),ftPct:pct(totals.ftm,totals.fta)};
       var players=game.players.map(function(row){
         var p={number:row[0],name:row[1],gp:1};playerFields.forEach(function(k,i){p[k]=row[i+2];});

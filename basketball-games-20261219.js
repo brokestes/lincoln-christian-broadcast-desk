@@ -11,7 +11,8 @@ if(players.reduce(function(s,p){return s+p.pts},0)!==total.pf)throw Error("Playe
 Object.keys(total).forEach(function(k){f.team.totals[k]=(f.team.totals[k]||0)+total[k]});f.games++;f.team.averages=averages(f.team.totals,f.games);
 players.forEach(function(p){var old=f.players.find(function(q){return q.name.toLowerCase()===p.name.toLowerCase()});if(!old){old={name:p.name,number:p.number,gp:0};fields.forEach(function(k){old[k]=0});f.players.push(old)}if(p.number)old.number=p.number;old.gp++;fields.forEach(function(k){old[k]=(old[k]||0)+p[k]});old.ppg=avg(old.pts,old.gp);old.fgPct=pct(old.fgm,old.fga);old.threePct=pct(old.threeM,old.threeA);old.ftPct=pct(old.ftm,old.fta)});
 f.gameBreakdowns.push({label:"Dec 17 · Sequoyah Tahlequah · L 48–55",warning:"Hudl flags unidentified athletes. Tagged player points reconcile to 48; other team events may be unattributed.",team:{totals:total,averages:averages(total,1)},players:players});
-f.checkedAt="2026-12-19T08:10:00-06:00";f.sourceName="Through Dec. 17, five varsity Hudl films. Dale JV excluded. Hudl flags unidentified athletes. Dec. 18 Dale final is not yet in the film sample.";
+f.checkedAt="2026-12-20T08:15:00-06:00";f.sourceName="Through Dec. 17, five varsity Hudl films. Dale JV excluded. Hudl flags unidentified athletes. Dec. 18 Dale W 62–38 is a final only. Collinsville updated to seven assists.";
+f.pendingFinal={label:"Dec 18 · Dale · W 62–38 (Hudl pending)",url:"https://ossaarankings.com/Default.aspx?sel=teamschedule&t=181239"};
 }());
 (function(){"use strict";
 var f=window.LincolnBasketball&&window.LincolnBasketball.forSport("boys-basketball");
@@ -26,5 +27,5 @@ if(players.reduce(function(s,p){return s+p.pts},0)!==total.pf)throw Error("Playe
 Object.keys(total).forEach(function(k){f.team.totals[k]=(f.team.totals[k]||0)+total[k]});f.games++;f.team.averages=averages(f.team.totals,f.games);
 players.forEach(function(p){var old=f.players.find(function(q){return q.name.toLowerCase()===p.name.toLowerCase()});if(!old){old={name:p.name,number:p.number,gp:0};fields.forEach(function(k){old[k]=0});f.players.push(old)}if(p.number)old.number=p.number;old.gp++;fields.forEach(function(k){old[k]=(old[k]||0)+p[k]});old.ppg=avg(old.pts,old.gp);old.fgPct=pct(old.fgm,old.fga);old.threePct=pct(old.threeM,old.threeA);old.ftPct=pct(old.ftm,old.fta)});
 f.gameBreakdowns.push({label:"Dec 18 · Dale · L 29–71 (Hudl film)",warning:"Hudl tagged score. Player points match 29. Team totals may include unassigned events.",team:{totals:total,averages:averages(total,1)},players:players});
-f.checkedAt="2026-12-19T08:10:00-06:00";f.sourceName="Through Dec. 18, seven Hudl films. Sequoyah film 40–55 differs from OSSAA 40–56. Duncan and Capitol Hill finals also differ by source.";
+f.checkedAt="2026-12-20T08:15:00-06:00";f.sourceName="Through Dec. 18, seven Hudl films. Sequoyah film 40–55 differs from OSSAA 40–56. Duncan film 41–48 vs OSSAA 41–47. Capitol Hill film 70–29 vs OSSAA 70–28.";
 }());

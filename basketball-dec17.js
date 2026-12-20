@@ -19,12 +19,28 @@
         schedule:'VERIFY BEFORE AIR · Lincoln and Dale OSSAA list Dec. 18 at 7 PM.',scheduleURL:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=181239'},
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=176663',
-        games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',59,10]],
-        rows:[['1','Kourtney Wright',1,18],['22','Kerrington Campbell',1,14],['2','Hallie Jewell',1,8],['5','Avery Iliff',1,8],['20','Heidi Gruenwald',1,5],['4','Payton Neffendorf',1,2],['13','Sadie Texter',1,0]],
-        note:'Dec. 12 only · Wright 18 and Campbell 14 in the 58–55 loss to North Little Rock.',
+        games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',60,10],['12/18','Midwest City',60,45],['12/19','Greenwood (AR)',54,43]],
+        checked:'Dec. 20, 2026',through:'Dec. 19',
+        // Number, player, GP, points, FGM/A, 3PM/A, FTM/A, rebounds, assists
+        rows:[['1','Kourtney Wright',1,18,5,20,3,10,5,5,2,3],['22','Kerrington Campbell',1,14,4,11,2,6,4,4,7,5],['2','Hallie Jewell',1,8,3,5,2,3,0,0,2,0],['5','Avery Iliff',1,8,2,7,2,5,2,2,2,2],['20','Heidi Gruenwald',1,5,1,1,0,0,3,3,3,0],['4','Payton Neffendorf',1,2,1,4,0,1,0,0,5,2],['13','Sadie Texter',1,0,0,3,0,3,0,0,0,0]],
+        team:{pf:55,pa:58,fg:'16/51',three:'9/28',ft:'14/14',reb:23,ast:12,to:7},
+        note:'Dec. 12 vs North Little Rock only · Wright 18 points, Campbell 14 points, 7 rebounds and 5 assists. All 55 points accounted for.',
+        caveat:'Three straight wins. OSSAA now lists Putnam City West as 60–10, previously 59–10.',
+        key:'Finish the stop. Bixby had 15 offensive rebounds and 18 second-chance points against North Little Rock. Track how often Lincoln gets the first rebound after a perimeter miss.',
         schedule:'Tournament of Champions · Dec. 28 at 7 PM CT, BOK Center. Later pairings depend on results.',scheduleURL:'https://www.bokcenter.com/events/detail/tournament-of-champions-61'}
     },
     'boys-basketball':{
+      '2027-01-05':{name:'Holland Hall',match:/holland hall/i,coach:'Teddy Owens',rank:10,
+        url:'https://www.ossaarankings.com/PrintSchedule.aspx?sel=ts&t=186958',
+        checked:'Dec. 20, 2026',through:'Dec. 19',
+        games:[['12/01','Fairland',50,35],['12/05','Regent Prep',75,50],['12/08','Inola',58,52],['12/10','Collinsville',63,62],['12/12','Fort Gibson (OT)',62,64],['12/15','Metro Christian',46,53],['12/18','Cascia Hall',37,87],['12/19','Sand Springs',42,64]],
+        rows:[['24','Layton Owens',2,45,15,29,6,13,9,12,11,9],['1','Mekko Coon',2,16,7,12,2,4,0,0,3,4],['2','Kobe Colbert',2,13,5,10,3,7,0,0,2,4],['11','Slone Synar',2,11,5,16,0,0,1,1,20,3],['12','Jarrett Johnson',2,8,3,7,2,5,0,0,2,0],['23','Trevor Toole',2,8,4,11,0,3,0,0,6,1],['21','Carson Hackett',2,3,1,2,0,1,1,3,1,0],['42','Camdon Cool',2,3,1,3,1,3,0,0,1,0]],
+        team:{pf:109,pa:115,fg:'42/91',three:'14/36',ft:'11/16',reb:50,ast:21,to:25},
+        note:'Dec. 10 vs Collinsville and Dec. 15 vs Metro only · Owens 45 points and 9 assists. Synar 20 rebounds. Named players scored 107 of 109. Hudl credits 2 to unidentified #31.',
+        caveat:'Four straight losses after a 4–0 start. The Dec. 31 Casady game precedes Lincoln.',
+        key:'Owens hit 6 of 13 threes in two films. Watch who takes him on switches and who boxes out Synar, who grabbed eight offensive rebounds in those games.',
+        schedule:'Jan. 5 at Holland Hall · 7:30 PM CT. Both schedules agree.',scheduleURL:'https://lcssports.com/sports/boys-basketball/schedule'},
+
       '2026-12-17':{name:seq,match:/sequoyah/i,coach:'Zac Briscoe',rank:5,
         url:'https://www.ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=184208',
         games:[['12/01','North Rock Creek',98,43],['12/04','Kellyville',82,36],['12/08','Roland',70,65],['12/10','Eufaula',52,62],['12/11','Glenpool',69,46],['12/12','Kiefer',65,35],['12/15','Keys',49,38]],
@@ -47,10 +63,13 @@
     if(!d||!d.match.test(game.opponent)||/\bJV\b/i.test(game.opponent))return null;
     var n=d.games.length,pf=0,pa=0,w=0,last=d.games[n-1];
     d.games.forEach(function(g){pf+=g[2];pa+=g[3];if(g[2]>g[3])w++;});
-    var summary=(d.rank?'3A No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · Dec. 15 vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3];
+    var summary=(d.rank?'3A No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3];
     var hudl='https://www.hudl.com/reports/teams/'+(sport==='girls-basketball'?'162299':'14289')+'/stats';
     return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.rows?hudl:d.url,
-      sourceName:(d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked Dec. 17, 2026',
-      players:(d.rows||[]).map(function(r){return {number:r[0],name:r[1],gp:r[2],pts:r[3],ppg:(r[3]/r[2]).toFixed(1)};})});
+      sourceName:(d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),
+      players:(d.rows||[]).map(function(r){var p={number:r[0],name:r[1],gp:r[2],pts:r[3],ppg:(r[3]/r[2]).toFixed(1)};
+        function pct(m,a){return a?(100*m/a).toFixed(1)+'%':'—';}
+        if(r.length===12){p.fgPct=pct(r[4],r[5]);p.threePct=pct(r[6],r[7]);p.ftPct=pct(r[8],r[9]);p.reb=r[10];p.ast=r[11];}
+        return p;})});
   };
 }());

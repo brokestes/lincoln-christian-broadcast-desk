@@ -1,15 +1,15 @@
 (function(){
 "use strict";
-// Hudl reports for Dec. 15, checked Dec. 16. Team totals can include unattributed events.
+// Hudl reports for Dec. 15, girls assists rechecked Dec. 20. Team totals can include unattributed events.
 var fields=["pts","fgm","fga","threeM","threeA","ftm","fta","reb","oreb","ast","turnovers","steals","blocks","charges"];
 var games={
-"girls-basketball":{team:[51,37,18,38,3,11,12,14,19,4,15,4,17,15,0,0],players:[
+"girls-basketball":{team:[51,37,18,38,3,11,12,14,19,4,15,7,17,15,0,0],players:[
 ["0","Ivey Wheeler",6,2,7,0,4,2,2,1,0,0,4,2,0,0],
-["2","Leah Moore",2,1,2,0,0,0,0,1,1,0,1,1,0,0],
+["2","Leah Moore",2,1,2,0,0,0,0,1,1,1,1,1,0,0],
 ["4","Azariah Woodruff",22,7,14,1,2,7,8,2,0,2,6,2,0,0],
-["25","Jayla Albert",8,3,7,0,0,2,2,3,0,2,2,3,0,0],
+["25","Jayla Albert",8,3,7,0,0,2,2,3,0,3,2,3,0,0],
 ["33","Hayleigh Michalec",4,2,2,0,0,0,0,5,0,0,1,2,0,0],
-["1","Lauren Still",3,1,1,0,0,1,2,1,1,0,0,3,0,0],
+["1","Lauren Still",3,1,1,0,0,1,2,1,1,1,0,3,0,0],
 ["5","Reese Nelson",6,2,5,2,5,0,0,1,1,0,2,2,0,0],
 ["20","Emery Wheeler",0,0,0,0,0,0,0,1,0,0,1,0,0,0]]},
 "boys-basketball":{team:[52,70,19,47,10,23,4,6,24,7,17,10,20,1,0,0],players:[
