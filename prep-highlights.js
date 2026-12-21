@@ -93,7 +93,7 @@
     if(scout){
       var girls=sport==='girls-basketball', checked='Checked '+(scout.checked||'Dec. 19, 2026'), hudl='https://www.hudl.com/reports/teams/'+(girls?'162299':'14289')+'/stats';
       result.keys.unshift(entry(scout.schedule,scout.scheduleURL,checked,'Schedule'));
-      result.opponentStory.unshift(entry(scout.summaryText+'. '+(scout.caveat||''),scout.url,'Through '+(scout.through||'Dec. 15')+' · '+checked,'OSSAA'));
+      result.opponentStory.unshift(entry(scout.summaryText+'. '+(scout.caveat||''),scout.url,'Through '+(scout.through||'Dec. 15')+' · Checked '+(scout.resultsChecked||scout.checked||'Dec. 17, 2026'),'OSSAA'));
       result.opponentStory.push(entry(scout.note,scout.source,checked,scout.rows?'Hudl sample':'OSSAA'));
       result.lincolnStory.unshift(entry(girls?'Lincoln lost 55–48 to Sequoyah on Dec. 17, with 23 points from Azariah Woodruff in Hudl. Dale OSSAA reports Lincoln won 62–38 on Dec. 18. Hudl team and player stats cover five varsity games through Dec. 17, excluding Dale JV.':'Lincoln lost 71–29 to Dale on Dec. 18, per Hudl and Dale OSSAA. Hudl tags the prior Sequoyah game 40–55 while Sequoyah OSSAA lists 40–56. The seven-game Hudl sample averages 46.9 points.',hudl,checked,'Lincoln Hudl'));
       if(scout.checked)result.lincolnStory.push(entry(girls?'Lincoln is 4–2 against varsity opponents, scoring 357 and allowing 268. OSSAA includes Dale JV in its 5–2 record.':'Lincoln is 1–6. OSSAA lists Duncan 41–47, Capitol Hill 70–28 and Sequoyah 40–56. The film totals use 41–48, 70–29 and 40–55.', 'https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t='+(girls?'181239':'181238'),checked,'OSSAA'));
