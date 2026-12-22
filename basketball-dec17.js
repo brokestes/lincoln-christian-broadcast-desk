@@ -20,19 +20,23 @@
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=176663',
         games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',60,10],['12/18','Midwest City',60,45],['12/19','Greenwood (AR)',54,43]],
-        checked:'Dec. 20, 2026',resultsChecked:'Dec. 21, 2026',through:'Dec. 19',
+        checked:'Dec. 20, 2026',resultsChecked:'Dec. 22, 2026',through:'Dec. 19',
         // Number, player, GP, points, FGM/A, 3PM/A, FTM/A, rebounds, assists
         rows:[['1','Kourtney Wright',1,18,5,20,3,10,5,5,2,3],['22','Kerrington Campbell',1,14,4,11,2,6,4,4,7,5],['2','Hallie Jewell',1,8,3,5,2,3,0,0,2,0],['5','Avery Iliff',1,8,2,7,2,5,2,2,2,2],['20','Heidi Gruenwald',1,5,1,1,0,0,3,3,3,0],['4','Payton Neffendorf',1,2,1,4,0,1,0,0,5,2],['13','Sadie Texter',1,0,0,3,0,3,0,0,0,0]],
         team:{pf:55,pa:58,fg:'16/51',three:'9/28',ft:'14/14',reb:23,ast:12,to:7},
         note:'Dec. 12 vs North Little Rock only · Wright 18 points, Campbell 14 points, 7 rebounds and 5 assists. All 55 points accounted for.',
         caveat:'Three straight wins. OSSAA now lists Putnam City West as 60–10, previously 59–10.',
         key:'Finish the stop. Bixby had 15 offensive rebounds and 18 second-chance points against North Little Rock. Track how often Lincoln gets the first rebound after a perimeter miss.',
-        schedule:'Tournament of Champions · Dec. 28 at 7 PM CT, BOK Center. Later pairings depend on results.',scheduleURL:'https://www.bokcenter.com/events/detail/tournament-of-champions-61'}
+        pollLabel:'3A #3 (Dec 21)',pollNote:'Week 2 · Lincoln is No. 3 in Class 3A with 800 points.',
+        bracket:'Dec. 29 vs Union/Pawhuska · win opener → 7 PM vs winner, loss → noon vs loser. Dec. 30 · 7th 9 AM, 5th noon, 3rd 4 PM, title 7 PM CT.',
+        bracketURL:'https://resources.finalsite.net/images/v1796247825/tulsaschoolsorg/mpneldy6yxazb84xogql/2026GirlsBracket.pdf',
+        schedule:'Tournament of Champions · Dec. 28 at 7 PM CT, BOK Center.',scheduleURL:'https://www.bokcenter.com/events/detail/tournament-of-champions-61'}
     },
     'boys-basketball':{
-      '2027-01-05':{name:'Holland Hall',match:/holland hall/i,coach:'Teddy Owens',rank:10,
+      '2027-01-05':{name:'Holland Hall',match:/holland hall/i,coach:'Teddy Owens',rank:14,
+        pollLabel:'3A outside top 20 (Dec 21)',pollNote:'Week 2 · Lincoln is outside the Class 3A top 20. Holland Hall is No. 14 with 265 points.',
         url:'https://www.ossaarankings.com/PrintSchedule.aspx?sel=ts&t=186958',
-        checked:'Dec. 20, 2026',resultsChecked:'Dec. 21, 2026',through:'Dec. 19',
+        checked:'Dec. 20, 2026',resultsChecked:'Dec. 22, 2026',through:'Dec. 19',
         games:[['12/01','Fairland',50,35],['12/05','Regent Prep',75,50],['12/08','Inola',58,52],['12/10','Collinsville',63,62],['12/12','Fort Gibson (OT)',62,64],['12/15','Metro Christian',46,53],['12/18','Cascia Hall',37,87],['12/19','Sand Springs',42,64]],
         rows:[['24','Layton Owens',2,45,15,29,6,13,9,12,11,9],['1','Mekko Coon',2,16,7,12,2,4,0,0,3,4],['2','Kobe Colbert',2,13,5,10,3,7,0,0,2,4],['11','Slone Synar',2,11,5,16,0,0,1,1,20,3],['12','Jarrett Johnson',2,8,3,7,2,5,0,0,2,0],['23','Trevor Toole',2,8,4,11,0,3,0,0,6,1],['21','Carson Hackett',2,3,1,2,0,1,1,3,1,0],['42','Camdon Cool',2,3,1,3,1,3,0,0,1,0]],
         team:{pf:109,pa:115,fg:'42/91',three:'14/36',ft:'11/16',reb:50,ast:21,to:25},
