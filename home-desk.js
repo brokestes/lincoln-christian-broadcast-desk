@@ -20,10 +20,10 @@
   var boys=value.sports['boys-basketball'];if(boys)boys.events.forEach(function(e){if(e.id==='official-boys-basketball-5941'&&e.date==='2026-12-17'&&/sequoyah/i.test(e.opponent)&&!e.result&&e.status!=='cancelled'){e.result='L, 40-56';e.status='completed';e.resultProvenance={source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=184208',checkedAt:'2026-12-18T14:15:00Z',note:'Sequoyah OSSAA lists 56–40. Hudl tags 55–40; confirm final.'};}});
   var corrections=[
   {sport:'girls-basketball',id:'official-girls-basketball-5615',date:'2026-12-17',opponent:/sequoyah/i,result:'L, 48-55',source:'https://sports.yahoo.com/high-school-sports/articles/lady-indians-dig-themsevles-deficit-045900807.html',note:'Tahlequah Daily Press and Hudl report a 55–48 Sequoyah win.'},
-  {sport:'girls-basketball',id:'official-girls-basketball-5614',date:'2026-12-18',opponent:/dale/i,result:'W, 62-38',source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=181239',note:'Lincoln OSSAA lists a 62–38 win. Girls Hudl report pending Dec. 22.'},
+  {sport:'girls-basketball',id:'official-girls-basketball-5614',date:'2026-12-18',opponent:/dale/i,result:'W, 62-38',source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=181239',note:'OSSAA and Hudl agree on 62–38. Dec. 18 box score available in Stats · checked Dec. 23.'},
   {sport:'boys-basketball',id:'official-boys-basketball-5942',date:'2026-12-18',opponent:/dale/i,result:'L, 29-71',source:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=181238',note:'Lincoln OSSAA and Hudl agree on 71–29.'}
   ];
-  corrections.forEach(function(c){var s=value.sports[c.sport];if(!s)return;s.events.forEach(function(e){if(e.id!==c.id||e.date!==c.date||!c.opponent.test(e.opponent)||e.status==='cancelled'||e.result)return;e.result=c.result;e.status='completed';e.resultProvenance={source:c.source,checkedAt:c.date==='2026-12-18'?'2026-12-22T14:52:00Z':'2026-12-20T14:15:00Z',note:c.note};});});
+  corrections.forEach(function(c){var s=value.sports[c.sport];if(!s)return;s.events.forEach(function(e){if(e.id!==c.id||e.date!==c.date||!c.opponent.test(e.opponent)||e.status==='cancelled'||e.result)return;e.result=c.result;e.status='completed';e.resultProvenance={source:c.source,checkedAt:c.date==='2026-12-18'?'2026-12-23T14:47:00Z':'2026-12-20T14:15:00Z',note:c.note};});});
   ['girls-basketball','boys-basketball'].forEach(function(sport){
     var schedule=value.sports[sport];if(!schedule)return;
     schedule.events.forEach(function(e){
@@ -42,7 +42,7 @@
         e.opponent='Bixby';if(!e.time)e.time='19:00';e.deskNote='Tournament of Champions · BOK Center · TPS bracket verified Dec. 22';
       }
       if(e.id==='official-boys-basketball-5942'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='OSSAA conflict · 5:30 or 8:30 PM CT';
-      if(e.id==='official-girls-basketball-5614'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='Dec. 18 · 7 PM listed by Lincoln and Dale OSSAA · Hudl stats pending Dec. 22';
+      if(e.id==='official-girls-basketball-5614'&&e.date==='2026-12-18'&&/Dale/i.test(e.opponent))e.deskNote='Dec. 18 · 7 PM listed by Lincoln and Dale OSSAA';
     });
   });
   return value;
