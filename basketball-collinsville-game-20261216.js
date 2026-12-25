@@ -41,6 +41,6 @@ Object.keys(games).forEach(function(sport){
  feed.gameBreakdowns=feed.gameBreakdowns||[];
  feed.gameBreakdowns.push({label:"Dec 15 · Collinsville · "+(sport==="girls-basketball"?"W 51–37":"L 52–70"),warning:"Hudl player rows reflect tagged events; team totals may include events not attributed to a player.",team:{totals:totals,averages:averages(totals,1)},players:players});
  feed.checkedAt="2026-12-17T08:19:00-06:00";
- feed.sourceName=sport==="girls-basketball"?"Through Dec. 15 vs Collinsville. Excludes Dale JV and scrimmages. Some events lack player attribution":"Through Dec. 15 vs Collinsville. Hudl film totals use Duncan 41–48 and Capitol Hill 70–29. OSSAA lists 41–47 and 70–28. Lincoln lists 41–48 and 70–28";
+ feed.sourceName=sport==="girls-basketball"?"Through Dec. 15 vs Collinsville. Includes Dec. 10 vs Dale JV. Scrimmages excluded. Some events lack player attribution":"Through Dec. 15 vs Collinsville. Hudl film totals use Duncan 41–48 and Capitol Hill 70–29. OSSAA lists 41–47 and 70–28. Lincoln lists 41–48 and 70–28";
 });
 }());

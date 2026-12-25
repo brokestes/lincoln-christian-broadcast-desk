@@ -312,7 +312,7 @@
       if (pending && !breakdowns.some(function(item){return /Dec 18.*Dale/.test(item.label);})) {
         picker = picker.replace('</select>', '<option value="pending"'+(selection==='pending'?' selected':'')+'>'+html(pending.label)+'</option></select>');
         if (selection==='pending') {
-          el.innerHTML='<section class="stat-team basketball-stat-team">'+picker+'<h3>'+html(pending.label)+'</h3><p>OSSAA final verified Dec. 20, 2026. Hudl has no Dec. 18 girls report yet. Team and player averages exclude this game and Dale JV.</p><a href="'+html(pending.url)+'" target="_blank" rel="noreferrer">OSSAA results ↗</a></section>';
+          el.innerHTML='<section class="stat-team basketball-stat-team">'+picker+'<h3>'+html(pending.label)+'</h3><p>OSSAA final verified Dec. 20, 2026. Hudl has no Dec. 18 girls report yet. Team and player averages exclude this game.</p><a href="'+html(pending.url)+'" target="_blank" rel="noreferrer">OSSAA results ↗</a></section>';
           if(opponentEl)opponentEl.innerHTML='';
           return;
         }
@@ -572,7 +572,7 @@
       opponentRecord=opponentRecord||wins+'–'+(scout.games.length-wins)+' · '+scout.through;
       var results=currentSportData().games.filter(function(g){
         return g.scheduleSourceId && g.date<game.date && g.status!=='cancelled' && g.scheduleKind!=='Scrimmage' &&
-          !/\bJV\b/i.test(g.opponent) && g.publicSchedule && /^[WL][, ]/.test(g.publicSchedule.result);
+          window.LincolnHome.varsityOpponent(state.activeSport,g.date,g.opponent) && g.publicSchedule && /^[WL][, ]/.test(g.publicSchedule.result);
       });
       var won=results.filter(function(g){return g.publicSchedule.result[0]==='W';}).length;
       if(results.length)lincolnRecord=lincolnRecord||won+'–'+(results.length-won)+' · varsity finals';

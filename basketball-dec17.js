@@ -14,7 +14,7 @@
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=178511',
         games:[['11/17','Byng',80,45],['12/01','Latta',57,29],['12/10','Cushing',92,25],['12/11','Lincoln Christian',43,75],['12/12','Kingston',74,47],['12/15','Millwood',49,64]],
         rows:[['','Jayse Smith',1,18],['','Addison Hill',1,14]],
-        note:'Dec. 11 only · Smith and Hill scored 32 of 43 against Lincoln. Dale JV excluded.',
+        note:'Dale varsity · Dec. 11 only. Smith and Hill scored 32 of 43 against Lincoln.',
         key:'Lincoln scored 50 points in the paint in the 75–43 win. Watch whether Dale can force more jump shots in the rematch.',
         schedule:'VERIFY BEFORE AIR · Lincoln and Dale OSSAA list Dec. 18 at 7 PM.',scheduleURL:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=181239'},
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',

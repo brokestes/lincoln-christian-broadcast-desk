@@ -26,7 +26,7 @@ addGame("Dec 18 · Dale · W 62–38","Hudl · Dec. 23. Eight players account fo
   ["20","Emery Wheeler",0,0,0,0,0,0,0,1,0,0,0,0,0,0]
 ],{"pf":62,"pa":38,"fgm":24,"fga":48,"threeM":9,"threeA":25,"ftm":5,"fta":7,"reb":39,"oreb":7,"dreb":32,"ast":17,"turnovers":15,"steals":4,"blocks":0,"charges":0});
 f.checkedAt="2026-12-23T08:47:00-06:00";
-f.sourceName="Six varsity Hudl reports through Dec. 18 · checked Dec. 23. Dale JV excluded. Some events lack player credit. Collinsville updated to seven assists.";
+f.sourceName="Through Dec. 18 · Lincoln varsity includes the Dec. 10 win over Dale JV (96–17), verified against OSSAA Dec. 25. Some events lack player credit. Collinsville updated to seven assists.";
 }());
 (function(){"use strict";
 var f=window.LincolnBasketball&&window.LincolnBasketball.forSport("boys-basketball");
