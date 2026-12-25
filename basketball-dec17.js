@@ -20,11 +20,33 @@
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=176663',
         games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',60,10],['12/18','Midwest City',60,45],['12/19','Greenwood (AR)',54,43]],
-        checked:'Dec. 20, 2026',resultsChecked:'Dec. 23, 2026',through:'Dec. 19',
+        checked:'Dec. 25, 2026',resultsChecked:'Dec. 25, 2026',through:'Dec. 19',
+        statURL:'https://www.maxpreps.com/ok/basketball/girls/26-27/district/6a-district-4/stat-leaders/scoring/gp/?leagueid=cdd3b8b6-913c-413f-bce5-54767e457287',
+        statSourceName:'MaxPreps district leaderboards · season data through nine team games',
+        seasonPlayers:[
+          {number:'1',name:'Kourtney Wright',gp:9,pts:191,ppg:21.2,fgPct:'48%',threePct:'38%',ftPct:'89%',reb:30,ast:22,turnovers:21,steals:14},
+          {number:'22',name:'Kerrington Campbell',gp:9,pts:112,ppg:12.4,fgPct:'41%',threePct:'41%',ftPct:'71%',reb:51,ast:27,turnovers:31,steals:29,blocks:1},
+          {number:'5',name:'Avery Iliff',gp:9,pts:46,ppg:5.1,fgPct:'33%',threePct:'31%',ftPct:'100%',reb:17,ast:20,turnovers:8,blocks:2},
+          {number:'2',name:'Hallie Jewell',gp:9,pts:40,ppg:4.4,fgPct:'36%',threePct:'33%',ftPct:'33%',reb:25,ast:13,turnovers:7},
+          {number:'4',name:'Payton Neffendorf',gp:9,pts:32,ppg:3.6,fgPct:'41%',threePct:'25%',ftPct:'50%',ast:11,turnovers:13,steals:13,blocks:5},
+          {number:'3',name:'Cheyenne Hooks',gp:3,pts:8,ppg:2.7,fgPct:'43%',threePct:'25%',ftPct:'50%',turnovers:2,steals:5},
+          {number:'23',name:'Jessa Arant',gp:4,pts:10,ppg:2.5,fgPct:'71%',reb:9,turnovers:6,steals:8,blocks:1},
+          {number:'20',name:'Heidi Gruenwald',gp:8,reb:19},
+          {number:'44',name:'Reese Painter',gp:4,reb:6},
+          {number:'13',name:'Sadie Texter'},
+          {number:'21',name:'Keeli Zumwalt'},
+          {number:'33',name:'Ella Agudile'},
+          {number:'35',name:'Laurel Broussard'}
+        ],
+        playerResearch:[
+          {name:'Kourtney Wright',text:'Senior guard committed to Southeast Missouri State; Bixby athletics reports 11.4 points per game last season.',source:'bixbyathletics.org/news/2026-bixby-girls-basketball-presented-by-dental-care-of-bixby/'},
+          {name:'Kerrington Campbell',text:'Had 15 points, seven assists and eight steals against Greenwood, per MaxPreps.',source:'maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/'}
+        ],
+        filmNote:'Dec. 12 vs North Little Rock only; not season totals.',
         // Number, player, GP, points, FGM/A, 3PM/A, FTM/A, rebounds, assists
         rows:[['1','Kourtney Wright',1,18,5,20,3,10,5,5,2,3],['22','Kerrington Campbell',1,14,4,11,2,6,4,4,7,5],['2','Hallie Jewell',1,8,3,5,2,3,0,0,2,0],['5','Avery Iliff',1,8,2,7,2,5,2,2,2,2],['20','Heidi Gruenwald',1,5,1,1,0,0,3,3,3,0],['4','Payton Neffendorf',1,2,1,4,0,1,0,0,5,2],['13','Sadie Texter',1,0,0,3,0,3,0,0,0,0]],
         team:{pf:55,pa:58,fg:'16/51',three:'9/28',ft:'14/14',reb:23,ast:12,to:7},
-        note:'Dec. 12 vs North Little Rock only · Wright 18 points, Campbell 14 points, 7 rebounds and 5 assists. All 55 points accounted for.',
+        note:'MaxPreps leaderboards cover up to nine games; each player’s GP is shown. Dashes mean the current leaderboard did not provide a verified value. All 13 roster players are listed. The film team line is Dec. 12 only.',
         caveat:'Three straight wins. OSSAA now lists Putnam City West as 60–10, previously 59–10.',
         key:'Finish the stop. Bixby had 15 offensive rebounds and 18 second-chance points against North Little Rock. Track how often Lincoln gets the first rebound after a perimeter miss.',
         pollLabel:'3A #3 (Dec 21)',pollNote:'Week 2 · Lincoln is No. 3 in Class 3A with 800 points.',
@@ -69,9 +91,9 @@
     d.games.forEach(function(g){pf+=g[2];pa+=g[3];if(g[2]>g[3])w++;});
     var summary=(d.rank?'3A No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3];
     var hudl='https://www.hudl.com/reports/teams/'+(sport==='girls-basketball'?'162299':'14289')+'/stats';
-    return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.rows?hudl:d.url,
-      sourceName:(d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),
-      players:(d.rows||[]).map(function(r){var p={number:r[0],name:r[1],gp:r[2],pts:r[3],ppg:(r[3]/r[2]).toFixed(1)};
+    return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.statURL||(d.rows?hudl:d.url),
+      sourceName:d.statSourceName || (d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),
+      players:d.seasonPlayers || (d.rows||[]).map(function(r){var p={number:r[0],name:r[1],gp:r[2],pts:r[3],ppg:(r[3]/r[2]).toFixed(1)};
         function pct(m,a){return a?(100*m/a).toFixed(1)+'%':'—';}
         if(r.length===12){p.fgPct=pct(r[4],r[5]);p.threePct=pct(r[6],r[7]);p.ftPct=pct(r[8],r[9]);p.reb=r[10];p.ast=r[11];}
         return p;})});
