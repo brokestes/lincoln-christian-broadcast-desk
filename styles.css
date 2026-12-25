@@ -655,3 +655,15 @@ tr:hover td { background: #fffafb; }
  .basketball-print-sheet .bb-print-player-stats th{white-space:normal;overflow-wrap:anywhere;letter-spacing:0;line-height:1.1;font-size:7pt;padding:2px 1px}
  .basketball-print-sheet .bb-running-score td{height:1.45in}
 }
+
+/* Give the Lincoln running score the remaining first-page space. */
+@media print {
+ .basketball-print-sheet .bb-lincoln-page{height:9.85in;display:flex;flex-direction:column;break-after:page;page-break-after:always}
+ .basketball-print-sheet .bb-running-score{display:flex;flex:1;min-height:0;flex-direction:column}
+ .basketball-print-sheet .bb-running-score table{flex:1}
+ .basketball-print-sheet .bb-running-score td{height:auto}
+ .basketball-print-sheet .bb-opponent-page{break-before:auto;page-break-before:auto;min-height:9.85in;display:flex;flex-direction:column}
+ .basketball-print-sheet .bb-opponent-page .bb-print-history{margin-top:auto}
+ .basketball-print-sheet .bb-player-research,.basketball-print-sheet .bb-print-history{padding-top:8px;font-size:8pt;line-height:1.2}
+ .basketball-print-sheet .bb-player-research p,.basketball-print-sheet .bb-print-history p{margin:3px 0;overflow-wrap:anywhere}
+}
