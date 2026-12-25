@@ -625,3 +625,17 @@ tr:hover td { background: #fffafb; }
  .basketball-print-sheet .bb-running-score td { height:.8in; }
  .basketball-print-sheet footer { font-size:6pt; margin-top:2px; }
 }
+
+/* Basketball two-page booth sheet */
+.basketball-print-sheet .bb-lincoln-player-stats th:nth-child(1){width:3%}
+.basketball-print-sheet .bb-lincoln-player-stats th:nth-child(2){width:17%}
+.basketball-print-sheet .bb-lincoln-player-stats th:nth-child(3){width:16%}
+.basketball-print-sheet .bb-lincoln-player-stats th:last-child{width:auto}
+.basketball-print-sheet .bb-lincoln-player-stats .bb-player-tally{border:1px solid #555}
+@media print {
+ .basketball-print-sheet .bb-lincoln-player-stats tbody .bb-player-name,.basketball-print-sheet .bb-lincoln-player-stats tbody .bb-player-number{font-size:10pt;font-weight:bold}
+ .basketball-print-sheet .bb-lincoln-player-stats tbody td{height:29px;line-height:1.05}
+ .basketball-print-sheet .bb-lincoln-player-stats th,.basketball-print-sheet .bb-lincoln-player-stats td{font-size:7pt}
+ .basketball-print-sheet .bb-opponent-page{break-before:page;page-break-before:always;margin-top:0}
+ .basketball-print-sheet .bb-running-score td{height:1.4in}
+}
