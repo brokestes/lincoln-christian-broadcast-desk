@@ -5,7 +5,7 @@
     var checkLabel=checked && !isNaN(checked) ? ' · checked '+checked.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Chicago'}) : '';
     var names=window.LincolnHudlNames && window.LincolnHudlNames[sport];
     var roster=(data.roster || []).filter(function(p){return !names || names.indexOf(String(p.name || '').toLowerCase())>=0;}).slice();
-    if(sport==='girls-basketball'){var excluded=['sam lofstrom','layne lovelle','elsie hollaway','emma williams','sally pritchard','presli roberts'];roster=roster.filter(function(p){return excluded.indexOf(String(p.name||'').toLowerCase().trim())<0;});}
+    if(sport==='girls-basketball'){var excluded=['sam lofstrom','layne lovelle','elsie hollaway','ellsie hollaway','ellsie holloway','elsie holloway','emma williams','sally pritchard','presli roberts'];roster=roster.filter(function(p){return excluded.indexOf(String(p.name||'').toLowerCase().trim())<0;});}
     roster.sort(function(x,y){var xn=String(x.number || '').trim(),yn=String(y.number || '').trim();if(!xn&&yn)return 1;if(xn&&!yn)return -1;return (Number(xn)-Number(yn))||x.name.localeCompare(y.name);});
     (feed.players||[]).forEach(function(p){
       if(!roster.some(function(r){return r.name.toLowerCase()===p.name.toLowerCase();})&&(!names||names.indexOf(p.name.toLowerCase())>=0)&&!(sport==='girls-basketball'&&excluded.indexOf(p.name.toLowerCase().trim())>=0))roster.push(p);
@@ -25,16 +25,23 @@
       }).join('');
       return forLincoln?'<table class="bb-print-player-stats bb-lincoln-player-stats"><thead><tr><th>#</th><th>Player</th><th>Game points tally</th><th>GP</th><th>PTS / PPG</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table>':'<table class="bb-print-player-stats"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>PTS</th><th>PPG</th><th>FG%</th><th>3PT%</th><th>FT%</th><th>REB</th><th>AST</th></tr></thead><tbody>'+rows+'</tbody></table>';
     }
-    var oppSummary=opp&&opp.team?'<b>FILM POINTS</b> '+v(opp.team.pf)+'–'+v(opp.team.pa)+' &nbsp; <b>FG</b> '+v(opp.team.fg)+' &nbsp; <b>3PT</b> '+v(opp.team.three)+' &nbsp; <b>FT</b> '+v(opp.team.ft)+'<br><b>REB</b> '+v(opp.team.reb)+' &nbsp; <b>AST</b> '+v(opp.team.ast)+' &nbsp; <b>TO</b> '+v(opp.team.to):(opp && opp.summaryText ? v(opp.summaryText)+ (opp.note?'<br>'+v(opp.note):'') : 'Team totals not available for the reported sample.');
-    if(opp&&opp.team&&opp.summaryText)oppSummary=v(opp.summaryText)+'<br>'+oppSummary;
+    var oppSummary='';
+    if(opp&&opp.games&&opp.games.length){
+      var scored=0,allowed=0,played=0;
+      opp.games.forEach(function(g){if(typeof g[2]==='number'&&typeof g[3]==='number'){scored+=g[2];allowed+=g[3];played++;}});
+      if(played)oppSummary='<b>SEASON · '+played+' REPORTED GAMES</b> &nbsp; <b>PTS</b> '+scored+' · '+(scored/played).toFixed(1)+' PPG &nbsp; <b>ALLOWED</b> '+allowed+' · '+(allowed/played).toFixed(1)+' /G';
+    }
+    if(opp&&opp.summaryText)oppSummary+=(oppSummary?'<br>':'')+v(opp.summaryText);
+    if(opp&&opp.team)oppSummary+='<br><b>SCOUTING FILM ONLY</b> · '+v(opp.note)+'<br><b>PTS</b> '+v(opp.team.pf)+'–'+v(opp.team.pa)+' &nbsp; <b>FG</b> '+v(opp.team.fg)+' &nbsp; <b>3PT</b> '+v(opp.team.three)+' &nbsp; <b>FT</b> '+v(opp.team.ft)+' &nbsp; <b>REB</b> '+v(opp.team.reb)+' &nbsp; <b>AST</b> '+v(opp.team.ast)+' &nbsp; <b>TO</b> '+v(opp.team.to);
+    if(!oppSummary)oppSummary='Season team statistics are not available from verified sources.';
     if(opp&&opp.bracket)oppSummary+='<br><b>TOC</b> '+v(opp.bracket);
     document.getElementById('printSheet').innerHTML=
       '<article class="basketball-print-sheet"><header><div><p class="print-kicker">LINCOLN CHRISTIAN BASKETBALL</p><h1>Lincoln Christian vs '+html(game.opponent)+'</h1><p>'+html(formatFullDate(game.date))+' · '+html(timeText)+(game.deskNote?' · '+html(game.deskNote):'')+' · '+html(game.venue || game.site || 'Site TBD')+'</p></div><strong>'+html(sportLabels[sport].toUpperCase())+' GAME SHEET</strong></header>'+
       '<section class="bb-print-team"><h2>Lincoln season · '+(opp&&opp.pollLabel?v(opp.pollLabel)+' · ':'')+v(feed.games)+' Hudl games</h2><p><b>PTS</b> '+v(t.pf)+' · '+v(a.ppg)+' PPG &nbsp; <b>OPP PTS</b> '+v(t.pa)+' · '+v(a.papg)+' PAPG &nbsp; <b>FG</b> '+v(t.fgm)+'/'+v(t.fga)+' ('+v(a.fgPct)+') &nbsp; <b>3PT</b> '+v(t.threeM)+'/'+v(t.threeA)+' ('+v(a.threePct)+') &nbsp; <b>FT</b> '+v(t.ftm)+'/'+v(t.fta)+' ('+v(a.ftPct)+')<br><b>REB</b> '+v(t.reb)+' · '+v(a.reb)+'/G &nbsp; <b>AST</b> '+v(t.ast)+' · '+v(a.ast)+'/G &nbsp; <b>TO</b> '+v(t.turnovers)+' · '+v(a.turnovers)+'/G &nbsp; <b>STL</b> '+v(t.steals)+' · <b>BLK</b> '+v(t.blocks)+' · <b>CHG</b> '+v(t.charges)+'</p></section>'+
 
       '<section class="bb-full-roster"><h2>Lincoln Christian · player season stats</h2><p class="bb-roster-note">Hudl · through Dec. 18'+html(checkLabel)+' · — unavailable · '+v(feed.games)+' selected Hudl games'+(sport==='girls-basketball'?' · includes Dec. 10 vs Dale JV · some events unassigned':' · Hudl and OSSAA differ for Sequoyah, Duncan and Capitol Hill')+'.</p>'+table(roster,true)+'</section>'+
-      '<section class="bb-opponent-page"><h2>'+html(game.opponent)+' · team and player stats</h2><div class="bb-print-opponent">'+oppSummary+'</div>'+(opp?'<p class="bb-roster-note">'+html(opp.sourceName)+'. '+html(opp.note)+'</p>'+(opp.players.length?table(opp.players,false):''):'<p>No verified opponent player stats are available.</p>')+'</section>'+
       '<section class="bb-running-score"><h2>Running score by quarter</h2><p>Lincoln Christian vs '+html(game.opponent)+'</p><table><thead><tr><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>'+
+      '<section class="bb-opponent-page"><h2>'+html(game.opponent)+' · team season summary</h2><div class="bb-print-opponent">'+oppSummary+'</div>'+(opp?'<h2>Opponent player stats</h2><p class="bb-roster-note">'+html(opp.sourceName)+'. '+html(opp.note)+'</p>'+(opp.players.length?table(opp.players,false):''):'<p>No verified opponent player stats are available.</p>')+'</section>'+
       '<footer>Confirm rosters, jersey numbers and game details before air.</footer></article>';
     return true;
   }
