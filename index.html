@@ -7,7 +7,7 @@
   <meta name="description" content="Lincoln Christian broadcast preparation desk: verified rosters, player stats, live football stats and printable game packets.">
   <title>Lincoln Christian Broadcast Desk</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237a0019'/%3E%3Cpath d='M16 12v40h34V41H29V12z' fill='%23f0b323'/%3E%3Cpath d='M35 12v25h15V26h-7V12z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261216-single">
+  <link rel="stylesheet" href="styles.css?v=20261225print2">
   <link rel="stylesheet" href="broadcast-booth.css?v=20261009h" media="screen">
 </head>
 <body>
@@ -68,7 +68,7 @@
         </article>
         <div class="home-grid">
           <section class="panel home-upcoming"><div class="home-panel-head"><div><span class="eyebrow">ON THE HORIZON</span><h2>Upcoming events</h2></div><button class="small-btn" id="homeRefresh">Refresh</button></div><label class="home-filter"><span>Show</span><select id="homeSportFilter" aria-label="Filter upcoming events by sport"><option value="all">All sports</option><option value="football">Football</option><option value="boys-basketball">Boys basketball</option><option value="girls-basketball">Girls basketball</option></select></label><p class="home-source-status" id="homeFeedStatus" role="status" aria-live="polite">Loading official schedules…</p><div id="homeEvents"></div><button class="text-btn home-more" id="homeMore" hidden>Show all upcoming events</button><p class="home-footnote">Varsity school schedule, not confirmed broadcast assignments. Times are Central. Scrimmages are labeled; missing times stay TBD.</p></section>
-          <aside class="home-side"><section class="panel home-shortcuts"><div class="home-panel-head"><div><span class="eyebrow">STRAIGHT TO WORK</span><h2>Broadcast tools</h2></div></div><p id="homeSelectedGame" class="section-hint"></p><div class="home-shortcut-grid"><button data-home-section="prep"><span>01</span><strong>Prep notes</strong><small>Opening &amp; storylines</small></button><button data-home-section="rosters"><span>02</span><strong>Key players</strong><small>Names &amp; backgrounds</small></button><button data-home-section="stats"><span>03</span><strong>Player stats</strong><small>Offense &amp; defense</small></button><button data-home-section="live"><span>04</span><strong>Live game</strong><small>Score &amp; game log</small></button><button data-home-section="history"><span>05</span><strong>Team history</strong><small>Records &amp; traditions</small></button><button data-home-section="print"><span>06</span><strong>Print packet</strong><small>Ready for the booth</small></button></div></section><section class="panel home-legacy"><span class="eyebrow">BULLDOG LEGACY</span><h2>Built on tradition.</h2><div id="homeLegacy"></div><p class="home-footnote">Historical archive checked Oct. 8, 2026. <a href="https://www.iwasatthegame.com/SchoolPage.aspx?school=Lincoln%20Christian" target="_blank" rel="noreferrer">Open source ↗</a></p></section></aside>
+          <aside class="home-side"><section class="panel home-shortcuts"><div class="home-panel-head"><div><span class="eyebrow">STRAIGHT TO WORK</span><h2>Broadcast tools</h2></div></div><p id="homeSelectedGame" class="section-hint"></p><div class="home-shortcut-grid"><button data-home-section="prep"><span>01</span><strong>Prep notes</strong><small>Opening &amp; storylines</small></button><button data-home-section="rosters"><span>02</span><strong>Key players</strong><small>Names &amp; backgrounds</small></button><button data-home-section="stats"><span>03</span><strong>Player stats</strong><small>Offense &amp; defense</small></button><button data-home-section="live"><span>04</span><strong>Live game</strong><small>Score &amp; game log</small></button><button data-home-section="history"><span>05</span><strong>Team history</strong><small>Records &amp; traditions</small></button></div></section><section class="panel home-legacy"><span class="eyebrow">BULLDOG LEGACY</span><h2>Built on tradition.</h2><div id="homeLegacy"></div><p class="home-footnote">Historical archive checked Oct. 8, 2026. <a href="https://www.iwasatthegame.com/SchoolPage.aspx?school=Lincoln%20Christian" target="_blank" rel="noreferrer">Open source ↗</a></p></section></aside>
         </div>
         <section class="panel weekly-home-status" id="homePrepStatus" aria-label="Weekly football preparation status"></section>
         <section class="home-pulse"><div class="home-panel-head"><div><span class="eyebrow">AROUND THE PROGRAM</span><h2>Season pulse</h2></div><span class="home-footnote">Posted results · not district rankings</span></div><div id="homeRecords" class="home-record-grid"></div></section>
@@ -79,7 +79,6 @@
         <article class="matchup-hero" id="matchupHero"></article>
         <div class="desk-subnav" role="tablist" aria-label="Game desk sections">
           <button class="desk-tab active" id="desk-tab-prep" data-desk-tab="prep" role="tab" aria-selected="true" aria-controls="desk-panel-prep">Prep</button>
-          <button class="desk-tab" id="desk-tab-color" data-desk-tab="color" role="tab" aria-selected="false" aria-controls="desk-panel-color" tabindex="-1">Color</button>
           <button class="desk-tab" id="desk-tab-rosters" data-desk-tab="rosters" role="tab" aria-selected="false" aria-controls="desk-panel-rosters" tabindex="-1">Rosters</button>
           <button class="desk-tab" id="desk-tab-opponent-schedule" data-desk-tab="opponent-schedule" role="tab" aria-selected="false" aria-controls="desk-panel-opponent-schedule" tabindex="-1">Opponent schedule</button>
           <button class="desk-tab" id="desk-tab-stats" data-desk-tab="stats" role="tab" aria-selected="false" aria-controls="desk-panel-stats" tabindex="-1">Stats</button>
@@ -87,7 +86,6 @@
           <button class="desk-tab" id="desk-tab-live" data-desk-tab="live" role="tab" aria-selected="false" aria-controls="desk-panel-live" tabindex="-1">Live game</button>
           <button class="desk-tab" id="desk-tab-history" data-desk-tab="history" role="tab" aria-selected="false" aria-controls="desk-panel-history" tabindex="-1">History</button>
           <button class="desk-tab" id="desk-tab-sources" data-desk-tab="sources" role="tab" aria-selected="false" aria-controls="desk-panel-sources" tabindex="-1">Sources</button>
-          <button class="desk-tab" id="desk-tab-print" data-desk-tab="print" role="tab" aria-selected="false" aria-controls="desk-panel-print" tabindex="-1">Print packet</button>
         </div>
 
         <section class="desk-section" id="desk-panel-prep" data-desk-panel="prep" role="tabpanel" aria-labelledby="desk-tab-prep">
@@ -253,9 +251,9 @@
   <script src="basketball-games-20261219.js?v=20261225dale"></script>
   <script src="basketball-hudl-rosters-20261214.js?v=2"></script>
   <script src="basketball-collinsville-20261214.js?v=2"></script>
-  <script src="basketball-print-stats-20261214.js?v=20261225dale"></script>
+  <script src="basketball-print-stats-20261214.js?v=20261225print2"></script>
   <script src="color-sheets.js?v=20261110a"></script>
 <script src="basketball-ossaa-rankings.js?v=20261225dale"></script>
-<script src="app.js?v=20261225dale"></script>
+<script src="app.js?v=20261225print2"></script>
 </body>
 </html>
