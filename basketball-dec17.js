@@ -38,9 +38,12 @@
           {number:'33',name:'Ella Agudile'},
           {number:'35',name:'Laurel Broussard'}
         ],
+        opponentHistory:{text:'Bixby athletics reported the program’s state title came in 1957 (published March 2023).',source:'https://bixbyathletics.org/news/bixby-girls-punch-ticket-to-state-tournament-presented-by-eds-3-day-mower/'},
+        headToHead:{text:'Bixby beat Lincoln Christian 57–50 on Dec. 31, 2025, in a neutral-site tournament game.',source:'https://www.maxpreps.com/games/12-31-2025/girls-basketball-25-26/bixby-vs-lincoln-christian.htm?c=mhJtH3b8kEmIMy_UF6bXyQ'},
         playerResearch:[
           {name:'Kourtney Wright',text:'Senior guard committed to Southeast Missouri State; Bixby athletics reports 11.4 points per game last season.',source:'bixbyathletics.org/news/2026-bixby-girls-basketball-presented-by-dental-care-of-bixby/'},
-          {name:'Kerrington Campbell',text:'Had 15 points, seven assists and eight steals against Greenwood, per MaxPreps.',source:'maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/'}
+          {name:'Kerrington Campbell',text:'Had 15 points, seven assists and eight steals against Greenwood, per MaxPreps.',source:'maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/'},
+          {name:'Avery Iliff',text:'Also plays soccer; Bixby athletics profiled her as a member of the National Honor Society in February 2026.',source:'bixbyathletics.org/news/bixbys-avery-iliff-defines-student-athlete-presented-by-raintech-roofing-sheet-metal-gutters/'}
         ],
         filmNote:'Dec. 12 vs North Little Rock only; not season totals.',
         // Number, player, GP, points, FGM/A, 3PM/A, FTM/A, rebounds, assists
