@@ -650,3 +650,8 @@ tr:hover td { background: #fffafb; }
  .basketball-print-sheet .bb-print-team p,.basketball-print-sheet .bb-print-opponent,.basketball-print-sheet .bb-print-opponent p{font-size:8.5pt;line-height:1.15}
  .basketball-print-sheet .bb-opponent-page{break-before:page;page-break-before:always}
 }
+
+@media print {
+ .basketball-print-sheet .bb-print-player-stats th{white-space:normal;overflow-wrap:anywhere;letter-spacing:0;line-height:1.1;font-size:7pt;padding:2px 1px}
+ .basketball-print-sheet .bb-running-score td{height:1.45in}
+}
