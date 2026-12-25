@@ -42,6 +42,11 @@
     }
     return '<article class="history-team' + (printing ? ' print-section' : '') + '"><h3>' + html(name) + '</h3>' + body + '</article>';
   }
+  function opponentTeamMarkup(game,sport,printing) {
+    var scout=window.basketballScout&&window.basketballScout(sport,game), item=scout&&scout.opponentHistory;
+    if(item&&item.text&&item.source)return '<article class="history-team'+(printing?' print-section':'')+'"><h3>'+html(opponent(game))+'</h3><p>'+html(item.text)+' <a href="'+html(item.source)+'" target="_blank" rel="noreferrer">Source ↗</a></p></article>';
+    return teamMarkup(opponent(game),'opponent',sport,printing);
+  }
   function seriesMarkup(game,sport,printing) {
     if (sport !== 'football') {
       var scout=window.basketballScout && window.basketballScout(sport,game), head=scout && scout.headToHead;
@@ -63,7 +68,7 @@
     return '<div class="history-series' + (printing ? ' print-section' : '') + '"><h3>Past Lincoln–' + html(name) + ' meetings</h3><p>' + html(text) + '</p>' + list + (series ? '<a href="' + html(series.source) + '" target="_blank" rel="noreferrer">Open head-to-head archive' + (series.status === 'published' ? ' · select Lincoln and ' + html(name) : '') + ' ↗</a>' : '') + '</div>';
   }
   function markup(sport,game,printing) {
-    return '<div class="panel-heading split"><div><span class="eyebrow">I WAS AT THE GAME · HISTORICAL CONTEXT</span><h2>History &amp; broadcast nuggets</h2></div><a href="' + html(data.directory) + '" target="_blank" rel="noreferrer">School directory ↗</a></div><p class="history-caveat">Checked Oct. 8, 2026 · Dated research snapshot, not automatic live synchronization. Football W–L–T totals end in 2025; title and tournament lists have their own coverage. An absent entry is not proof that an event never happened.</p><div class="matchup-history-grid">' + teamMarkup('Lincoln Christian','lincoln',sport,printing) + (game ? teamMarkup(opponent(game),'opponent',sport,printing) : '<article class="history-team"><h3>Opponent</h3><p>Add a verified game to see the opposing school’s history.</p></article>') + '</div>' + (game ? seriesMarkup(game,sport,printing) : '');
+    return '<div class="panel-heading split"><div><span class="eyebrow">I WAS AT THE GAME · HISTORICAL CONTEXT</span><h2>History &amp; broadcast nuggets</h2></div><a href="' + html(data.directory) + '" target="_blank" rel="noreferrer">School directory ↗</a></div><p class="history-caveat">Checked Oct. 8, 2026 · Dated research snapshot, not automatic live synchronization. Football W–L–T totals end in 2025; title and tournament lists have their own coverage. An absent entry is not proof that an event never happened.</p><div class="matchup-history-grid">' + teamMarkup('Lincoln Christian','lincoln',sport,printing) + (game ? opponentTeamMarkup(game,sport,printing) : '<article class="history-team"><h3>Opponent</h3><p>Add a verified game to see the opposing school’s history.</p></article>') + '</div>' + (game ? seriesMarkup(game,sport,printing) : '');
   }
   window.LincolnHistory = {
     render:function (sport,game) { document.getElementById('matchupHistory').innerHTML = markup(sport,game,false); },
