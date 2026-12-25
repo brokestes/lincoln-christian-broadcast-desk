@@ -639,3 +639,14 @@ tr:hover td { background: #fffafb; }
  .basketball-print-sheet .bb-opponent-page{break-before:page;page-break-before:always;margin-top:0}
  .basketball-print-sheet .bb-running-score td{height:1.4in}
 }
+
+/* Two-page basketball score sheet: Lincoln first, opponent second. */
+@media print {
+ .basketball-print-sheet .bb-print-player-stats th,.basketball-print-sheet .bb-print-player-stats td{font-size:8pt;line-height:1.08;padding:1px}
+ .basketball-print-sheet .bb-print-player-stats tbody .bb-player-name,.basketball-print-sheet .bb-print-player-stats tbody .bb-player-number{font-size:10pt;font-weight:700}
+ .basketball-print-sheet .bb-lincoln-player-stats tbody td{height:27px}
+ .basketball-print-sheet .bb-opponent-page .bb-print-player-stats tbody td{height:25px}
+ .basketball-print-sheet .bb-running-score td{height:.85in}
+ .basketball-print-sheet .bb-print-team p,.basketball-print-sheet .bb-print-opponent,.basketball-print-sheet .bb-print-opponent p{font-size:8.5pt;line-height:1.15}
+ .basketball-print-sheet .bb-opponent-page{break-before:page;page-break-before:always}
+}
