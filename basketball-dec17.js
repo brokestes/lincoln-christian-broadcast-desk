@@ -49,10 +49,11 @@
           {name:'Payton Neffendorf',text:'MaxPreps verified profile lists a 4.0 GPA and advanced placement classes; broadcaster notes list Tulsa Elite and an honor student.',source:'maxpreps.com/ok/bixby/bixby-spartans/athletes/payton-neffendorf/bio/?careerid=7q30mhlrqg1rb'}
         ],
         filmNote:'Dec. 12 vs North Little Rock only; not season totals.',
+        lastGame:'Dec. 19 · Bixby 54, Greenwood 43. Campbell: 15 points, 7 assists, 8 steals; Wright: 14 points, 6 rebounds. MaxPreps recap.',
         // Number, player, GP, points, FGM/A, 3PM/A, FTM/A, rebounds, assists
         rows:[['1','Kourtney Wright',1,18,5,20,3,10,5,5,2,3],['22','Kerrington Campbell',1,14,4,11,2,6,4,4,7,5],['2','Hallie Jewell',1,8,3,5,2,3,0,0,2,0],['5','Avery Iliff',1,8,2,7,2,5,2,2,2,2],['20','Heidi Gruenwald',1,5,1,1,0,0,3,3,3,0],['4','Payton Neffendorf',1,2,1,4,0,1,0,0,5,2],['13','Sadie Texter',1,0,0,3,0,3,0,0,0,0]],
         team:{pf:55,pa:58,fg:'16/51',three:'9/28',ft:'14/14',reb:23,ast:12,to:7},
-        note:'MaxPreps leaderboards cover up to nine games; each player’s GP is shown. Dashes mean the current leaderboard did not provide a verified value. All 13 roster players are listed. The film team line is Dec. 12 only.',
+        note:'MaxPreps leaderboards cover up to nine games; each player’s GP is shown. Dashes mean the current leaderboard did not provide a verified value. All 13 roster players are listed.',
         caveat:'Three straight wins. OSSAA now lists Putnam City West as 60–10, previously 59–10.',
         key:'Finish the stop. Bixby had 15 offensive rebounds and 18 second-chance points against North Little Rock. Track how often Lincoln gets the first rebound after a perimeter miss.',
         pollLabel:'3A #3 (Dec 21)',pollNote:'Week 2 · Lincoln is No. 3 in Class 3A with 800 points.',
