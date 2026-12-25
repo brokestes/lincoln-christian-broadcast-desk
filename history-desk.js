@@ -43,7 +43,11 @@
     return '<article class="history-team' + (printing ? ' print-section' : '') + '"><h3>' + html(name) + '</h3>' + body + '</article>';
   }
   function seriesMarkup(game,sport,printing) {
-    if (sport !== 'football') return '';
+    if (sport !== 'football') {
+      var scout=window.basketballScout && window.basketballScout(sport,game), head=scout && scout.headToHead;
+      if (!head || !head.text || !head.source) return '<div class="history-series"><h3>Past Lincoln–'+html(opponent(game))+' meetings</h3><p>No verified head-to-head history has been loaded for this sport.</p></div>';
+      return '<div class="history-series"><h3>Past Lincoln–'+html(opponent(game))+' meetings</h3><p>'+html(head.text)+'</p><a href="'+html(head.source)+'" target="_blank" rel="noreferrer">Head-to-head source ↗</a></div>';
+    }
     var name = opponent(game), series = data.series[name], text, list = '';
     if (!series || series.status !== 'published') {
       text = series ? 'No Lincoln–' + name + ' results are listed in the source’s matchup selector. This does not establish a first-ever meeting.' : 'No verified matchup history loaded for this opponent.';
