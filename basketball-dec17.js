@@ -38,12 +38,15 @@
           {number:'33',name:'Ella Agudile'},
           {number:'35',name:'Laurel Broussard'}
         ],
-        opponentHistory:{text:'Bixby athletics reported the program’s state title came in 1957 (published March 2023).',source:'https://bixbyathletics.org/news/bixby-girls-punch-ticket-to-state-tournament-presented-by-eds-3-day-mower/'},
-        headToHead:{text:'Bixby beat Lincoln Christian 57–50 on Dec. 31, 2025, in a neutral-site tournament game.',source:'https://www.maxpreps.com/games/12-31-2025/girls-basketball-25-26/bixby-vs-lincoln-christian.htm?c=mhJtH3b8kEmIMy_UF6bXyQ'},
+        opponentHistory:{text:'Bixby athletics reported its girls basketball state title in 1957 (as of March 2023).',source:'https://bixbyathletics.org/news/bixby-girls-punch-ticket-to-state-tournament-presented-by-eds-3-day-mower/'},
+        coachResearch:{text:'Coach Rylie Littlejohn played at Oral Roberts and Northeastern State and previously coached Preston. Broadcaster notes list 130 wins in eight years; verify total.',source:'https://music.amazon.in/podcasts/905c59ba-43c3-4cdc-92e4-3190eadcb439/episodes/3c23c421-e7f6-473c-aa90-2e2ab9328265/bixby-spartan-stadium-podcast-rylie-littlejohn-girls-basketball'},
+        headToHead:{text:'Bixby won 56–31 in the 2021 Tournament of Champions final and 57–50 on Dec. 31, 2025. Broadcaster notes also list Bixby 65–25 in 2018 and Lincoln 47–44 in 2022 (older scores and 3–1 series record require confirmation).',source:'https://www.si.com/high-school/news/2021/12/30/bixby-gets-strong-defense-and-offense-as-spartans-contain-lincoln-christian-for-tournament-of-champions-girls-title'},
         playerResearch:[
-          {name:'Kourtney Wright',text:'Senior guard committed to Southeast Missouri State; Bixby athletics reports 11.4 points per game last season.',source:'bixbyathletics.org/news/2026-bixby-girls-basketball-presented-by-dental-care-of-bixby/'},
-          {name:'Kerrington Campbell',text:'Had 15 points, seven assists and eight steals against Greenwood, per MaxPreps.',source:'maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/'},
-          {name:'Avery Iliff',text:'Also plays soccer; Bixby athletics profiled her as a member of the National Honor Society in February 2026.',source:'bixbyathletics.org/news/bixbys-avery-iliff-defines-student-athlete-presented-by-raintech-roofing-sheet-metal-gutters/'}
+          {name:'Kourtney Wright',text:'Southeast Missouri State commit; self-reported 4.3 GPA; 30 points vs Greenland in Arkansas TOC; all-tournament in broadcaster notes.',source:'x.com/Kourt_Wright12; bixbymerch.com/blogs/bixby-news/lady-spartans-tofc-runner-up-north-little-rock-58-55-dec-13-2026'},
+          {name:'Kerrington Campbell',text:'Self-reported 4.0 GPA; MOKAN 16U EYBL. Arkansas TOC all-tournament and Heart of a Champion award; 15 points, seven assists, eight steals vs Greenwood.',source:'xitter.gq/kerringtoncamp; maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/'},
+          {name:'Avery Iliff',text:'Committed to Henderson State; self-reported 4.3 GPA; also plays soccer and belongs to National Honor Society.',source:'sotwe.com/avery_iliff; bixbyathletics.org/news/bixbys-avery-iliff-defines-student-athlete-presented-by-raintech-roofing-sheet-metal-gutters/'},
+          {name:'Hallie Jewell',text:'Midwest Hustle Elite; her X profile lists a 4.3 GPA while a December 2026 school article lists 4.0; verify scale/date.',source:'we.twstalker.com/hallie_jewell_; bixbyathletics.org/news/2026-bixby-girls-basketball-presented-by-dental-care-of-bixby/'},
+          {name:'Payton Neffendorf',text:'MaxPreps verified profile lists a 4.0 GPA and advanced placement classes; broadcaster notes list Tulsa Elite and an honor student.',source:'maxpreps.com/ok/bixby/bixby-spartans/athletes/payton-neffendorf/bio/?careerid=7q30mhlrqg1rb'}
         ],
         filmNote:'Dec. 12 vs North Little Rock only; not season totals.',
         // Number, player, GP, points, FGM/A, 3PM/A, FTM/A, rebounds, assists
