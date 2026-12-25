@@ -137,7 +137,7 @@
   hydrateBasketballData();
   hydrateColorSheets();
   var currentView = "home";
-  var deskSections = ['prep','color','rosters','opponent-schedule','stats','standings','live','history','sources','print'];
+  var deskSections = ['prep','rosters','opponent-schedule','stats','standings','live','history','sources'];
   var activeDeskSection = deskSections.includes(state.deskSection) ? state.deskSection : 'prep';
   var activeTab = ['season','opponent'].includes(state.statsTab) ? state.statsTab : 'season';
   // Football standings were deliberately kept as their own static snapshot; basketball gets a separate, sport-specific source/feed.
@@ -486,7 +486,7 @@
       return;
     }
     var label = sportLabels[state.activeSport] || 'Basketball';
-    tab.textContent = 'OSSAA';
+    tab.textContent = 'Rankings';
     panel.dataset.standingsSport = state.activeSport;
     if (window.LincolnBasketballRankings && window.LincolnBasketballRankings.render(panel, state.activeSport)) return;
     panel.innerHTML = '<div class="section-heading"><h2>OSSAA rankings</h2><p>Rankings are temporarily unavailable. Please refresh the page.</p></div>';
