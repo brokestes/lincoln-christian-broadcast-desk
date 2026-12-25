@@ -39,9 +39,10 @@
     var sportKey=sport==='girls-basketball'?'BASKETBALL (GIRLS)':'BASKETBALL (BOYS)';
     if(sportHistory){var titles=(sportHistory.titles||[]).find(function(r){return r[0]===sportKey;});var qualifiers=(sportHistory.qualifiers||[]).find(function(r){return r[0]===sportKey;});if(titles)historyLines.push('State titles: '+titles[1]+' (I Was At The Game, checked '+(window.SCHOOL_HISTORY.checked||'previously')+').');if(qualifiers)historyLines.push('State tournament appearances: '+qualifiers[1]+'.');}
     if(opp&&opp.opponentHistory&&opp.opponentHistory.source&&opp.opponentHistory.text)historyLines.push(opp.opponentHistory.text+' ('+opp.opponentHistory.source+').');
+    if(opp&&opp.coachResearch&&opp.coachResearch.source&&opp.coachResearch.text)historyLines.push(opp.coachResearch.text+' ('+opp.coachResearch.source+').');
     if(opp&&opp.headToHead&&opp.headToHead.source&&opp.headToHead.text)historyLines.push('Head-to-head: '+opp.headToHead.text+' ('+opp.headToHead.source+').');
     if(!historyLines.length)historyLines.push('Opponent and head-to-head history not yet verified.');
-    var research=(opp&&Array.isArray(opp.playerResearch)?opp.playerResearch:[]).filter(function(item){return item&&item.name&&item.text&&item.source;}).slice(0,4);
+    var research=(opp&&Array.isArray(opp.playerResearch)?opp.playerResearch:[]).filter(function(item){return item&&item.name&&item.text&&item.source;}).slice(0,5);
     var researchMarkup=research.length?research.map(function(item){return '<p><b>'+v(item.name)+':</b> '+v(item.text)+' <span>('+v(item.source)+')</span></p>';}).join(''):'<p>Player background research is not yet available.</p>';
     document.getElementById('printSheet').innerHTML=
       '<article class="basketball-print-sheet"><div class="bb-lincoln-page"><header><div><p class="print-kicker">LINCOLN CHRISTIAN BASKETBALL</p><h1>Lincoln Christian vs '+html(game.opponent)+'</h1><p>'+html(formatFullDate(game.date))+' · '+html(timeText)+(game.deskNote?' · '+html(game.deskNote):'')+' · '+html(game.venue || game.site || 'Site TBD')+'</p></div><strong>'+html(sportLabels[sport].toUpperCase())+' GAME SHEET</strong></header>'+
