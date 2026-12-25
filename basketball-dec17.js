@@ -17,7 +17,7 @@
         note:'Dale varsity · Dec. 11 only. Smith and Hill scored 32 of 43 against Lincoln.',
         key:'Lincoln scored 50 points in the paint in the 75–43 win. Watch whether Dale can force more jump shots in the rematch.',
         schedule:'VERIFY BEFORE AIR · Lincoln and Dale OSSAA list Dec. 18 at 7 PM.',scheduleURL:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=181239'},
-      '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',
+      '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',coachRecord:'31–7 reported in second-year notes; current tenure record not verified',
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=176663',
         games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',60,10],['12/18','Midwest City',60,45],['12/19','Greenwood (AR)',54,43]],
         checked:'Dec. 25, 2026',resultsChecked:'Dec. 25, 2026',through:'Dec. 19',
@@ -39,7 +39,7 @@
           {number:'35',name:'Laurel Broussard'}
         ],
         opponentHistory:{text:'Bixby athletics reported its girls basketball state title in 1957 (as of March 2023).',source:'https://bixbyathletics.org/news/bixby-girls-punch-ticket-to-state-tournament-presented-by-eds-3-day-mower/'},
-        coachResearch:{text:'Coach Rylie Littlejohn played at Oral Roberts and Northeastern State and previously coached Preston. Broadcaster notes list 130 wins in eight years; verify total.',source:'https://music.amazon.in/podcasts/905c59ba-43c3-4cdc-92e4-3190eadcb439/episodes/3c23c421-e7f6-473c-aa90-2e2ab9328265/bixby-spartan-stadium-podcast-rylie-littlejohn-girls-basketball'},
+        coachResearch:{text:'K2C broadcaster notes: Locust Grove graduate and member of its 2015 state championship team; played at ORU. Previously coached Preston for three years, reported 59–24 with a 2023 state tournament berth. Notes list 31–7 at Bixby in her second year and a 2025 state tournament loss to Mustang; this is a historical snapshot, not a verified current tenure record. She succeeded Tina Thomas, whose eight seasons included two runner-up finishes. Melody Stewart coached Bixby six years and reached the state final in her last season. Littlejohn also played at Northeastern State.',source:'https://music.amazon.in/podcasts/905c59ba-43c3-4cdc-92e4-3190eadcb439/episodes/3c23c421-e7f6-473c-aa90-2e2ab9328265/bixby-spartan-stadium-podcast-rylie-littlejohn-girls-basketball'},
         headToHead:{text:'Bixby won 56–31 in the 2021 Tournament of Champions final and 57–50 on Dec. 31, 2025. Broadcaster notes also list Bixby 65–25 in 2018 and Lincoln 47–44 in 2022 (older scores and 3–1 series record require confirmation).',source:'https://www.si.com/high-school/news/2021/12/30/bixby-gets-strong-defense-and-offense-as-spartans-contain-lincoln-christian-for-tournament-of-champions-girls-title'},
         playerResearch:[
           {name:'Kourtney Wright',text:'Southeast Missouri State commit; self-reported 4.3 GPA; 30 points vs Greenland in Arkansas TOC; all-tournament in broadcaster notes.',source:'x.com/Kourt_Wright12; bixbymerch.com/blogs/bixby-news/lady-spartans-tofc-runner-up-north-little-rock-58-55-dec-13-2026'},
