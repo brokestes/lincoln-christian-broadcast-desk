@@ -38,6 +38,7 @@
     var sportHistory=window.SCHOOL_HISTORY&&window.SCHOOL_HISTORY.schools&&window.SCHOOL_HISTORY.schools[game.opponent], historyLines=[];
     var sportKey=sport==='girls-basketball'?'BASKETBALL (GIRLS)':'BASKETBALL (BOYS)';
     if(sportHistory){var titles=(sportHistory.titles||[]).find(function(r){return r[0]===sportKey;});var qualifiers=(sportHistory.qualifiers||[]).find(function(r){return r[0]===sportKey;});if(titles)historyLines.push('State titles: '+titles[1]+' (I Was At The Game, checked '+(window.SCHOOL_HISTORY.checked||'previously')+').');if(qualifiers)historyLines.push('State tournament appearances: '+qualifiers[1]+'.');}
+    if(opp&&opp.opponentHistory&&opp.opponentHistory.source&&opp.opponentHistory.text)historyLines.push(opp.opponentHistory.text+' ('+opp.opponentHistory.source+').');
     if(opp&&opp.headToHead&&opp.headToHead.source&&opp.headToHead.text)historyLines.push('Head-to-head: '+opp.headToHead.text+' ('+opp.headToHead.source+').');
     if(!historyLines.length)historyLines.push('Opponent and head-to-head history not yet verified.');
     var research=(opp&&Array.isArray(opp.playerResearch)?opp.playerResearch:[]).filter(function(item){return item&&item.name&&item.text&&item.source;}).slice(0,4);
