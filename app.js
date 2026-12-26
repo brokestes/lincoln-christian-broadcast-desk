@@ -591,7 +591,7 @@
     document.getElementById("opponentSnapshot").innerHTML =
       '<div class="snapshot-record"><div><strong>' + html((opponentRecord || "—").split(" · ")[0]) + '</strong><span>Posted pregame finals</span></div><div><strong>' + html((opponentRecord || "—").split(" · ")[1] || "—") + '</strong><span>District</span></div><div><strong>' + html(game.site) + '</strong><span>Site</span></div></div>' +
       '<ul class="snapshot-list">' + snapshot.map(function (item) { return '<li>' + html(item) + '</li>'; }).join("") + '</ul>';
-    document.getElementById("gameSources").innerHTML = game.sources.concat(window.LincolnHistory.sources(game)).filter(function (source,index,all) { return all.findIndex(function (s) { return s.url === source.url; }) === index; }).map(sourceLink).join("");
+    document.getElementById("gameSources").innerHTML = game.sources.concat(window.LincolnHistory.sources(game), basketballResearchSources(scout)).filter(function (source,index,all) { return all.findIndex(function (s) { return s.url === source.url; }) === index; }).map(sourceLink).join("");
     document.querySelectorAll("[data-note]").forEach(function (field) {
       field.disabled = false;
       field.value = game.notes[field.dataset.note] || "";
@@ -635,6 +635,27 @@
     document.getElementById("checklist").innerHTML = keys.map(function (key) {
       return '<label class="check-item"><input type="checkbox" data-check="' + key + '"' + (game.checklist[key] ? " checked" : "") + '><span>' + labels[key] + '</span></label>';
     }).join("");
+  }
+  // Keep the game sheet readable. The full references belong in the Sources tab.
+  function basketballResearchSources(scout) {
+    if (!scout) return [];
+    var sources = [];
+    function add(item, label) {
+      if (!item || !item.source) return;
+      item.source.split(/;\s+/).forEach(function (ref) {
+        ref = ref.trim();
+        if (!/^(?:https?:\/\/)?[\w.-]+\.[a-z]{2,}(?:\/|$)/i.test(ref)) return;
+        var url = /^https?:\/\//i.test(ref) ? ref : 'https://' + ref;
+        sources.push({name:label, note:new URL(url).hostname, url:url});
+      });
+    }
+    add(scout.opponentHistory, scout.name + ' history');
+    add(scout.coachResearch, scout.coach + ' · coaching background');
+    add(scout.headToHead, 'Lincoln vs ' + scout.name + ' · past meetings');
+    (scout.playerResearch || []).forEach(function (player) {
+      if (player && player.name) add(player, player.name + ' · player background');
+    });
+    return sources;
   }
   function sourceLink(source) {
     return '<a class="source-link" href="' + html(source.url) + '" target="_blank" rel="noreferrer"><div><strong>' + html(source.name) + '</strong><span>' + html(source.note) + '</span></div><i>↗</i></a>';
