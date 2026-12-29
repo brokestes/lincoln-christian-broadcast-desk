@@ -46,8 +46,8 @@
           {name:'Joely Bell',text:'Seven reported games through Dec. 19: 41 points and 36 rebounds.',source:'https://www.maxpreps.com/ok/basketball/girls/26-27/district/89er--east/stat-leaders/rebounds/rpg/?leagueid=179c9458-e237-41fe-bbf4-21628aa4d174'}
         ],
         note:'Partial sample: seven games through Dec. 19, before the Dec. 28 Union game. Some public roster numbers conflict and are left blank; confirm before air. Direct X profiles unavailable.',
-        caveat:'Union beat Pawhuska 68–52 Dec. 28 according to MaxPreps. Lincoln–Bixby final not independently confirmed.',
-        key:'Miles averaged 26.0 points and 8.4 assists over seven reported games; track both her scoring and creation.',
+        caveat:'Union beat Pawhuska 68–52 Dec. 28 according to OSSAA. Lincoln–Bixby final not independently confirmed.',
+        key:'Miles averaged 26.0 points and 8.4 assists over seven reported games; track both her scoring and creation.',keySource:'https://www.maxpreps.com/ok/pawhuska/pawhuska-huskies/athletes/brooklyn-miles/basketball/girls/stats/?careerid=s69l3glp637sc',
         pollLabel:'3A #3 (Dec 21)',pollNote:'Week 2 · Lincoln is No. 3 in Class 3A.',
         schedule:'Dec. 29, noon Central vs Pawhuska at BOK Center; MaxPreps and the bracket agree.',scheduleURL:'https://www.maxpreps.com/ok/basketball/girls/game/lincoln-christian-tulsa-vs-pawhuska/12-29-2026/?c=e84fb139-ce40-4928-a57e-42ceecf2e933'},
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',coachRecord:'31–7 reported in second-year notes; current tenure record not verified',

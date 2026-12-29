@@ -109,7 +109,7 @@
         result.opponentStory.push(entry('ON AIR · MaxPreps credits Kerrington Campbell with 15 points, seven assists and eight steals in Bixby’s 54–43 win over Greenwood on Dec. 19.','https://www.maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/basketball-recap-greenwood-now-1-2-since-winning-5-straight.htm','Dec. 19 game · checked Dec. 27, 2026','MaxPreps'));
       }
       if(scout.name==='Bixby')result.keys.push(entry('Defensive glass · Lincoln grabbed 32 of 45 available defensive rebounds against Dale (71.1%). Hayleigh Michalec had nine of those 32. Watch her first contact when Bixby crashes the boards.',hudl,'Dec. 18 vs Dale · checked Dec. 23, 2026','Lincoln Hudl'));
-      if(scout.key)result.keys.push(entry(scout.key,hudl,'Analysis · '+checked,'Hudl'));
+      if(scout.key)result.keys.push(entry(scout.key,scout.keySource||hudl,'Analysis · '+checked,scout.keySource?'MaxPreps':'Hudl'));
       if(game.date==="2026-12-17")result.opponentStory.push(entry(girls?'SEQUOYAH GIRLS · Prep Girls Hoops lists Kobey Kirk and Brenly Lamb, but this is a partial player listing, not a full game-day roster.':'SEQUOYAH BOYS · MaxPreps publishes a 16-player 2026–27 roster; confirm game-day lineup and uniform numbers.',girls?'https://prepgirlshoops.com/team/ok/sequoyah-tahlequah/':'https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/roster/','Current public roster/listing checked Dec. 15, 2026',girls?'Prep Girls Hoops':'MaxPreps roster'));
       if(girls&&game.date==='2026-12-17')result.opponentStory.push(entry('Lincoln won last season’s meeting 75–39.','https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/girls/','2025–26 · checked Dec. 14','MaxPreps'));
     }
