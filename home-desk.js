@@ -28,6 +28,9 @@
     var schedule=value.sports[sport];if(!schedule)return;
     schedule.events.forEach(function(e){
       if(e.status==='cancelled')return;
+      if(sport==='girls-basketball'&&e.id==='official-girls-basketball-5617'&&e.date==='2026-12-29'&&/TBA|Pawhuska/i.test(e.opponent)&&!e.result){
+        e.opponent='Pawhuska';e.time='12:00';e.deskNote='TOC consolation · noon CT · MaxPreps matchup and Tulsa bracket checked Dec. 29 · Bixby final pending verification';
+      }
       if(e.result)return;
       if(((e.id==='official-girls-basketball-5617'&&e.date==='2026-12-29')||(e.id==='official-girls-basketball-5618'&&e.date==='2026-12-30'))&&/TBA/i.test(e.opponent)&&!e.time){
         e.deskNote=(e.date==='2026-12-29'?'Win vs Bixby → 7 PM vs Union/Pawhuska winner. Loss → noon vs loser.':'7th place 9 AM · 5th noon · 3rd 4 PM · title 7 PM')+' · CT · Tulsa Public Schools bracket, Dec. 22';

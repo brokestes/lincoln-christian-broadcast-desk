@@ -17,6 +17,39 @@
         note:'Dale varsity · Dec. 11 only. Smith and Hill scored 32 of 43 against Lincoln.',
         key:'Lincoln scored 50 points in the paint in the 75–43 win. Watch whether Dale can force more jump shots in the rematch.',
         schedule:'VERIFY BEFORE AIR · Lincoln and Dale OSSAA list Dec. 18 at 7 PM.',scheduleURL:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=181239'},
+      '2026-12-29':{name:'Pawhuska',match:/pawhuska/i,coach:'David Lampton',classification:'2A',rank:2,
+        coachRecord:'Not verified',
+        url:'https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=183087',
+        games:[['11/30','Dewey',77,16],['12/07','Oklahoma Union',102,9],['12/10','Gravette (AR)',71,35],['12/12','Mannford',71,35],['12/15','Nowata',77,22],['12/18','Ripley',61,20],['12/19','Hominy',72,24],['12/28','Union',52,68]],
+        checked:'Dec. 29, 2026',resultsChecked:'Dec. 29, 2026',through:'Dec. 28',
+        statURL:'https://www.maxpreps.com/ok/basketball/girls/26-27/district/89er--east/stat-leaders/scoring/ppg/?leagueid=179c9458-e237-41fe-bbf4-21628aa4d174',
+        statSourceName:'MaxPreps · seven reported games through Dec. 19',
+        seasonPlayers:[
+          {number:'5',name:'Brooklyn Miles',gp:7,pts:182,ppg:26.0,fgPct:'63%',threePct:'39%',ftPct:'80%',reb:76,ast:59,turnovers:15,steals:58},
+          {number:'23',name:'Laine Dooley',gp:7,pts:119,ppg:17.0,fgPct:'51%',threePct:'20%',ftPct:'67%',reb:15,ast:22,turnovers:14,steals:38},
+          {number:'',name:'Mylee Jensen',gp:7,pts:45,ppg:6.4,fgPct:'36%',threePct:'19%',ftPct:'50%',reb:13,ast:6,turnovers:3,steals:7},
+          {number:'3',name:'Joely Bell',gp:7,pts:41,ppg:5.9,fgPct:'50%',threePct:'100%',ftPct:'45%',reb:36,ast:8,turnovers:8,steals:23},
+          {number:'',name:'Emillie Curry',gp:7,pts:34,ppg:4.9,fgPct:'48%',threePct:'0%',ftPct:'33%',reb:32,ast:16,turnovers:9,steals:20},
+          {number:'0',name:'Preslee Long',gp:7,pts:31,ppg:4.4,fgPct:'42%',threePct:'67%',ftPct:'21%',reb:18,ast:7,turnovers:8,steals:9},
+          {number:'24',name:'Audrianna Miles',gp:7,pts:19,ppg:2.7,fgPct:'24%',threePct:'31%',ftPct:'50%',reb:22,ast:3,turnovers:10,steals:8},
+          {number:'15',name:'Katie Drummond',gp:7,pts:17,ppg:2.4,fgPct:'37%',threePct:'0%',ftPct:'75%',reb:21,ast:2,turnovers:4,steals:3},
+          {number:'',name:'Allie Henley',gp:3,pts:7,ppg:2.3,fgPct:'18%',threePct:'0%',ftPct:'50%',reb:10,ast:1,turnovers:0,steals:3},
+          {number:'4',name:'Ally Wilson',gp:7,pts:15,ppg:2.1,fgPct:'25%',threePct:'28%',ftPct:'0%',reb:3,turnovers:1,steals:3},
+          {number:'34',name:'Sidney Big Eagle',gp:7,pts:15,ppg:2.1,fgPct:'25%',threePct:'0%',ftPct:'70%',reb:11,ast:3,turnovers:5,steals:6},
+          {number:'',name:'Avah Henley',gp:3,pts:6,ppg:2.0,fgPct:'22%',threePct:'0%',ftPct:'29%',reb:6,ast:2,turnovers:4,steals:2}
+        ],
+        headToHead:{text:'Lincoln Christian beat Pawhuska 34–32 on Dec. 12, 2015 at the Nowata Tournament. Complete series not verified.',source:'https://www.maxpreps.com/ok/tulsa/lincoln-christian-bulldogs/athletes/reagan-case/?careerid=np37nfmvqv7m6'},
+        playerResearch:[
+          {name:'Brooklyn Miles',text:'Junior guard. Seven coach-entered games through Dec. 19: 26.0 PPG, 10.9 RPG, 8.4 APG and 8.3 SPG.',source:'https://www.maxpreps.com/ok/pawhuska/pawhuska-huskies/athletes/brooklyn-miles/basketball/girls/stats/?careerid=s69l3glp637sc'},
+          {name:'Laine Dooley',text:'Seven reported games through Dec. 19: 119 points, 17.0 PPG.',source:'https://www.maxpreps.com/ok/basketball/girls/26-27/district/89er--east/stat-leaders/scoring/ppg/?leagueid=179c9458-e237-41fe-bbf4-21628aa4d174'},
+          {name:'Mylee Jensen',text:'Seven reported games through Dec. 19: 45 points, 6.4 PPG. Jersey number conflicts across public rosters; confirm before air.',source:'https://www.maxpreps.com/ok/basketball/girls/26-27/district/89er--east/stat-leaders/scoring/ppg/?leagueid=179c9458-e237-41fe-bbf4-21628aa4d174'},
+          {name:'Joely Bell',text:'Seven reported games through Dec. 19: 41 points and 36 rebounds.',source:'https://www.maxpreps.com/ok/basketball/girls/26-27/district/89er--east/stat-leaders/rebounds/rpg/?leagueid=179c9458-e237-41fe-bbf4-21628aa4d174'}
+        ],
+        note:'Partial sample: seven games through Dec. 19, before the Dec. 28 Union game. Some public roster numbers conflict and are left blank; confirm before air. Direct X profiles unavailable.',
+        caveat:'Union beat Pawhuska 68–52 Dec. 28 according to MaxPreps. Lincoln–Bixby final not independently confirmed.',
+        key:'Miles averaged 26.0 points and 8.4 assists over seven reported games; track both her scoring and creation.',
+        pollLabel:'3A #3 (Dec 21)',pollNote:'Week 2 · Lincoln is No. 3 in Class 3A.',
+        schedule:'Dec. 29, noon Central vs Pawhuska at BOK Center; MaxPreps and the bracket agree.',scheduleURL:'https://www.maxpreps.com/ok/basketball/girls/game/lincoln-christian-tulsa-vs-pawhuska/12-29-2026/?c=e84fb139-ce40-4928-a57e-42ceecf2e933'},
       '2026-12-28':{name:'Bixby',match:/bixby/i,coach:'Rylie Littlejohn',coachRecord:'31–7 reported in second-year notes; current tenure record not verified',
         url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=176663',
         games:[['12/01','Bartlesville',63,17],['12/05','Union',40,45],['12/08','Sand Springs',62,24],['12/10','Greenland (AR)',49,47],['12/11','Northside (AR)',36,35],['12/12','North Little Rock (AR)',55,58],['12/15','Putnam City West',60,10],['12/18','Midwest City',60,45],['12/19','Greenwood (AR)',54,43]],
@@ -96,7 +129,7 @@
     if(!d||!d.match.test(game.opponent)||/\bJV\b/i.test(game.opponent))return null;
     var n=d.games.length,pf=0,pa=0,w=0,last=d.games[n-1];
     d.games.forEach(function(g){pf+=g[2];pa+=g[3];if(g[2]>g[3])w++;});
-    var summary=(d.rank?'3A No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3];
+    var summary=(d.rank?(d.classification||'3A')+' No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3];
     var hudl='https://www.hudl.com/reports/teams/'+(sport==='girls-basketball'?'162299':'14289')+'/stats';
     return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.statURL||(d.rows?hudl:d.url),
       sourceName:d.statSourceName || (d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),
