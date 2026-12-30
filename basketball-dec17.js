@@ -4,6 +4,15 @@
   var seq='Sequoyah Tahlequah', dale='Dale', lcB='https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181238';
   var items={
     'girls-basketball':{
+      '2026-12-30':{name:'Carl Albert',match:/carl albert/i,coach:'Kyle Richey',coachRecord:'Not verified',
+        classification:'5A',url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=177433',
+        games:[['12/28','Broken Bow',41,48]],checked:'Dec. 30, 2026',through:'Dec. 28',
+        summaryOverride:'Class 5A · coach Kyle Richey · defending 5A champion · lost 48–41 to Broken Bow Dec. 28. Full current record and Dec. 29 score not verified.',
+        note:'Player season totals and current roster not verified. Returning starters Hadyn Harrell and Zoie Johnson were reported by Carl Albert athletics. Confirm current availability before air.',
+        caveat:'Pawhuska defeated Lincoln Dec. 29; sources disagree 65–57 vs 65–59. Final score remains unconfirmed.',
+        headToHead:{text:'Girls head-to-head history unavailable; do not use boys results.',source:'https://lcssports.com/sports/womens-basketball/opponent-history'},
+        playerResearch:[],
+        schedule:'Dec. 30, 9 AM Central, seventh-place game at BOK Center, as reported by tournament reporter.',scheduleURL:'https://teapaw.org/okhsscores/reposts'},
       '2026-12-17':{name:seq,match:/sequoyah/i,coach:'Justin Brown',rank:2,
         url:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=184209',
         games:[['12/01','North Rock Creek',76,23],['12/04','Kellyville',83,16],['12/08','Roland',52,38],['12/10','Alma (AR)',55,30],['12/11','Ada',47,38],['12/12','Sapulpa',64,44],['12/15','Keys',64,16]],
@@ -129,7 +138,7 @@
     if(!d||!d.match.test(game.opponent)||/\bJV\b/i.test(game.opponent))return null;
     var n=d.games.length,pf=0,pa=0,w=0,last=d.games[n-1];
     d.games.forEach(function(g){pf+=g[2];pa+=g[3];if(g[2]>g[3])w++;});
-    var summary=(d.rank?(d.classification||'3A')+' No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3];
+    var summary=d.summaryOverride||((d.rank?(d.classification||'3A')+' No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3]);
     var hudl='https://www.hudl.com/reports/teams/'+(sport==='girls-basketball'?'162299':'14289')+'/stats';
     return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.statURL||(d.rows?hudl:d.url),
       sourceName:d.statSourceName || (d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),

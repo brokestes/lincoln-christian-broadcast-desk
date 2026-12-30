@@ -29,8 +29,10 @@
     schedule.events.forEach(function(e){
       if(e.status==='cancelled')return;
       if(sport==='girls-basketball'&&e.id==='official-girls-basketball-5617'&&e.date==='2026-12-29'&&/TBA|Pawhuska/i.test(e.opponent)&&!e.result){
-        e.opponent='Pawhuska';e.time='12:00';e.deskNote='TOC consolation · noon CT · MaxPreps matchup and Tulsa bracket checked Dec. 29 · Bixby final pending verification';
+        e.opponent='Pawhuska';e.time='12:00';e.deskNote='TOC consolation · noon CT · MaxPreps matchup and Tulsa bracket checked Dec. 29 · Bixby final: L 50–58';
       }
+      if(sport==='girls-basketball'&&e.id==='official-girls-basketball-5616'&&e.date==='2026-12-28'&&!e.result&&/TBA|Bixby/i.test(e.opponent)){e.opponent='Bixby';e.result='L, 50-58';e.status='completed';e.resultProvenance={source:'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239',checkedAt:'2026-12-30T14:50:00Z',note:'OSSAA final, Dec. 28.'};}
+      if(sport==='girls-basketball'&&e.id==='official-girls-basketball-5618'&&e.date==='2026-12-30'&&!e.result&&/TBA|Carl Albert/i.test(e.opponent)){e.opponent='Carl Albert';e.time='09:00';e.deskNote='TOC seventh place · 9 AM CT · Dec. 29 reporter and official bracket · Pawhuska final score disputed';}
       if(e.result)return;
       if(((e.id==='official-girls-basketball-5617'&&e.date==='2026-12-29')||(e.id==='official-girls-basketball-5618'&&e.date==='2026-12-30'))&&/TBA/i.test(e.opponent)&&!e.time){
         e.deskNote=(e.date==='2026-12-29'?'Win vs Bixby → 7 PM vs Union/Pawhuska winner. Loss → noon vs loser.':'7th place 9 AM · 5th noon · 3rd 4 PM · title 7 PM')+' · CT · Tulsa Public Schools bracket, Dec. 22';
