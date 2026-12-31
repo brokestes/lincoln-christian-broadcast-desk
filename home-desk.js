@@ -38,7 +38,7 @@
           e.opponent=toc[1];e.time=toc[2];e.deskNote='TOC · '+toc[4];
           if(!e.result){
             e.providerStatus=e.status;e.status='completed';e.result=toc[3];
-            e.resultProvenance={source:'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239',checkedAt:'2026-12-31T14:50:00Z',note:e.deskNote+' · OSSAA and '+(toc[0]==='5616'?'Hudl':'TPS official box score')+' agree.'};
+            e.resultProvenance={source:'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239',checkedAt:'2026-12-31T14:50:00Z',note:'OSSAA and '+(toc[0]==='5616'?'Hudl':'TPS official box score')+' agree.'};
           }
         }
         if(e.id==='official-girls-basketball-5619'&&e.date==='2027-01-05'&&/holland hall/i.test(e.opponent)&&e.time==='18:00')e.deskNote='Lincoln 6 PM · OSSAA 6:15 PM · verify varsity tip';

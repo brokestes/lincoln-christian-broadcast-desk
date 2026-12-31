@@ -583,7 +583,7 @@
     document.getElementById("matchupHero").innerHTML =
       '<div class="booth-score-kicker"><div class="game-kicker"><span>' + html(sportName) + '</span><span class="district-pill">' + html(context) + '</span></div><time datetime="'+html(game.date)+'">'+html(formatFullDate(game.date))+'</time></div>' +
       '<div class="booth-score-main"><div class="booth-team"><img src="lincoln-mark.png" alt=""><div><h2>Lincoln Christian</h2><span>Bulldogs</span></div>'+recordMarkup(lincolnRecord)+'</div><span class="booth-vs">VS</span><div class="booth-team"><div><h2>'+html(game.opponent)+'</h2><span>'+html(game.mascot || 'Opponent')+'</span></div>'+recordMarkup(opponentRecord)+'</div></div>' +
-      '<div class="booth-game-meta"><span><strong>'+html(game.status==='cancelled'?'CANCELLED':displayGameTime(game.time))+'</strong> '+(game.status==='cancelled'?'prep archive':state.activeSport==='football'?'kickoff':'tip')+'</span><span>'+html(game.site)+'</span><span>'+html(game.venue || 'Venue TBD')+'</span></div>'+'<p><b>OPPONENT HEAD COACH:</b> '+html(game.opponentCoach || 'Not verified')+' &nbsp; <b>RECORD WITH '+html(game.opponent.toUpperCase())+':</b> '+html(game.opponentCoachRecord || 'Not verified')+(game.opponentCoachRecordAsOf?' · as of '+html(game.opponentCoachRecordAsOf):'')+'</p>' +
+      '<div class="booth-game-meta"><span><strong>'+html(game.status==='cancelled'?'CANCELLED':displayGameTime(game.time))+'</strong> '+(game.status==='cancelled'?'prep archive':state.activeSport==='football'?'kickoff':'tip')+'</span><span>'+html(game.site)+'</span><span>'+html(game.venue || 'Venue TBD')+'</span></div>'+'<p><b>OPPONENT HEAD COACH:</b> '+html(game.opponentCoach || (scout&&scout.coach) || 'Not verified')+' &nbsp; <b>RECORD WITH '+html(game.opponent.toUpperCase())+':</b> '+html(game.opponentCoachRecord || (scout&&scout.coachRecord) || 'Not verified')+(game.opponentCoachRecordAsOf?' · as of '+html(game.opponentCoachRecordAsOf):(!game.opponentCoachRecord&&scout&&scout.coachRecordAsOf?' · as of '+html(scout.coachRecordAsOf):''))+'</p>' + (game.deskNote&&/verify varsity tip/i.test(game.deskNote)?'<p class="weekly-warning">'+html(game.deskNote)+'</p>':'') +
       (game.status==='cancelled'?'<p class="weekly-warning">Officially cancelled · '+html(game.confirmedUpdate&&game.confirmedUpdate.provenance||'Public schedule')+'. '+awardMarkup(game)+'</p>':'');
     renderChecklist(game);
     document.getElementById("opponentName").textContent = game.opponent + (game.mascot ? " " + game.mascot : "");
@@ -649,6 +649,7 @@
         sources.push({name:label, note:new URL(url).hostname, url:url});
       });
     }
+    if(state.activeSport==='girls-basketball')add({source:'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239'},'Lincoln girls · OSSAA finals');
     add({source:scout.url}, scout.name + ' · results');
     add({source:scout.scheduleURL}, scout.name + ' · schedule');
     add(scout.opponentHistory, scout.name + ' history');

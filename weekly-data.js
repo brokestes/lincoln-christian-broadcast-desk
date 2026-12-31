@@ -82,7 +82,9 @@
       '<p class="source-note">GitHub jobs can be delayed or fail; source timestamps and warnings are the evidence of a successful check. '+link('https://github.com/brokestes/lincoln-christian-broadcast-desk/actions','View update runs')+' · Your notes stay on this device and are never written by these jobs.</p>';
     var homeEntry=feed&&feed.target&&researchEntry({date:feed.target.date,opponent:feed.target.opponent});
     var home=document.getElementById('homePrepStatus');if(home)home.innerHTML='<span class="eyebrow">WEEKLY FOOTBALL PREP</span><h2>'+(feed&&feed.target?esc(date(feed.target.date)+' · '+feed.target.opponent):'Next matchup pending')+'</h2>'+noticeMarkup(homeEntry)+'<p>Public data checked '+esc(feed?stamp(feed.generatedAt):'Not yet')+'. '+(feed&&feed.failures?esc(feed.failures)+' source checks failed. ':'')+esc(researchSummary(homeEntry))+'</p><button class="small-btn" data-home-section="sources">Sources &amp; update details ↗</button>';
-    var header=document.getElementById('publicDataDate');if(header)header.textContent=feed?new Date(feed.generatedAt).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric'}):'Loading…';
+    var bb=/^(girls|boys)-basketball$/.test(sport)&&window.LincolnBasketball&&window.LincolnBasketball.forSport(sport);
+    var checkDate=bb&&bb.checkedAt||feed&&feed.generatedAt;
+    var header=document.getElementById('publicDataDate');if(header)header.textContent=checkDate?new Date(checkDate).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric'}):'Loading…';
   }
   function fact(text,source,checkedAt,label){return {text:text,url:source,date:checkedAt,label:label||'MaxPreps'};}
   function facts(sport,game){var r={lincolnStory:[],opponentStory:[],keys:[]};if(sport!=='football'||!game)return r;
