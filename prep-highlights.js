@@ -102,14 +102,23 @@
       result.opponentStory.unshift(entry(scout.summaryText+'. '+(scout.caveat||''),scout.url,'Through '+(scout.through||'Dec. 15')+' · Checked '+(scout.resultsChecked||scout.checked||'Dec. 17, 2026'),'OSSAA'));
       result.opponentStory.push(entry(scout.note,scout.source,checked,scout.statSourceName?'MaxPreps season stats':(scout.rows?'Hudl sample':'OSSAA')));
       if(scout.name==='Bixby' && scout.seasonPlayers) result.opponentStory.push(entry('MaxPreps season leaders through nine games: Kourtney Wright 191 points (21.2 per game), Kerrington Campbell 112 (12.4), Avery Iliff 46 (5.1), Hallie Jewell 40 (4.4).',scout.statURL,checked,'MaxPreps scoring leaders'));
+      if(girls&&game.date>='2026-12-28'){
+        result.lincolnStory.unshift(entry('Lincoln finished eighth at the TOC. Bixby won 58–50, Pawhuska 65–59 and Carl Albert 54–52. Lincoln is 5–5, scoring 61.4 and allowing 46.2 per game. Dec. 10 vs Dale JV counts once.','https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239','Dec. 31, 2026','OSSAA · TPS box scores'));
+        result.lincolnStory.push(entry('Woodruff scored 25 against Carl Albert. Albert had 17 points and 11 rebounds against Pawhuska. Lincoln made 7 of 48 threes over three tournament games.','https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239','Dec. 31, 2026','Hudl Bixby and TPS game books · OSSAA finals'));
+      }else{
       result.lincolnStory.unshift(entry(girls?'Lincoln lost 55–48 to Sequoyah on Dec. 17, with 23 points from Azariah Woodruff in Hudl. Lincoln beat Dale 62–38 on Dec. 18. Woodruff scored 20, Jayla Albert added 17 and Ivey Wheeler had nine assists. Lincoln averages 64.7 points through seven varsity games.':'Lincoln lost 71–29 to Dale on Dec. 18, per Hudl and Dale OSSAA. Hudl tags the prior Sequoyah game 40–55 while Sequoyah OSSAA lists 40–56. The seven-game Hudl sample averages 46.9 points.',hudl,'Checked Dec. 23, 2026','Lincoln Hudl'));
       if(scout.checked)result.lincolnStory.push(entry(girls?'Lincoln is 5–2, outscoring opponents 453–285 through Dec. 18. That includes the 96–17 win over Dale JV on Dec. 10.':'Lincoln is 1–6. OSSAA lists Duncan 41–47, Capitol Hill 70–28 and Sequoyah 40–56. The film totals use 41–48, 70–29 and 40–55.', 'https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t='+(girls?'181239':'181238'),currentCheck,'OSSAA'));
+      }
+      if(scout.name==='Holland Hall'){
+        result.opponentStory.push(entry(scout.coachResearch.text,scout.coachResearch.source,currentCheck,'Holland Hall'));
+        result.keys.push(entry(scout.headToHead.text,scout.headToHead.source,currentCheck,'Lincoln athletics'));
+      }
       if(scout.name==='Bixby') {
         result.opponentStory.push(entry('ON AIR · Bixby Athletics reports senior Kourtney Wright has committed to Southeast Missouri State.','https://bixbyathletics.org/news/2026-bixby-girls-basketball-presented-by-dental-care-of-bixby/','Bixby Athletics · checked Dec. 27, 2026','Bixby Athletics'));
         result.opponentStory.push(entry('ON AIR · MaxPreps credits Kerrington Campbell with 15 points, seven assists and eight steals in Bixby’s 54–43 win over Greenwood on Dec. 19.','https://www.maxpreps.com/news/7jIaD5hFlkqqj2oFxHhcgg/basketball-recap-greenwood-now-1-2-since-winning-5-straight.htm','Dec. 19 game · checked Dec. 27, 2026','MaxPreps'));
       }
       if(scout.name==='Bixby')result.keys.push(entry('Defensive glass · Lincoln grabbed 32 of 45 available defensive rebounds against Dale (71.1%). Hayleigh Michalec had nine of those 32. Watch her first contact when Bixby crashes the boards.',hudl,'Dec. 18 vs Dale · checked Dec. 23, 2026','Lincoln Hudl'));
-      if(scout.key)result.keys.push(entry(scout.key,scout.keySource||hudl,'Analysis · '+checked,scout.keySource?'MaxPreps':'Hudl'));
+      if(girls&&scout.name==='Holland Hall')result.keys.push(entry(scout.key,scout.url,currentCheck,'OSSAA results'));else if(scout.key)result.keys.push(entry(scout.key,scout.keySource||hudl,'Analysis · '+checked,scout.keySource?'MaxPreps':'Hudl'));
       if(game.date==="2026-12-17")result.opponentStory.push(entry(girls?'SEQUOYAH GIRLS · Prep Girls Hoops lists Kobey Kirk and Brenly Lamb, but this is a partial player listing, not a full game-day roster.':'SEQUOYAH BOYS · MaxPreps publishes a 16-player 2026–27 roster; confirm game-day lineup and uniform numbers.',girls?'https://prepgirlshoops.com/team/ok/sequoyah-tahlequah/':'https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/roster/','Current public roster/listing checked Dec. 15, 2026',girls?'Prep Girls Hoops':'MaxPreps roster'));
       if(girls&&game.date==='2026-12-17')result.opponentStory.push(entry('Lincoln won last season’s meeting 75–39.','https://www.maxpreps.com/ok/tahlequah/sequoyah-indians/basketball/girls/','2025–26 · checked Dec. 14','MaxPreps'));
     }

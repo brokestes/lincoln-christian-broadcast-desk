@@ -11,7 +11,7 @@ if(f.gameBreakdowns.some(function(g){return g.label===label;}))return;
 var players=rows.map(function(row){var p={number:row[0],name:row[1],gp:1};fields.forEach(function(k,i){p[k]=row[i+2]});p.ppg=p.pts;p.fgPct=pct(p.fgm,p.fga);p.threePct=pct(p.threeM,p.threeA);p.ftPct=pct(p.ftm,p.fta);return p;});
 if(players.reduce(function(s,p){return s+p.pts},0)!==total.pf)throw Error("Player points do not match film total");
 Object.keys(total).forEach(function(k){f.team.totals[k]=(f.team.totals[k]||0)+total[k]});f.games++;f.team.averages=averages(f.team.totals,f.games);
-players.forEach(function(p){var old=f.players.find(function(q){return q.name.toLowerCase()===p.name.toLowerCase()});if(!old){old={name:p.name,number:p.number,gp:0};fields.forEach(function(k){old[k]=0});f.players.push(old)}if(p.number)old.number=p.number;old.gp++;fields.forEach(function(k){old[k]=(old[k]||0)+p[k]});old.ppg=avg(old.pts,old.gp);old.fgPct=pct(old.fgm,old.fga);old.threePct=pct(old.threeM,old.threeA);old.ftPct=pct(old.ftm,old.fta)});
+players.forEach(function(p){var old=f.players.find(function(q){return q.name.toLowerCase()===p.name.toLowerCase()});if(!old){old={name:p.name,number:p.number,gp:0};fields.forEach(function(k){old[k]=0});f.players.push(old)}if(p.number)old.number=p.number;old.gp++;fields.forEach(function(k){if(p[k]!=null)old[k]=(old[k]||0)+p[k]});old.ppg=avg(old.pts,old.gp);old.fgPct=pct(old.fgm,old.fga);old.threePct=pct(old.threeM,old.threeA);old.ftPct=pct(old.ftm,old.fta)});
 f.gameBreakdowns.push({label:label,warning:warning,team:{totals:total,averages:averages(total,1)},players:players});
 }
 addGame("Dec 17 · Sequoyah Tahlequah · L 48–55","Hudl flags unidentified athletes. Tagged player points reconcile to 48; other team events may be unattributed.",rows,total);
@@ -25,8 +25,46 @@ addGame("Dec 18 · Dale · W 62–38","Hudl · Dec. 23. Eight players account fo
   ["5","Reese Nelson",0,0,5,0,4,0,0,1,1,0,0,1,0,0],
   ["20","Emery Wheeler",0,0,0,0,0,0,0,1,0,0,0,0,0,0]
 ],{"pf":62,"pa":38,"fgm":24,"fga":48,"threeM":9,"threeA":25,"ftm":5,"fta":7,"reb":39,"oreb":7,"dreb":32,"ast":17,"turnovers":15,"steals":4,"blocks":0,"charges":0});
-f.checkedAt="2026-12-23T08:47:00-06:00";
-f.sourceName="Through Dec. 18 · Lincoln varsity includes the Dec. 10 win over Dale JV (96–17), verified against OSSAA Dec. 25. Some events lack player credit. Collinsville updated to seven assists.";
+var tps="TPS official game book · checked Dec. 31. Hudl report pending. Team events include unassigned rebounds and turnovers. Charges unavailable.";
+addGame("Dec 28 · Bixby · L 50–58","Hudl box score verified Dec. 31. Lincoln scored 19 in the fourth quarter. Eight player lines reconcile to 50.",[
+["0","Ivey Wheeler",2,0,8,0,6,2,2,1,0,1,3,5,0,0],
+["1","Lauren Still",0,0,1,0,0,0,0,2,1,1,0,0,0,0],
+["2","Leah Moore",0,0,3,0,2,0,0,0,0,1,1,0,0,0],
+["4","Azariah Woodruff",20,7,15,3,8,3,4,4,0,1,1,2,0,0],
+["5","Reese Nelson",0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+["12","Niya Willoby",8,3,8,0,2,2,2,7,2,1,3,0,1,0],
+["25","Jayla Albert",10,3,6,0,0,4,5,5,2,2,2,0,0,0],
+["33","Hayleigh Michalec",10,4,5,0,0,2,2,2,1,0,0,0,1,0]
+],{pf:50,pa:58,fgm:17,fga:46,threeM:3,threeA:18,ftm:13,fta:15,reb:23,oreb:6,dreb:17,ast:7,turnovers:10,steals:7,blocks:2,charges:0});
+addGame("Dec 29 · Pawhuska · L 59–65",tps,[
+["0","Ivey Wheeler",7,2,9,1,7,2,2,2,0,3,5,0,0],
+["4","Azariah Woodruff",13,5,15,1,6,2,2,5,0,1,5,1,0],
+["12","Niya Willoby",7,2,6,0,2,3,3,8,2,5,2,2,0],
+["25","Jayla Albert",17,8,12,0,1,1,1,11,7,1,3,1,0],
+["33","Hayleigh Michalec",10,4,6,0,0,2,2,8,4,0,5,0,1],
+["2","Leah Moore",2,1,2,0,0,0,0,0,0,1,1,2,0],
+["1","Lauren Still",0,0,1,0,1,0,0,3,0,1,0,0,0],
+["5","Reese Nelson",3,1,3,1,3,0,0,1,0,0,0,0,0]
+],{pf:59,pa:65,fgm:23,fga:54,threeM:3,threeA:20,ftm:10,fta:10,reb:41,oreb:14,dreb:27,ast:12,turnovers:22,steals:6,blocks:1});
+addGame("Dec 30 · Carl Albert · L 52–54",tps,[
+["0","Ivey Wheeler",7,3,9,1,4,0,0,3,0,5,2,2,0],
+["2","Leah Moore",2,1,3,0,2,0,0,0,0,2,0,1,0],
+["4","Azariah Woodruff",25,8,14,0,1,9,11,5,2,0,4,2,0],
+["12","Niya Willoby",10,5,10,0,1,0,1,3,2,2,3,3,0],
+["25","Jayla Albert",4,1,7,0,1,2,2,6,2,2,4,5,0],
+["5","Reese Nelson",0,0,1,0,1,0,0,1,0,0,1,1,0],
+["33","Hayleigh Michalec",2,1,2,0,0,0,0,4,0,0,2,1,0],
+["1","Lauren Still",0,0,0,0,0,0,0,2,1,0,2,1,0],
+["20","Emery Wheeler",2,1,1,0,0,0,0,0,0,0,1,1,0]
+],{pf:52,pa:54,fgm:20,fga:47,threeM:1,threeA:10,ftm:11,fta:14,reb:30,oreb:11,dreb:19,ast:11,turnovers:20,steals:17,blocks:0});
+f.gameBreakdowns.filter(function(g){return g.warning===tps;}).forEach(function(g){
+ g.book=true;delete g.team.averages.charges;
+});
+f.coverage="8 Hudl + 2 TPS";
+f.sourceName="5–5 through Dec. 30 · 614–462. Eight Hudl games through Bixby (503–343), including Dale JV once. TPS official game books for Pawhuska and Carl Albert. Team totals include unassigned events. Charges through Dec. 28 only.";
+delete f.team.averages.charges;
+f.checkedAt="2026-12-31T08:52:00-06:00";
+
 }());
 (function(){"use strict";
 var f=window.LincolnBasketball&&window.LincolnBasketball.forSport("boys-basketball");
@@ -39,7 +77,7 @@ function averages(t,n){return {ppg:avg(t.pf,n),papg:avg(t.pa,n),fgPct:pct(t.fgm,
 var players=rows.map(function(row){var p={number:row[0],name:row[1],gp:1};fields.forEach(function(k,i){p[k]=row[i+2]});p.ppg=p.pts;p.fgPct=pct(p.fgm,p.fga);p.threePct=pct(p.threeM,p.threeA);p.ftPct=pct(p.ftm,p.fta);return p;});
 if(players.reduce(function(s,p){return s+p.pts},0)!==total.pf)throw Error("Player points do not match film total");
 Object.keys(total).forEach(function(k){f.team.totals[k]=(f.team.totals[k]||0)+total[k]});f.games++;f.team.averages=averages(f.team.totals,f.games);
-players.forEach(function(p){var old=f.players.find(function(q){return q.name.toLowerCase()===p.name.toLowerCase()});if(!old){old={name:p.name,number:p.number,gp:0};fields.forEach(function(k){old[k]=0});f.players.push(old)}if(p.number)old.number=p.number;old.gp++;fields.forEach(function(k){old[k]=(old[k]||0)+p[k]});old.ppg=avg(old.pts,old.gp);old.fgPct=pct(old.fgm,old.fga);old.threePct=pct(old.threeM,old.threeA);old.ftPct=pct(old.ftm,old.fta)});
+players.forEach(function(p){var old=f.players.find(function(q){return q.name.toLowerCase()===p.name.toLowerCase()});if(!old){old={name:p.name,number:p.number,gp:0};fields.forEach(function(k){old[k]=0});f.players.push(old)}if(p.number)old.number=p.number;old.gp++;fields.forEach(function(k){if(p[k]!=null)old[k]=(old[k]||0)+p[k]});old.ppg=avg(old.pts,old.gp);old.fgPct=pct(old.fgm,old.fga);old.threePct=pct(old.threeM,old.threeA);old.ftPct=pct(old.ftm,old.fta)});
 f.gameBreakdowns.push({label:"Dec 18 · Dale · L 29–71 (Hudl film)",warning:"Hudl tagged score. Player points match 29. Team totals may include unassigned events.",team:{totals:total,averages:averages(total,1)},players:players});
-f.checkedAt="2026-12-23T08:47:00-06:00";f.sourceName="Through Dec. 18, seven Hudl films. Sequoyah film 40–55 differs from OSSAA 40–56. Duncan film 41–48 vs OSSAA 41–47. Capitol Hill film 70–29 vs OSSAA 70–28.";
+f.checkedAt="2026-12-31T08:52:00-06:00";f.sourceName="Through Dec. 18, seven Hudl films. Sequoyah film 40–55 differs from OSSAA 40–56. Duncan film 41–48 vs OSSAA 41–47. Capitol Hill film 70–29 vs OSSAA 70–28.";
 }());

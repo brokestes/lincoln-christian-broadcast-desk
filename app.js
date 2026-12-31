@@ -294,7 +294,7 @@
         ['Points',mark(t.pf)+' <small>'+mark(a.ppg)+' PPG</small>'],['Allowed',mark(t.pa)+' <small>'+mark(a.papg)+' PAPG</small>'],
         ['FG',shooting(t.fgm,t.fga,a.fgPct)],['3PT',shooting(t.threeM,t.threeA,a.threePct)],['FT',shooting(t.ftm,t.fta,a.ftPct)],
         ['Rebounds',mark(t.reb)+' <small>'+mark(a.reb)+' /G</small>'],['Assists',mark(t.ast)+' <small>'+mark(a.ast)+' /G</small>'],
-        ['Turnovers',mark(t.turnovers)+' <small>'+mark(a.turnovers)+' /G</small>'],['Steals / blocks',mark(t.steals)+' / '+mark(t.blocks)+' <small>'+mark(a.steals)+' / '+mark(a.blocks)+' /G</small>'],['Charges',mark(t.charges)+' <small>'+mark(a.charges)+' /G</small>']
+        ['Turnovers',mark(t.turnovers)+' <small>'+mark(a.turnovers)+' /G</small>'],['Steals / blocks',mark(t.steals)+' / '+mark(t.blocks)+' <small>'+mark(a.steals)+' / '+mark(a.blocks)+' /G</small>'],['Charges',mark(t.charges)+(feed.coverage?' · 8 Hudl games':' <small>'+mark(a.charges)+' /G</small>')]
       ];
       if (selectedGame) {
         cards = [
@@ -318,8 +318,8 @@
           return;
         }
       }
-      var description = selectedGame ? 'Hudl game report: '+selectedGame.label+'. '+(selectedGame.warning || 'Team totals may include events not assigned to a player.') : (feed.sourceName || '').replace(/\.$/,'')+'. Season totals and per-game averages cover '+feed.games+' Hudl games.';
-      el.innerHTML = '<section class="stat-team basketball-stat-team"><div class="stat-source"><strong>Lincoln Christian '+html(sportLabels[state.activeSport].toLowerCase())+' · '+html(feed.season)+' · '+(selectedGame ? html(selectedGame.label) : html(feed.games)+' recorded games')+'</strong><p>Hudl source checked '+html(window.LincolnWeekly ? window.LincolnWeekly.stamp(feed.checkedAt) : feed.checkedAt)+'. '+html(description)+'</p><a href="'+html(feed.source)+'" target="_blank" rel="noreferrer">Open Hudl report ↗</a></div>'+picker+'<section class="basketball-team-summary"><h3>'+(selectedGame?'Team game summary':'Team season summary')+'</h3><div class="basketball-stat-cards">'+cards.map(function(c){return '<div><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div></section><section><h3>'+(selectedGame?'Player game stats':'Player season totals / averages')+'</h3><div class="table-scroll"><table class="basketball-player-table"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>'+(selectedGame?'PTS':'PTS / PPG')+'</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB /G</th><th>AST /G</th><th>TO /G</th><th>STL /G</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></section>';
+      var description = selectedGame ? (selectedGame.book?'TPS game book · ':'Hudl game report · ')+selectedGame.label+'. '+(selectedGame.warning || 'Team totals may include events not assigned to a player.') : (feed.sourceName || '').replace(/\.$/,'')+'. Season totals and per-game averages cover '+feed.games+(feed.coverage?' games.':' Hudl games.');
+      el.innerHTML = '<section class="stat-team basketball-stat-team"><div class="stat-source"><strong>Lincoln Christian '+html(sportLabels[state.activeSport].toLowerCase())+' · '+html(feed.season)+' · '+(selectedGame ? html(selectedGame.label) : html(feed.games)+' recorded games')+'</strong><p>Sources checked '+html(window.LincolnWeekly ? window.LincolnWeekly.stamp(feed.checkedAt) : feed.checkedAt)+'. '+html(description)+'</p><a href="'+html(feed.source)+'" target="_blank" rel="noreferrer">Open Hudl report ↗</a></div>'+picker+'<section class="basketball-team-summary"><h3>'+(selectedGame?'Team game summary':'Team season summary')+'</h3><div class="basketball-stat-cards">'+cards.map(function(c){return '<div><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>';}).join('')+'</div></section><section><h3>'+(selectedGame?'Player game stats':'Player season totals / averages')+'</h3><div class="table-scroll"><table class="basketball-player-table"><thead><tr><th>#</th><th>Player</th><th>GP</th><th>'+(selectedGame?'PTS':'PTS / PPG')+'</th><th>FG / %</th><th>3PT / %</th><th>FT / %</th><th>REB /G</th><th>AST /G</th><th>TO /G</th><th>STL /G</th><th>BLK</th><th>CHG</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></section>';
       if (opponentEl && window.LincolnBasketballSheet) opponentEl.innerHTML = window.LincolnBasketballSheet.renderOpponent(game,state.activeSport,html);
       return;
     }
@@ -649,6 +649,8 @@
         sources.push({name:label, note:new URL(url).hostname, url:url});
       });
     }
+    add({source:scout.url}, scout.name + ' · results');
+    add({source:scout.scheduleURL}, scout.name + ' · schedule');
     add(scout.opponentHistory, scout.name + ' history');
     add(scout.coachResearch, scout.coach + ' · coaching background');
     add(scout.headToHead, 'Lincoln vs ' + scout.name + ' · past meetings');
