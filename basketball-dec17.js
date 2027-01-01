@@ -2,18 +2,41 @@
   'use strict';
   // Results from the opponent's perspective. Archived games checked Dec. 17. Keep OSSAA checks separate from Hudl samples.
   var seq='Sequoyah Tahlequah', dale='Dale', lcB='https://ossaarankings.com/PrintSchedule.aspx?sel=ts&t=181238';
+  var calendar='https://app.hudl.com/calendar', boysReport='https://www.hudl.com/reports/teams/14289/stats';
+  var dutchGirls='https://www.maxpreps.com/ok/basketball/girls/game/collinsville-vs-holland-hall-tulsa/12-7-2026/?c=a05e83e9-8bb2-4e6c-b1c4-4d9be41bdaae&tab=Roster';
+  var dutchBoys='https://www.maxpreps.com/ok/basketball/game/holland-hall-tulsa-vs-metro-christian-tulsa/12-15-2026/?c=d3ffb49b-b01d-43c2-8351-66c950097d4d&tab=Roster';
   var items={
     'girls-basketball':{
+      '2027-01-07':{name:'Edison Prep',match:/^Edison( Prep)?$/i,classification:'5A',coach:'Aaron Daniels',checked:'Dec. 31, 2026',resultsChecked:'Dec. 31, 2026',through:'Dec. 19',
+        url:'https://www.ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=179061',
+        games:[['11/20','Durant',62,72],['11/24','McLain',60,29],['12/01','McAlester',54,37],['12/04','Crossover Prep',75,8],['12/08','Catoosa',70,59],['12/10','Cascia Hall',45,41],['12/11','Owasso',37,61],['12/12','Jenks',31,58],['12/15','Will Rogers',50,44],['12/19','Cascia Hall',54,61]],
+        schedule:'Jan. 7 · 6 PM CT at Lincoln HS Gym · Winter Classic opener. Hudl girls varsity calendar, checked Dec. 31.',scheduleURL:calendar,
+        pollLabel:'3A #3 (Dec 21)',pollNote:'Lincoln ranked third in 3A on Dec. 21. Edison plays in 5A and its poll position is unverified.',
+        note:'No verified 2026–27 player totals, scoring order or current dress list. The January 2026 tournament roster is from last season.',
+        rosterSource:'https://www.maxpreps.com/ok/tulsa/edison-eagles/basketball/girls/roster/all-time/',
+        coachResearch:{text:'Aaron Daniels also coached the Eagles in the January 2026 Winter Classic. Career record at Edison unavailable.',source:'https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/lincolnchristianhs.sidearmsports.com/documents/2026/1/8/Winter_Classic_Program.pdf#page=3'},
+        headToHead:{text:'Lincoln won 84–28 on Jan. 9, 2025. One verified girls meeting, incomplete series.',source:'https://www.maxpreps.com/news/dsN6IfeuekmcAbrtwBiV_A/basketball-recap-edison-takes-a-loss.htm'},
+        opponentHistory:{text:'Edison trailed Glenpool 41–32 at halftime in a March 7, 2026 playoff game. Glenpool won 74–49.',source:'https://www.maxpreps.com/ok/basketball/girls/game/edison-tulsa-vs-glenpool/3-7-2026/?c=6fb9edd9-ef26-4ffd-9db4-b160a42bfe48'},
+        playerResearch:[],caveat:'Edison split with Cascia Hall, winning 45–41 on Dec. 10 and losing 61–54 nine days later. Its last four games produced one win and 43.0 points per game.',
+        key:'Watch the first quarter on the glass. Jayla Albert had seven offensive boards against Pawhuska. Can Lincoln get second shots when the threes miss? Edison held all six teams it beat below 60.',
+        angle:'Edison outscored opponents by 68 overall, including a 67-point win over Crossover Prep. In the other nine games the Eagles scored 463 and allowed 462. Watch whether Lincoln can force Edison into a half-court game.',
+        lincolnKey:'Ivey Wheeler has 37 assists through ten games. Track her entries to Albert and the kick-outs to Woodruff, who scored 25 in the TOC finale.'},
       '2027-01-05':{name:'Holland Hall',match:/holland hall/i,coach:'Crystal Lawson',rank:14,
-        url:'https://ossaarankings.com/Default.aspx?op=t&p=1&sel=teamschedule&t=186959',
-        checked:'Dec. 31, 2026',resultsChecked:'Dec. 31, 2026',through:'Dec. 18',
+        url:'https://www.ossaarankings.com/default.aspx?sel=teamschedule&t=186959',
+        checked:'Dec. 31, 2026',resultsChecked:'Dec. 31, 2026',through:'Dec. 31',
         pollLabel:'3A #3 (Dec 21)',pollNote:'Dec. 21 OSSAA Class 3A poll · Lincoln No. 3, Holland Hall No. 14.',
-        games:[['12/01','Fairland',70,9],['12/05','Regent Prep',44,33],['12/07','Collinsville',46,52],['12/11','Inola',59,23],['12/12','Siloam Springs',69,56],['12/15','Metro Christian',56,42],['12/18','Cascia Hall',46,53]],
-        note:'Player season totals and scoring leaders unavailable. Seven team results before the Dec. 31 Casady game.',
+        games:[['12/01','Fairland',70,9],['12/05','Regent Prep',44,33],['12/07','Collinsville',46,52],['12/11','Inola',59,23],['12/12','Siloam Springs',69,56],['12/15','Metro Christian',56,42],['12/18','Cascia Hall',46,53],['12/31','Casady',47,32]],
+        note:'Dec. 7 MaxPreps listing only. Grades appear carried over. Confirm numbers before air. Season stats and scoring order unavailable.',
+        rosterSource:dutchGirls,rosterNote:'Dec. 7 MaxPreps game list. Numbers are provisional. No verified starters or season scoring leaders.',
+        listed:[['0','Fia Groves','PG'],['3','Madeline Mardis','SG'],['4','Megan Paul','SG'],['5','Nala Toliver','SG/SF'],['10','Jada Sparks','SG/SF'],['11','Harper Henson','SG'],['14','Loda Stafford','PG/SG'],['20','Adison Hill','SG'],['21','Dallis Hishaw','C/PF'],['23','Nia Toliver','SG/SF'],['34','Aariel Collins','C/PF']],
+        opponentHistory:{text:'The Dutch faced Sapulpa in the 2023 Class 5A title game. Nala and Nia Toliver, Jada Sparks and Aariel Collins appear on both the Jan. 9 and Dec. 7, 2026 lists. Check tonight’s lineup.',source:'https://get.nfhsnetwork.com/schools/holland-hall-high-school-tulsa-ok/basketball/girls/varsity; https://www.maxpreps.com/ok/basketball/girls/game/bishop-kelley-tulsa-vs-holland-hall-tulsa/1-9-2026/?c=d738e244-a23b-45ad-af83-91d44db2f309&tab=Roster; '+dutchGirls},
+        caveat:'The Dutch scored 46 in each loss. They held five of their six beaten opponents to 42 or fewer, including Casady on Dec. 31.',
+        angle:'Holland Hall opened with a 70–9 win at Fairland. In the next seven games Holland Hall averaged 52.4 and allowed 41.6. Watch whether Lincoln gets early shots before the defense sets.',
+        lincolnKey:'Lincoln shot 7/48 from three at the TOC after going 31/106 in the first seven games. Watch for paint touches first. Woodruff averages 18.8 points and Michalec leads with 73 rebounds.',
         coachResearch:{text:'Crystal Lawson also serves as Holland Hall’s middle school athletic director. Her varsity coaching record is unverified.',source:'https://www.hollandhall.org/sport-v5/basketball/'},
         headToHead:{text:'Lincoln won both 2026 meetings, 62–19 at home Jan. 6 and 70–36 at Holland Hall Feb. 6. Selected meetings only.',source:'https://lcssports.com/sports/womens-basketball/opponent-history/holland-hall-dutch/42'},
         playerResearch:[],key:'Lincoln beat Collinsville 51–37 and Metro 70–27. Holland Hall lost 52–46 to Collinsville and beat Metro 56–42. Can Lincoln keep Holland Hall below 40 as it did in both meetings last season?',
-        schedule:'Jan. 5 at Holland Hall · Lincoln lists 6 PM CT, OSSAA lists 6:15 PM. Confirm varsity tip.',scheduleURL:'https://lcssports.com/sports/womens-basketball/schedule'},
+        schedule:'Jan. 5 at Holland Hall · Lincoln and Hudl list 6 PM CT, OSSAA lists 6:15 PM. Confirm varsity tip.',scheduleURL:'https://lcssports.com/sports/womens-basketball/schedule'},
       '2026-12-30':{name:'Carl Albert',match:/carl albert/i,coach:'Kyle Richey',coachRecord:'Not verified',
         classification:'5A',url:'https://ossaarankings.com/Default.aspx?sel=teamschedule&t=177433',
         games:[['12/28','Broken Bow',41,48]],checked:'Dec. 30, 2026',through:'Dec. 28',
@@ -117,16 +140,37 @@
       '2027-01-05':{name:'Holland Hall',match:/holland hall/i,coach:'Teddy Owens',rank:14,
         coachResearch:{text:'Teddy Owens previously coached Lincoln Christian and worked on college staffs at OU, Oklahoma State and Nebraska.',source:'https://www.hollandhall.org/sport-v5/basketball/'},
         headToHead:{text:'Lincoln won 52–50 at home Jan. 6, 2026. Holland Hall won the Feb. 6 rematch 43–40. Selected meetings only.',source:'https://lcssports.com/sports/boys-basketball/opponent-history/holland-hall-dutch/42'},
-        playerResearch:[],
         pollLabel:'3A outside top 20 (Dec 21)',pollNote:'Week 2 · Lincoln is outside the Class 3A top 20. Holland Hall is No. 14 with 265 points.',
-        url:'https://www.ossaarankings.com/PrintSchedule.aspx?sel=ts&t=186958',
-        checked:'Dec. 25, 2026',resultsChecked:'Dec. 31, 2026',through:'Dec. 19',
-        games:[['12/01','Fairland',50,35],['12/05','Regent Prep',75,50],['12/08','Inola',58,52],['12/10','Collinsville',63,62],['12/12','Fort Gibson (OT)',62,64],['12/15','Metro Christian',46,53],['12/18','Cascia Hall',37,87],['12/19','Sand Springs',42,64]],
-        rows:[['24','Layton Owens',2,45,15,29,6,13,9,12,11,9],['1','Mekko Coon',2,16,7,12,2,4,0,0,3,4],['2','Kobe Colbert',2,13,5,10,3,7,0,0,2,4],['11','Slone Synar',2,11,5,16,0,0,1,1,20,3],['12','Jarrett Johnson',2,8,3,7,2,5,0,0,2,0],['23','Trevor Toole',2,8,4,11,0,3,0,0,6,1],['21','Carson Hackett',2,3,1,2,0,1,1,3,1,0],['42','Camdon Cool',2,3,1,3,1,3,0,0,1,0]],
-        team:{pf:109,pa:115,fg:'42/91',three:'14/36',ft:'11/16',reb:50,ast:21,to:25},
-        note:'Two games only · Owens scored 20 vs Collinsville (Dec. 10) and 25 vs Metro (Dec. 15), with 9 assists overall. Synar grabbed 8 and 12 rebounds, 40% of Holland Hall’s total. Named players account for 107 of 109 points and 46 of 50 rebounds. Unidentified #31 had 2 points and 2 rebounds vs Metro. One rebound vs Collinsville has no name or number. The team total exceeds all player rows by one rebound.',
-        caveat:'Four straight losses after a 4–0 start. The Dec. 31 Casady game precedes Lincoln.',
-        key:'Owens hit 6 of 13 threes in two films. Watch who takes him on switches and who boxes out Synar, who grabbed eight offensive rebounds in those games.',
+        url:'https://www.ossaarankings.com/default.aspx?op=t&p=1&sel=teamschedule&t=186958',
+        checked:'Dec. 31, 2026',resultsChecked:'Dec. 31, 2026',through:'Dec. 31',
+        games:[['12/01','Fairland',50,35],['12/05','Regent Prep',75,50],['12/08','Inola',58,52],['12/10','Collinsville',63,62],['12/12','Fort Gibson (OT)',62,64],['12/15','Metro Christian',46,53],['12/18','Cascia Hall',37,87],['12/19','Sand Springs',42,64],['12/31','Casady',50,58]],
+        rosterSource:dutchBoys,rosterNote:'Four Hudl games. Verify uniforms against the book. MaxPreps differs for several numbers including 2, 12 and 31.',
+        opponentHistory:{text:'Holland Hall reached the Class 5A semifinals in 2023. The Dutch now compete in 3A.',source:'https://www.si.com/high-school/oklahoma/2024/01/03/oklahoma-high-school-boys-basketball-top-25-rankings-1-3-2024'},
+        playerResearch:[
+          {name:'Layton Owens',text:'Prep Hoops lists the 2029 guard at 6 feet. At Locust Grove in January 2026 he averaged 13 points, 3.3 assists and 2.7 rebounds in three wins.',source:'https://prephoops.com/player/layton-owens/; https://prephoops.com/2026/01/tournament-mvps/'},
+          {name:'Slone Synar',text:'Listed at power forward. His 15 offensive rebounds produced repeated extra chances in the four films.',source:dutchBoys},
+          {name:'Kobe Colbert',text:'Hudl credits four threes in nine attempts. MaxPreps lists a different No. 2. Confirm identity before air. Background unavailable.',source:dutchBoys},
+          {name:'Jarrett Johnson',text:'MaxPreps lists a 2029 shooting guard. Hudl shows No. 12 and the public profile shows No. 21. Check the book.',source:'https://www.maxpreps.com/ok/tulsa/holland-hall-dutch/athletes/jarrett-johnson/?careerid=o9adrsugv9ln7'}],
+        rows:[
+          ['24','Layton Owens',4,107,37,61,8,18,25,31,21,11,13,4,1],
+          ['11','Slone Synar',4,35,16,31,0,0,3,11,34,5,10,3,1],
+          ['2','Kobe Colbert',4,28,12,26,4,9,0,0,8,6,4,4,0],
+          ['12','Jarrett Johnson',4,21,9,19,2,8,1,4,6,0,5,1,0],
+          ['1','Mekko Coon',2,16,7,12,2,4,0,0,3,4,6,4,0],
+          ['23','Trevor Toole',4,10,4,17,0,5,2,2,15,3,3,2,2],
+          ['21','Carson Hackett',3,9,4,5,0,1,1,4,6,0,2,0,2],
+          ['42','Camdon Cool',4,7,1,8,1,5,4,4,5,3,4,2,0],
+          ['3','Alex Worley',3,4,1,2,0,0,2,2,9,2,1,2,0],
+          ['33','Will Toole',1,3,1,1,1,1,0,0,1,0,0,0,0],
+          ['31','Unidentified',1,2,1,1,0,0,0,0,2,0,1,0,0],
+          ['34','Luke Kramer',2,0,0,3,0,0,0,0,0,1,3,0,0]],
+        team:{pf:242,pa:217,fg:'93/186',three:'18/51',ft:'38/58',reb:118,ast:35,to:53,stl:22,blk:6},
+        note:'Hudl sample only · Regent Dec. 5, Inola Dec. 8, Collinsville Dec. 10 and Metro Dec. 15. Leaders by total points. Check numbers against the book. Public X posts unverified.',
+        sampleLine:'4 games · 242–217 (60.5–54.3/G) · FG 93/186 · 3PT 18/51 · FT 38/58 · REB 118 (29.5/G) · AST 35 (8.8/G) · TO 53 (13.3/G) · STL 22 (5.5/G) · BLK 6 (1.5/G). Player rows omit 8 rebounds and 1 turnover.',
+        caveat:'Five straight losses after a 4–0 start. Holland Hall averaged 61.5 in the wins and 47.4 in the losses.',
+        key:'Owens scored 107 of 242 points and took 31 of 58 free throws. Watch how Lincoln contains his first step without sending him to the line. Synar collected 15 of 44 offensive boards.',
+        angle:'Holland Hall beat Collinsville 63–62 and lost to Metro 53–46. Lincoln lost those games by 18 and 33. Watch the possession count before reading too much into the margins.',
+        lincolnKey:'Lincoln took 195 of 311 shots from three and averaged 20 turnovers. Can Keller Tarp (90 points in seven games) and Kelson Brett (35 rebounds in five) generate second chances against Synar?',
         schedule:'Jan. 5 at Holland Hall · 7:30 PM CT. Both schedules agree.',scheduleURL:'https://lcssports.com/sports/boys-basketball/schedule'},
 
       '2026-12-17':{name:seq,match:/sequoyah/i,coach:'Zac Briscoe',rank:5,
@@ -151,13 +195,14 @@
     if(!d||!d.match.test(game.opponent)||/\bJV\b/i.test(game.opponent))return null;
     var n=d.games.length,pf=0,pa=0,w=0,last=d.games[n-1];
     d.games.forEach(function(g){pf+=g[2];pa+=g[3];if(g[2]>g[3])w++;});
-    var summary=d.summaryOverride||((d.rank?(d.classification||'3A')+' No. '+d.rank:'6A')+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3]);
+    var summary=d.summaryOverride||((d.rank?(d.classification||'3A')+' No. '+d.rank:(d.classification||'6A'))+' · '+d.coach+' · '+w+'–'+(n-w)+' vs varsity · '+(pf/n).toFixed(1)+' scored / '+(pa/n).toFixed(1)+' allowed per game · '+(d.through||'Dec. 15')+' vs '+last[1]+' '+(last[2]>last[3]?'W ':'L ')+last[2]+'–'+last[3]);
     var hudl='https://www.hudl.com/reports/teams/'+(sport==='girls-basketball'?'162299':'14289')+'/stats';
-    return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.statURL||(d.rows?hudl:d.url),
-      sourceName:d.statSourceName || (d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),
-      players:d.seasonPlayers || (d.rows||[]).map(function(r){var p={number:r[0],name:r[1],gp:r[2],pts:r[3],ppg:(r[3]/r[2]).toFixed(1)};
+    if(d.angle)summary+=' · '+pf+'–'+pa+' total points';
+    return Object.assign({},d,{summaryText:summary,summarySource:d.url,source:d.statURL||(d.rows?hudl:(d.rosterSource||d.url)),
+      sourceName:d.listed?'MaxPreps roster only · Dec. 7, 2026':d.angle&&!d.rows?'MaxPreps roster check · Dec. 31, 2026':d.statSourceName || (d.rows?'Selected Hudl scoring · ':'OSSAA results · ')+'checked '+(d.checked||'Dec. 17, 2026'),
+      players:d.listed?d.listed.map(function(r){return {number:r[0],name:r[1],position:r[2]};}):d.seasonPlayers || (d.rows||[]).map(function(r){var p={number:r[0],name:r[1],gp:r[2],pts:r[3],ppg:(r[3]/r[2]).toFixed(1)};
         function pct(m,a){return a?(100*m/a).toFixed(1)+'%':'—';}
-        if(r.length===12){p.fgPct=pct(r[4],r[5]);p.threePct=pct(r[6],r[7]);p.ftPct=pct(r[8],r[9]);p.reb=r[10];p.ast=r[11];}
+        if(r.length===12||r.length===15){p.fgPct=pct(r[4],r[5]);p.threePct=pct(r[6],r[7]);p.ftPct=pct(r[8],r[9]);p.reb=r[10];p.ast=r[11];if(r.length===15){p.turnovers=r[12];p.steals=r[13];p.blocks=r[14];}}
         return p;})});
   };
 }());

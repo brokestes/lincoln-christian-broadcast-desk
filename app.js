@@ -219,7 +219,16 @@
 
   function visibleRoster() {
     var g = currentGame();
-    if (rosterTeam === "opponent" && g) { if (!Array.isArray(g.opponentRoster)) g.opponentRoster = []; return g.opponentRoster; }
+    if (rosterTeam === "opponent" && g) { if (!Array.isArray(g.opponentRoster)) g.opponentRoster = [];
+      var sc=window.basketballScout && window.basketballScout(state.activeSport,g);
+      if(sc && sc.rosterNote && !g.scoutRosterLoaded){
+        sc.players.forEach(function(row){
+          if(row.name==='Unidentified'||g.opponentRoster.some(function(x){return String(x.name).toLowerCase()===row.name.toLowerCase()||String(x.number)===String(row.number);}))return;
+          g.opponentRoster.push({id:'scout-'+g.id+'-'+row.number,number:row.number,name:row.name,position:row.position||'',grade:'',height:'',weight:'',note:'',facts:[]});
+        });
+        g.scoutRosterLoaded=true;
+      }
+      return g.opponentRoster; }
     return currentSportData().roster;
   }
   function broadcastRoster() {
@@ -256,6 +265,8 @@
       var basketballCheck = currentSportData().basketballCheck;
       message = 'Lincoln basketball player list: ' + broadcastRoster().length + ' names shown from the Hudl athlete list (confirm for game day). This is not an official Lincoln Christian roster release, and no heights, grades, positions, or player stats are assumed. Confirm with Lincoln before using it on air.' + (basketballCheck ? ' Last reviewed ' + basketballCheck.checkedAt + '.' : '');
     }
+    var scout=g&&rosterTeam==='opponent'&&window.basketballScout&&window.basketballScout(state.activeSport,g);
+    if(scout&&scout.rosterSource){message=scout.rosterNote||scout.note;info={source:scout.rosterSource};}
     var markup = '<p>' + html(message) + (rosterTeam === 'opponent' && info ? ' <a href="' + html(info.source) + '" target="_blank" rel="noreferrer">Open roster ↗</a>' : '') + '</p>';
     document.getElementById("deskRosterStatus").innerHTML = markup;
     document.getElementById("rosterStatus").innerHTML = markup;
@@ -652,6 +663,12 @@
     if(state.activeSport==='girls-basketball')add({source:'https://ossaarankings.com/PrintSchedule.aspx?sel=teamschedule&t=181239'},'Lincoln girls · OSSAA finals');
     add({source:scout.url}, scout.name + ' · results');
     add({source:scout.scheduleURL}, scout.name + ' · schedule');
+    if(scout.rosterSource)add({source:scout.rosterSource},scout.name+' · roster cross-check');
+    if(scout.angle){
+      add({source:'https://app.hudl.com/calendar'},'Varsity times · Hudl calendar');
+      add({source:scout.source},scout.name+' · statistical coverage');
+      add({source:'https://www.hudl.com/reports/teams/'+(state.activeSport==='girls-basketball'?'162299':'14289')+'/stats'},'Lincoln · Hudl reports');
+    }
     add(scout.opponentHistory, scout.name + ' history');
     add(scout.coachResearch, scout.coach + ' · coaching background');
     add(scout.headToHead, 'Lincoln vs ' + scout.name + ' · past meetings');

@@ -42,7 +42,11 @@
           }
         }
         if(e.id==='official-girls-basketball-5619'&&e.date==='2027-01-05'&&/holland hall/i.test(e.opponent)&&e.time==='18:00')e.deskNote='Lincoln 6 PM · OSSAA 6:15 PM · verify varsity tip';
-        if(e.id==='official-girls-basketball-5620'&&e.date==='2027-01-07'&&/TBA/i.test(e.opponent))e.deskNote='Winter Classic · Hudl lists Edison · awaiting official draw';
+        if(e.id==='official-girls-basketball-5620'&&e.date==='2027-01-07'&&/^(TBA|Edison( Prep)?)$/i.test(e.opponent)){
+          if(/^TBA$/i.test(e.opponent))e.opponent='Edison Prep';
+          if(!e.time)e.time='18:00';
+          e.deskNote='Winter Classic · '+(e.time==='18:00'?'Hudl varsity calendar':'Hudl lists 6 PM · confirm tip');
+        }
       }
       if(e.result)return;
       if(e.id==='official-boys-basketball-5941'&&e.date==='2026-12-17'&&(/^(NSU Showcase\s*-\s*(TBA)?|TBA)$/i.test(e.opponent)||/sequoyah/i.test(e.opponent))){
