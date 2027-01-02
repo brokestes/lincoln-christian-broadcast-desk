@@ -142,7 +142,7 @@
         headToHead:{text:'Lincoln won 52–50 at home Jan. 6, 2026. Holland Hall won the Feb. 6 rematch 43–40. Selected meetings only.',source:'https://lcssports.com/sports/boys-basketball/opponent-history/holland-hall-dutch/42'},
         pollLabel:'3A outside top 20 (Dec 21)',pollNote:'The Dec. 21 Class 3A poll listed Holland Hall No. 14 with 265 points; the current OSSAA schedule page checked Jan. 2, 2027 labels Holland Hall No. 10.',
         url:'https://www.ossaarankings.com/default.aspx?op=t&p=1&sel=teamschedule&t=186958',
-        checked:'Dec. 31, 2026',resultsChecked:'Dec. 31, 2026',through:'Dec. 31',
+        checked:'Jan. 2, 2027',resultsChecked:'Jan. 2, 2027',through:'Dec. 31',
         games:[['12/01','Fairland',50,35],['12/05','Regent Prep',75,50],['12/08','Inola',58,52],['12/10','Collinsville',63,62],['12/12','Fort Gibson (OT)',62,64],['12/15','Metro Christian',46,53],['12/18','Cascia Hall',37,87],['12/19','Sand Springs',42,64],['12/31','Casady',50,58]],
         rosterSource:dutchBoys,rosterNote:'Four Hudl games. Verify uniforms against the book. MaxPreps differs for several numbers including 2, 12 and 31.',
         opponentHistory:{text:'Holland Hall reached the Class 5A semifinals in 2023. The Dutch now compete in 3A.',source:'https://www.si.com/high-school/oklahoma/2024/01/03/oklahoma-high-school-boys-basketball-top-25-rankings-1-3-2024'},
